@@ -718,6 +718,27 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
   </div>
 </div></header>
 
+<div class="thanks-banner" id="stormAlertBanner" role="region" aria-label="Storm alert" style="display:none"><div class="wrap">
+  <h2>Storm Alert: Bring Pets Inside</h2>
+  <p>Storms are coming to Southern California starting tonight, with heavy rain and thunderstorms Tuesday and a Flood Watch in effect. Bring your pets inside and never leave a pet outdoors in a storm. If you see a stray or an outdoor animal in trouble, report it to the Caucus.</p>
+</div></div>
+<script>
+(function(){
+  var banner=document.getElementById("stormAlertBanner");
+  if(!banner)return;
+  /* Visible Nov 29 – Dec 6, 2026 (storms). Start Nov 29, 2026 00:00 PST (= Nov 29, 2026 08:00 UTC); cutoff Dec 7, 2026 07:59 UTC (= Dec 6, 2026 23:59 PST). */
+  var start=Date.UTC(2026,10,29,8,0,0);
+  var cutoff=Date.UTC(2026,11,7,7,59,0);
+  function check(){
+    var now=Date.now();
+    if(now>=cutoff){ if(banner.parentNode){ banner.parentNode.removeChild(banner); } return; }
+    banner.style.display=(now>=start)?"":"none";
+  }
+  check();
+  setInterval(check,60000);
+})();
+</script>
+
 <div class="thanks-banner" id="christmasBanner" role="region" aria-label="Christmas greeting" style="display:none"><div class="wrap">
   <h2>Merry Christmas</h2>
   <p>Merry Christmas from The Animal Welfare Caucus — wishing every pet a warm home and a full bowl.</p>
