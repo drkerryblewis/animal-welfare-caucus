@@ -331,6 +331,23 @@ footer a:hover{text-decoration:underline}
 .contest-soon{border:2px dashed var(--gold-d);background:var(--amber-bg);padding:20px 22px;text-align:center}
 .contest-soon strong{font-size:1.15rem;font-weight:800;color:var(--navy-head);display:block;margin-bottom:6px}
 .contest-soon p{margin:0;color:var(--muted)}
+.contest-cat.rescue{border-top-color:var(--gold-d)}
+.contest-closed{background:var(--stamp);color:#fff;text-align:center;padding:30px 20px;border-bottom:6px solid var(--navy2)}
+.contest-closed strong{display:block;font-family:"Courier Prime","Courier New",monospace;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(1.5rem,4.5vw,2.4rem);margin-bottom:8px}
+.contest-closed p{margin:0 auto;max-width:62ch;color:#f6e3e3}
+.contest-form-wrap{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);box-shadow:var(--shadow);padding:26px;margin-top:22px;position:relative}
+.contest-form-wrap::before{content:"CONTEST ENTRY · AWC-610";position:absolute;top:-11px;left:22px;background:var(--navy);color:#fff;font-family:"Courier Prime","Courier New",monospace;font-size:.7rem;font-weight:700;letter-spacing:.16em;padding:3px 10px}
+.contest-form-wrap[hidden]{display:none}
+.contest-form-wrap h3{font-size:1.3rem;font-weight:800;color:var(--navy-head);margin:0 0 6px}
+.contest-form-wrap .cf-intro{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.contest-cond{border:1px solid var(--line);background:var(--bg2);padding:18px 20px;margin-bottom:16px}
+.contest-cond[hidden]{display:none}
+.contest-cond h4{margin:0 0 12px;font-size:1.05rem;color:var(--navy-head)}
+#contestSubmitStatus{font-weight:700;margin:14px 0 0}
+.contest-vote-box{border:2px solid var(--gold-d);background:var(--amber-bg);padding:24px;text-align:center;margin-top:20px}
+.contest-vote-box .btn{font-size:1.15rem;padding:14px 34px;min-height:54px}
+.contest-vote-box p{margin:12px auto 0;color:var(--muted);max-width:60ch}
+@media(max-width:600px){.contest-form-wrap{padding:20px 16px}.contest-vote-box .btn{width:100%}}
 @media(max-width:900px){.contest-dates,.place-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.contest-banner .wrap{justify-content:center;text-align:center}.contest-banner p{min-width:0}}
 
@@ -921,7 +938,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 </div>
 <div class="contest-banner" role="region" aria-label="Christmas Contest announcement"><div class="wrap">
   <span class="cb-icon" aria-hidden="true">🎄</span>
-  <p>Christmas Contest coming December 1 — <span>Best Pet Owner &amp; Best Shelter.</span> Entries and voting open December 1!</p>
+  <p>Christmas Contest coming December 1 — <span>Best Pet Owner, Best Shelter &amp; Best Home-Based Shelter / Rescue.</span> Entries and voting open December 1!</p>
   <button class="btn cb-btn" type="button" data-goto-tab="contest">See the Contest →</button>
 </div></div>
 <div class="fact-bar"><div class="wrap">
@@ -1786,29 +1803,34 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 
 <!-- CHRISTMAS CONTEST PANEL -->
 <div class="tab-panel" id="panel-contest" role="tabpanel" aria-labelledby="tab-contest" data-panel="contest" hidden>
+<div class="contest-closed" id="contestClosedBanner" hidden>
+  <strong>Closed for the Season</strong>
+  <p>The 2026 Christmas Contest has ended — entries and voting are closed. Thank you to everyone who entered and voted. Winners were announced January 5, 2027. See you next season.</p>
+</div>
 <div class="contest-hero"><div class="wrap">
-  <span class="contest-badge">★ Coming Soon ★</span>
+  <span class="contest-badge" id="contestStatusBadge">★ Coming Soon ★</span>
   <h2>The Animal Welfare Caucus <em>Christmas Contest</em></h2>
-  <p>A Christmas celebration of the people and shelters who give animals their best lives. Two categories, three winners in each — decided by your votes, right here on this page.</p>
+  <p>A Christmas celebration of the people and shelters who give animals their best lives. Three categories, three winners in each — enter on this page and vote for your favorites.</p>
   <div class="contest-dates">
-    <div class="contest-date"><b>December 1, 2026</b><span><strong>Entries &amp; voting open.</strong> Online sign-up and online voting begin on this page.</span></div>
+    <div class="contest-date"><b>December 1, 2026</b><span><strong>Entries &amp; voting open.</strong> The entry form on this page and voting open.</span></div>
     <div class="contest-date red"><b>December 31, 2026</b><span><strong>Entries close.</strong> Voting runs through January 1, 2027.</span></div>
     <div class="contest-date green"><b>January 5, 2027</b><span><strong>Winners announced.</strong> First, second, and third place in each category, announced here and on Facebook.</span></div>
   </div>
 </div></div>
 
 <section><div class="wrap">
-  <div class="sec-head"><p class="sec-label" style="color:var(--red)">Categories</p><h2>Best Pet Owner &amp; Best Shelter</h2>
-  <p>First, second, and third place will be awarded in each category — six winners in all.</p></div>
-  <div class="grid grid-2">
+  <div class="sec-head"><p class="sec-label" style="color:var(--red)">Categories</p><h2>Best Pet Owner, Best Shelter &amp; Best Home-Based Shelter / Rescue</h2>
+  <p>First, second, and third place will be awarded in each category — nine winners in all.</p></div>
+  <div class="grid grid-3">
     <article class="card contest-cat"><span class="tag">Category 1</span><h3>🎄 Best Pet Owner</h3><p>For the private pet owner whose love and care stand out. Enter your own pet with a photo, your pet's full name, and the story of your life together — the bond, the rescue, the daily care, whatever makes your pet's life with you special.</p><p><strong>1st • 2nd • 3rd place</strong></p></article>
-    <article class="card contest-cat shelter"><span class="tag">Category 2</span><h3>🎄 Best Shelter</h3><p>For the shelter that sets the standard — clean, humane, transparent, and devoted to getting animals home. Shelter entries must include the shelter's logo and proof of registration.</p><p><strong>1st • 2nd • 3rd place</strong></p></article>
+    <article class="card contest-cat shelter"><span class="tag">Category 2</span><h3>🎄 Best Shelter</h3><p>For the shelter that sets the standard — clean, humane, transparent, and devoted to getting animals home. Shelter entries must include the shelter's name and logo.</p><p><strong>1st • 2nd • 3rd place</strong></p></article>
+    <article class="card contest-cat rescue"><span class="tag">Category 3</span><h3>🎄 Best Home-Based Shelter / Rescue</h3><p>For the home-based shelter or rescue doing this work from home — licensed as required by state and local law, and keeping safe, clean, humane conditions for every animal in its care. Rescue entries must include the rescue's name and the licensing &amp; conditions attestation on the entry form.</p><p><strong>1st • 2nd • 3rd place</strong></p></article>
   </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <div class="sec-head"><p class="sec-label" style="color:var(--green)">Prizes</p><h2>What the winners receive</h2>
-  <p>The same prizes apply in both categories — Best Pet Owner and Best Shelter.</p></div>
+  <p>The same prizes apply in all three categories — Best Pet Owner, Best Shelter, and Best Home-Based Shelter / Rescue.</p></div>
   <div class="place-grid">
     <article class="place"><div class="medal" aria-hidden="true">1</div><h3>First Place</h3><p>Featured on the Caucus website <strong>and</strong> on Facebook, plus a <strong>permanent spot on the website front page</strong>.</p></article>
     <article class="place second"><div class="medal" aria-hidden="true">2</div><h3>Second Place</h3><p>Featured on the Caucus website.</p></article>
@@ -1816,10 +1838,10 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="sec-head"><p class="sec-label" style="color:var(--red)">How to Enter</p><h2>Enter online — sign up on this page</h2>
-  <p>There is no email entry. When entries open on <strong>December 1, 2026</strong>, the online sign-up form will appear on this page. Every entry is reviewed before it goes live, and the Founder &amp; Chair has the final say.</p></div>
-  <div class="grid grid-2">
+<section id="contest-enter"><div class="wrap">
+  <div class="sec-head"><p class="sec-label" style="color:var(--red)">How to Enter</p><h2>Enter online — use the form on this page</h2>
+  <p>Entries are <strong>free</strong>. Every entry is <strong>reviewed before it goes live</strong>, and <strong>Kerry — the Founder &amp; Chair — has the final say</strong> on all entries. Entries close <strong>December 31, 2026</strong>.</p></div>
+  <div class="grid grid-3">
     <div class="rule-box red"><h3>Pet owner entries — required</h3><ul>
       <li><strong>A photo</strong> of your pet</li>
       <li><strong>Your pet's full name</strong></li>
@@ -1827,39 +1849,107 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
       <li><strong>The pet must be yours</strong> — legally yours, with proof of ownership</li>
     </ul></div>
     <div class="rule-box green"><h3>Shelter entries — required</h3><ul>
-      <li><strong>The shelter's logo</strong></li>
+      <li><strong>The shelter's name</strong> and <strong>logo</strong></li>
       <li><strong>Proof of registration</strong> — licensed / registered shelter</li>
       <li><strong>A photo and the shelter's story</strong> — its work, its animals, and its record</li>
       <li>Entries are reviewed against the strict eligibility rules below before going live</li>
     </ul></div>
+    <div class="rule-box"><h3>Home-based shelter / rescue — required</h3><ul>
+      <li><strong>The rescue's name</strong></li>
+      <li><strong>A photo</strong> and <strong>your pet's / rescue's story</strong></li>
+      <li><strong>Attestation</strong> on the form: licensed as required by state and local law, with safe, clean, humane conditions</li>
+      <li>Entries are reviewed against the strict eligibility rules below before going live</li>
+    </ul></div>
   </div>
-  <div class="contest-soon" style="margin-top:20px"><strong>Entries open December 1, 2026</strong><p>The online sign-up form opens on this page on December 1. Nothing can be entered yet — check back then, and have your photo, your pet's full name, and your story ready.</p></div>
+
+  <div class="contest-soon" id="contestEntryPre" style="margin-top:20px"><strong>Entries open Dec 1</strong><p>The entry form opens on this page on <strong>December 1, 2026</strong>. Nothing can be entered yet — check back then, and have your photo, your pet's full name, and your story ready.</p></div>
+
+  <div class="contest-soon" id="contestEntryClosedNote" style="margin-top:20px" hidden><strong>Entries are closed</strong><p>Entries closed <strong>December 31, 2026</strong>. Voting continues through <strong>January 1, 2027</strong> — use the Vote Now button below. Winners are announced <strong>January 5, 2027</strong>.</p></div>
+
+  <div class="contest-form-wrap" id="contestFormWrap" hidden>
+    <form id="contestEntryForm" method="post" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" value="AWC Christmas Contest — New Entry">
+      <input type="hidden" name="_template" value="table">
+      <h3>Christmas Contest entry form</h3>
+      <p class="cf-intro">Entries are <strong>free</strong>. Every entry is <strong>reviewed before it goes live</strong>, and <strong>Kerry has the final say</strong>. Approved entries are added to the voting form as they are approved.</p>
+      <div class="field"><label for="contestCategory">Category <span class="req" aria-hidden="true">*</span></label>
+        <select id="contestCategory" name="Category" required>
+          <option value="">— Choose a category —</option>
+          <option value="Best Pet Owner">Best Pet Owner</option>
+          <option value="Best Shelter">Best Shelter</option>
+          <option value="Best Home-Based Shelter/Rescue">Best Home-Based Shelter / Rescue</option>
+        </select>
+      </div>
+      <div class="contest-cond" id="contestShelterFields" hidden>
+        <h4>Best Shelter — shelter details</h4>
+        <div class="form-grid">
+          <div class="field"><label for="contestShelterName">Shelter name <span class="req" aria-hidden="true">*</span></label><input id="contestShelterName" name="Shelter name" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="contestShelterLogo">Shelter logo <span class="req" aria-hidden="true">*</span></label><input id="contestShelterLogo" name="Shelter logo" type="file" accept="image/*"><img class="photo-preview" id="contestLogoPreview" alt="Preview of the shelter logo you chose"></div>
+        </div>
+      </div>
+      <div class="contest-cond" id="contestRescueFields" hidden>
+        <h4>Best Home-Based Shelter / Rescue — rescue details</h4>
+        <div class="field"><label for="contestRescueName">Rescue name <span class="req" aria-hidden="true">*</span></label><input id="contestRescueName" name="Rescue name" type="text" autocomplete="organization"></div>
+        <div class="check"><input id="contestRescueAttest" name="Rescue attestation" type="checkbox" value="Attested — licensed as required by state/local law and keeps safe, clean, humane conditions"><label for="contestRescueAttest">I attest that this rescue is <strong>licensed as required by state and local law</strong> and <strong>keeps safe, clean, and humane conditions</strong> for all animals in its care. <span class="req" aria-hidden="true">*</span></label></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="contestPetName">Pet's full name <span class="req" aria-hidden="true">*</span></label><input id="contestPetName" name="Pet's full name" type="text" autocomplete="off" required></div>
+        <div class="field"><label for="contestPhoto">Photo of your pet <span class="req" aria-hidden="true">*</span></label><input id="contestPhoto" name="Pet photo" type="file" accept="image/*" required><img class="photo-preview" id="contestPhotoPreview" alt="Preview of the pet photo you chose"></div>
+        <div class="field"><label for="contestOwnerName">Owner's name <span class="req" aria-hidden="true">*</span></label><input id="contestOwnerName" name="Owner name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="contestOwnerEmail">Owner's email <span class="req" aria-hidden="true">*</span></label><input id="contestOwnerEmail" name="Owner email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="contestStory">Pet's story <span class="req" aria-hidden="true">*</span></label><textarea id="contestStory" name="Pet's story" required placeholder="How your pet came to you, and the life you give them — the bond, the rescue, the daily care."></textarea></div>
+      <p class="reg-err" id="contestErr" role="alert"></p>
+      <div class="gi-actions"><button class="btn btn-gold" type="submit" id="contestSubmitBtn">Submit Entry — Free</button></div>
+      <p id="contestSubmitStatus" role="status" aria-live="polite"></p>
+      <p class="form-note" style="margin-top:10px">Submitting sends your entry to the Caucus for review. It does not go live automatically — approved entries are posted and added to the voting form.</p>
+    </form>
+    <div class="reg-success" id="contestSuccess" hidden>
+      <div class="ok-badge" aria-hidden="true">✓</div>
+      <h3>Entry received — thank you!</h3>
+      <p>Your Christmas Contest entry for <strong id="contestSuccessPet">your pet</strong> has been received and sent to the Animal Welfare Caucus for review.</p>
+      <p>Entries are reviewed before they go live, and Kerry has the final say. If your entry is approved, it will be added to the voting form so the public can vote for it.</p>
+      <button class="btn" type="button" id="contestAnotherBtn">Enter Another Pet</button>
+    </div>
+  </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <div class="sec-head"><p class="sec-label" style="color:var(--green)">Voting</p><h2>Vote online, right here</h2>
-  <p>Voting happens <strong>online on this contest page</strong> — not by email. When voting opens on December 1, you will be able to vote for your favorites in each category here, with the counts shown on the page as votes come in.</p></div>
+<section class="alt" id="contest-vote"><div class="wrap">
+  <div class="sec-head"><p class="sec-label" style="color:var(--green)">Voting</p><h2>Vote for your favorites</h2>
+  <p>Voting is through the Caucus voting form — <strong>one vote per person</strong>. Entries are added to the voting form as they are approved. Voting runs through <strong>January 1, 2027</strong>; winners are announced <strong>January 5, 2027</strong>.</p></div>
   <div class="grid grid-3">
-    <article class="card"><span class="tag">Step 1</span><h3>Browse the entries</h3><p>Approved entries in Best Pet Owner and Best Shelter will be posted on this page once entries open.</p></article>
-    <article class="card"><span class="tag">Step 2</span><h3>Cast your votes here</h3><p>Vote online on this page for the pet owner and the shelter you believe deserve to win.</p></article>
-    <article class="card"><span class="tag">Step 3</span><h3>The final count</h3><p>When voting closes on <strong>January 1, 2027</strong>, the full final count is sent to the Caucus. Winners are announced <strong>January 5, 2027</strong>.</p></article>
+    <article class="card"><span class="tag">Step 1</span><h3>Enter &amp; get approved</h3><p>Entries are reviewed before they go live. Approved entries in Best Pet Owner, Best Shelter, and Best Home-Based Shelter / Rescue are added to the voting form as they are approved.</p></article>
+    <article class="card"><span class="tag">Step 2</span><h3>Cast your vote</h3><p>Use the gold Vote Now button below to open the voting form and vote for the entries you believe deserve to win. One vote per person.</p></article>
+    <article class="card"><span class="tag">Step 3</span><h3>The final count</h3><p>When voting closes on <strong>January 1, 2027</strong>, the votes are counted. Winners are announced <strong>January 5, 2027</strong>.</p></article>
   </div>
+  <div class="contest-soon" id="contestVotePre" style="margin-top:20px"><strong>Voting opens December 1, 2026</strong><p>Voting opens with entries on December 1. Check back then to vote for your favorites.</p></div>
+  <div class="contest-vote-box" id="contestVoteLive" hidden>
+    <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfhRpYVNvJRaYLI7FOcF0ADp9f52nJAy1oGSuQ8qyYkJsqHPQ/viewform" target="_blank" rel="noopener">★ Vote Now ★</a>
+    <p><strong>One vote per person.</strong> Entries are added to the voting form as they are approved, so check back if you don't see your favorite yet. Voting runs through <strong>January 1, 2027</strong>.</p>
+  </div>
+  <div class="contest-soon" id="contestVoteClosed" style="margin-top:20px" hidden><strong>Voting is closed</strong><p>Voting closed after <strong>January 1, 2027</strong>. Winners are announced <strong>January 5, 2027</strong>.</p></div>
 </div></section>
 
 <section><div class="wrap">
   <div class="sec-head"><p class="sec-label" style="color:var(--red)">Eligibility — Strict</p><h2>Not everyone qualifies — on purpose</h2>
   <p>This contest honors the best. Eligibility is strict, every entry is reviewed before it goes live, and the Founder &amp; Chair has the final say on all entries.</p></div>
-  <div class="grid grid-2">
+  <div class="grid grid-3">
     <div class="rule-box green"><h3>Shelters must be:</h3><ul>
       <li><strong>Licensed / registered</strong>, with proof of registration submitted with the entry</li>
       <li><strong>5-star</strong> rated</li>
       <li><strong>Zero unresolved complaints</strong> in the past 12 months</li>
-      <li>Entered with the shelter's <strong>logo</strong> included</li>
+      <li>Entered with the shelter's <strong>name and logo</strong> included</li>
     </ul></div>
     <div class="rule-box red"><h3>Pet owners must:</h3><ul>
       <li>Enter <strong>only their own pet</strong>, legally theirs, with proof of ownership</li>
       <li>Have <strong>no history of animal abuse or neglect</strong></li>
       <li>Understand that a verified history of abuse or neglect means <strong>disqualification and a ban</strong> from future Caucus contests</li>
+    </ul></div>
+    <div class="rule-box"><h3>Home-based shelters / rescues must:</h3><ul>
+      <li>Be <strong>licensed as required by state and local law</strong></li>
+      <li>Keep <strong>safe, clean, humane conditions</strong> for every animal in their care</li>
+      <li>Complete the <strong>attestation</strong> on the entry form and enter the <strong>rescue's name</strong></li>
+      <li>Have <strong>no history of animal abuse or neglect</strong> — a verified history means disqualification and a ban</li>
     </ul></div>
   </div>
   <div class="notice" style="margin-top:20px"><div><strong>Mark your calendar</strong><p>Entries open <strong>December 1, 2026</strong> and close <strong>December 31, 2026</strong>. Voting runs through <strong>January 1, 2027</strong>. Winners announced <strong>January 5, 2027</strong>. Questions? Email <a href="mailto:kerrylewis052@gmail.com?subject=Christmas%20Contest%20—%20Animal%20Welfare%20Caucus">kerrylewis052@gmail.com</a>.</p></div></div>
@@ -2747,6 +2837,148 @@ show(0);restart();
   wire('volForm','volSuccess','volSubmitBtn','volStatus','Send volunteer sign-up','Sending your volunteer sign-up…','Something went wrong sending your sign-up — please check your connection and try again. Nothing was submitted.');
   wire('conForm','conSuccess','conSubmitBtn','conStatus','Send concern report','Sending your report…','Something went wrong sending your report — please check your connection and try again. Nothing was submitted.');
   wire('parForm','parSuccess','parSubmitBtn','parStatus','Send partnership application','Sending your partnership application…','Something went wrong sending your application — please check your connection and try again. Nothing was submitted.');
+})();
+</script>
+<script>
+/* Christmas Contest — date-gated states (America/Los_Angeles) + entry form (FormSubmit) */
+(function(){
+  function laToday(){
+    try{
+      var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+      var y=0,m=0,d=0;
+      parts.forEach(function(p){ if(p.type==='year') y=parseInt(p.value,10); if(p.type==='month') m=parseInt(p.value,10); if(p.type==='day') d=parseInt(p.value,10); });
+      return y*10000+m*100+d;
+    }catch(e){
+      var n=new Date(); return n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate();
+    }
+  }
+  function phase(){
+    var t=laToday();
+    if(t<20261201) return 'pre';       /* before Dec 1, 2026 */
+    if(t<=20261231) return 'live';     /* Dec 1–31, 2026: entries + voting live */
+    if(t===20270101) return 'voting';  /* Jan 1, 2027: voting only */
+    return 'closed';                   /* after Jan 1, 2027: closed for the season */
+  }
+  var ph=phase();
+  function $(id){ return document.getElementById(id); }
+  function show(id,on){ var el=$(id); if(el) el.hidden=!on; }
+
+  var badge=$('contestStatusBadge');
+  if(badge){
+    if(ph==='pre') badge.textContent='★ Coming Soon ★';
+    if(ph==='live') badge.textContent='★ Entries & Voting Open ★';
+    if(ph==='voting') badge.textContent='★ Voting Open — Entries Closed ★';
+    if(ph==='closed') badge.textContent='★ Closed for the Season ★';
+  }
+  show('contestClosedBanner', ph==='closed');
+  show('contestEntryPre', ph==='pre');
+  show('contestFormWrap', ph==='live');
+  show('contestEntryClosedNote', ph==='voting');
+  show('contestVotePre', ph==='pre');
+  show('contestVoteLive', ph==='live'||ph==='voting');
+  show('contestVoteClosed', ph==='closed');
+
+  /* Entry form — category-conditional fields */
+  var form=$('contestEntryForm');
+  if(!form) return;
+  var success=$('contestSuccess');
+  var cat=$('contestCategory');
+  function syncCategory(){
+    var v=cat?cat.value:'';
+    show('contestShelterFields', v==='Best Shelter');
+    show('contestRescueFields', v==='Best Home-Based Shelter/Rescue');
+  }
+  if(cat) cat.addEventListener('change',syncCategory);
+  syncCategory();
+
+  function preview(inputId,imgId){
+    var input=$(inputId), img=$(imgId);
+    if(!input||!img) return;
+    input.addEventListener('change',function(){
+      if(input.files&&input.files[0]&&window.URL&&URL.createObjectURL){
+        img.src=URL.createObjectURL(input.files[0]);
+        img.classList.add('show');
+      } else { img.removeAttribute('src'); img.classList.remove('show'); }
+    });
+  }
+  preview('contestPhoto','contestPhotoPreview');
+  preview('contestShelterLogo','contestLogoPreview');
+
+  function showErr(msg){
+    var el=$('contestErr');
+    if(!el) return;
+    el.textContent=msg||'';
+    el.classList.toggle('show',!!msg);
+  }
+  function valid(){
+    var missing=[];
+    if(!cat.value) missing.push('a category');
+    if(!$('contestPetName').value.trim()) missing.push("your pet's full name");
+    if(!$('contestStory').value.trim()) missing.push("your pet's story");
+    var photo=$('contestPhoto');
+    if(!photo.files||!photo.files.length) missing.push('a photo of your pet');
+    if(!$('contestOwnerName').value.trim()) missing.push("the owner's name");
+    var email=$('contestOwnerEmail').value.trim();
+    if(!email) missing.push("the owner's email");
+    if(missing.length){ showErr('Almost there — please add: '+missing.join(', ')+'.'); return false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr("That email doesn't look quite right — please check it and try again."); return false; }
+    if(cat.value==='Best Shelter'){
+      if(!$('contestShelterName').value.trim()){ showErr('Shelter entries need the shelter name — please add it above.'); $('contestShelterName').focus(); return false; }
+      var logo=$('contestShelterLogo');
+      if(!logo.files||!logo.files.length){ showErr('Shelter entries need the shelter logo — please choose the logo file above.'); return false; }
+    }
+    if(cat.value==='Best Home-Based Shelter/Rescue'){
+      if(!$('contestRescueName').value.trim()){ showErr('Home-based shelter / rescue entries need the rescue name — please add it above.'); $('contestRescueName').focus(); return false; }
+      if(!$('contestRescueAttest').checked){ showErr('Home-based shelter / rescue entries must include the attestation — please confirm your rescue is licensed as required by state and local law and keeps safe, clean, humane conditions.'); $('contestRescueAttest').focus(); return false; }
+    }
+    showErr('');
+    return true;
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!valid()) return;
+    var btn=$('contestSubmitBtn'), status=$('contestSubmitStatus');
+    btn.disabled=true;
+    btn.textContent='Sending…';
+    status.style.color='';
+    status.textContent='Sending your entry to the Caucus for review…';
+    var data=new FormData(form);
+    fetch('https://formsubmit.co/ajax/kerrylewis052@gmail.com',{method:'POST',body:data,headers:{'Accept':'application/json'}})
+    .then(function(res){
+      if(!res.ok) throw new Error('send failed');
+      return res.json().catch(function(){ return {}; });
+    })
+    .then(function(){
+      var pet=$('contestSuccessPet');
+      if(pet) pet.textContent=$('contestPetName').value.trim()||'your pet';
+      form.hidden=true;
+      success.hidden=false;
+      success.scrollIntoView({behavior:'smooth',block:'center'});
+    })
+    .catch(function(){
+      btn.disabled=false;
+      btn.textContent='Submit Entry — Free';
+      status.style.color='#b31942';
+      status.textContent='Something went wrong sending your entry — please check your connection and try again. Nothing was submitted.';
+    });
+  });
+
+  var another=$('contestAnotherBtn');
+  if(another) another.addEventListener('click',function(){
+    form.reset();
+    syncCategory();
+    showErr('');
+    ['contestPhotoPreview','contestLogoPreview'].forEach(function(id){
+      var img=$(id); if(img){ img.removeAttribute('src'); img.classList.remove('show'); }
+    });
+    var btn=$('contestSubmitBtn');
+    btn.disabled=false; btn.textContent='Submit Entry — Free';
+    $('contestSubmitStatus').textContent='';
+    success.hidden=true;
+    form.hidden=false;
+    form.scrollIntoView({behavior:'smooth',block:'start'});
+  });
 })();
 </script>
 </body>
