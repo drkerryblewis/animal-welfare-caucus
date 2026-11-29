@@ -640,6 +640,17 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 .case-badge.monitoring{background:transparent;color:var(--muted);border:1.5px solid var(--line-strong)}
 .case-open-line{display:block;margin:12px 2px 0;font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
 .case-board-note{color:#aebfd2;font-size:.88rem;margin:18px 0 0}
+/* ABUSE Watch List */
+.abuse-list{margin-bottom:24px}
+.abuse-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.abuse-entry{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--stamp);box-shadow:var(--shadow);padding:18px 20px}
+.abuse-entry h3{font-size:1.25rem;margin:0 0 8px}
+.abuse-entry p{margin:0 0 8px;color:var(--muted)}
+.abuse-entry p strong{color:var(--ink)}
+.abuse-entry .abuse-src{font-size:.85rem}
+.abuse-note{color:#aebfd2;font-size:.88rem;margin:18px 0 0}
+.abuse-note a{color:var(--gold)}
+@media(max-width:900px){.abuse-grid{grid-template-columns:1fr}}
 /* Case file modal — examiner's report */
 .case-overlay{position:fixed;inset:0;background:rgba(10,20,32,.72);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
 .case-overlay.open{display:flex}
@@ -1128,9 +1139,9 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 <!-- SHELTER WATCH PANEL -->
 <div class="tab-panel" id="panel-shelter-watch" role="tabpanel" aria-labelledby="tab-shelter-watch" data-panel="shelter-watch" hidden>
 <section id="shelter-watch"><div class="wrap">
-  <div class="sec-head"><p class="sec-label">Form AWC-100 · Shelter Watch — Case Files &amp; Live Feed</p><h2>Shelter Watch — Live Feed</h2>
+  <div class="sec-head"><p class="sec-label">Form AWC-100 · Shelter Watch — Case Files, ABUSE List &amp; Live Feed</p><h2>Shelter Watch — Live Feed</h2>
   <p>Every notice, reply, and rating — as it happens, in the open. The Watch List is no longer a static page of labels: it is a running record of what the Caucus has done and what each shelter and office has said back.</p>
-  <span class="sw-live"><span class="sw-live-dot" aria-hidden="true"></span> Live feed · Updated Nov 27, 2026</span></div>
+  <span class="sw-live"><span class="sw-live-dot" aria-hidden="true"></span> Live feed · Updated Nov 29, 2026</span></div>
 
   <!-- CASE FILES BOARD -->
   <div class="case-board" id="caseBoard">
@@ -1345,6 +1356,42 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
     </article>
   </div>
 
+  <!-- ABUSE WATCH LIST -->
+  <div class="case-board abuse-list" id="abuseList">
+    <div class="case-board-head">
+      <p class="case-board-label">Animal Welfare Caucus · Shelter Watch</p>
+      <h3>ABUSE Watch List</h3>
+      <p>Names of people accused of or convicted of animal cruelty in California. A name goes on this list only with an official source behind it — a police statement, a court filing, a District Attorney&rsquo;s charge, or a credible news report — and the source is shown on every entry. People who have only been accused are labelled alleged. A name comes off the list if the charges are dropped or the person is acquitted.</p>
+    </div>
+    <div class="abuse-grid">
+      <article class="abuse-entry" id="abuse-deanda">
+        <div class="sw-entry-top">
+          <span class="sw-date">Listed · Nov 29, 2026</span>
+          <span class="sw-cat">Lake Hughes, California</span>
+        </div>
+        <h3>Christine DeAnda, 57</h3>
+        <p><strong>Status: Charged.</strong> More than 300 animals were seized from her property on March 20, 2026 — the largest domestic animal seizure in Los Angeles County history. On September 17&ndash;18, 2026, the District Attorney charged her with 35 counts, including 12 felony counts of cruelty to animals. She has not been convicted.</p>
+        <p class="abuse-src"><strong>Source:</strong> Los Angeles County District Attorney&rsquo;s Office. Case No. 26AVCF01162, Antelope Valley Courthouse.</p>
+        <div class="sw-status">
+          <span class="sw-chip neutral">Charged · Case 26AVCF01162</span>
+        </div>
+      </article>
+      <article class="abuse-entry" id="abuse-jackson">
+        <div class="sw-entry-top">
+          <span class="sw-date">Listed · Nov 29, 2026</span>
+          <span class="sw-cat">Oakland, California</span>
+        </div>
+        <h3>Roger Jackson, 26</h3>
+        <p><strong>Status: Accused (alleged).</strong> Two loose Cane Corsos are alleged to have attacked Pepper, a 12-year-old Chihuahua mix, at Lakeside Park near Lake Merritt on October 23, 2026. Pepper died the next day. Police say it was one of a series of attacks. Jackson was arrested November 12, 2026, and booked on suspicion of felony animal cruelty. No formal charges had been filed as of November 25, 2026. The two dogs have not been located. No one has been convicted.</p>
+        <p class="abuse-src"><strong>Source:</strong> Oakland Police Department bulletins, November 12 and 19, 2026; Alameda County District Attorney&rsquo;s Office.</p>
+        <div class="sw-status">
+          <span class="sw-chip waiting">Accused (alleged) · No charges filed as of Nov 25, 2026</span>
+        </div>
+      </article>
+    </div>
+    <p class="abuse-note">To report a name for this list, send the name and the official source to the Caucus at <a href="mailto:kerrylewis052@gmail.com?subject=ABUSE%20Watch%20List%20Report">kerrylewis052@gmail.com</a>. A tip alone does not put a name on the list — every entry is verified against an official source first.</p>
+  </div>
+
   <div class="alert-red" style="margin-bottom:20px"><strong>The citywide picture (2024, reported figures):</strong> 91% of dogs and 81% of cats who entered LA city shelters left alive — meaning roughly 1 in 5 cats did not. Chesterfield Square / South LA has been reported as the most crowded shelter in the system, and reporting since 2022 has documented dogs going weeks without walks when volunteer coverage falls short. That is why every shelter below has a named watch focus.</div>
 
   <div class="sw-how">
@@ -1359,18 +1406,49 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
     <button type="button" data-filter="palmdale" aria-pressed="false">Palmdale (County)</button>
     <button type="button" data-filter="skidrow" aria-pressed="false">Skid Row</button>
     <button type="button" data-filter="rescues" aria-pressed="false">Rescues</button>
+    <button type="button" data-filter="abuse" aria-pressed="false">ABUSE Watch List</button>
   </nav>
   <p class="sw-count" id="swFeedCount" aria-live="polite"></p>
 
   <div class="sw-feed" id="swFeed" aria-label="Shelter Watch updates, newest first">
 
+
+    <!-- Nov 29 — ABUSE Watch List — Christine DeAnda added -->
+    <article class="sw-entry latest" data-cat="abuse">
+      <div class="sw-entry-card">
+        <div class="sw-entry-top">
+          <span class="sw-date">Sun · Nov 29, 2026</span>
+          <span class="sw-cat">ABUSE Watch List</span>
+          <span class="sw-new">Latest</span>
+        </div>
+        <h3>ABUSE Watch List launches — Christine DeAnda listed as Charged</h3>
+        <p>The Caucus launched its ABUSE Watch List, a new section of Shelter Watch naming people accused of or convicted of animal cruelty in California. Christine DeAnda, 57, of Lake Hughes is listed as Charged: more than 300 animals were seized from her property on Mar 20, 2026, and the District Attorney charged her with 35 counts (Case No. 26AVCF01162). She has not been convicted. Names go on the list only with an official source behind them.</p>
+        <div class="sw-status">
+          <span class="sw-chip neutral">Charged · Case 26AVCF01162</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Nov 29 — ABUSE Watch List — Roger Jackson added -->
+    <article class="sw-entry" data-cat="abuse">
+      <div class="sw-entry-card">
+        <div class="sw-entry-top">
+          <span class="sw-date">Sun · Nov 29, 2026</span>
+          <span class="sw-cat">ABUSE Watch List</span>
+        </div>
+        <h3>ABUSE Watch List — Roger Jackson listed as Accused (alleged)</h3>
+        <p>Roger Jackson, 26, of Oakland is listed as Accused (alleged) on the new ABUSE Watch List. Two loose Cane Corsos are alleged to have attacked Pepper, a 12-year-old Chihuahua mix, at Lakeside Park near Lake Merritt on Oct 23, 2026. Pepper died the next day. Jackson was arrested Nov 12 and booked on suspicion of felony animal cruelty. No formal charges had been filed as of Nov 25, 2026. The two dogs have not been located.</p>
+        <div class="sw-status">
+          <span class="sw-chip waiting">Accused (alleged) · No charges filed as of Nov 25, 2026</span>
+        </div>
+      </div>
+    </article>
     <!-- Nov 29 — Skid Row — Report Sent to LA Animal Services -->
-    <article class="sw-entry latest" data-cat="officials">
+    <article class="sw-entry" data-cat="officials">
       <div class="sw-entry-card">
         <div class="sw-entry-top">
           <span class="sw-date">Sun · Nov 29, 2026</span>
           <span class="sw-cat">Skid Row, Los Angeles</span>
-          <span class="sw-new">Latest</span>
         </div>
         <h3>Skid Row — Report Sent to LA Animal Services</h3>
         <p>The Caucus sent a formal report to Los Angeles Animal Services General Manager Gabrielle Amster about animals being bred, pets being dumped, pets being stolen, and animals left without food and water on Skid Row. The report asks for investigation and enforcement, regular welfare checks, and one named point of contact — with a written reply by December 13, 2026.</p>
@@ -2593,7 +2671,8 @@ show(0);restart();
       zoo:'Showing LA Zoo updates',
       palmdale:'Showing Palmdale (County) updates',
       skidrow:'Showing Skid Row updates',
-      rescues:'Showing Rescues updates'
+      rescues:'Showing Rescues updates',
+      abuse:'Showing ABUSE Watch List updates'
     };
     return map[f]||'Showing updates';
   }
