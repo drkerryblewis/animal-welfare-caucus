@@ -92,10 +92,13 @@ button,[role="button"],select,summary,input,textarea{min-height:2.25rem}
 
 /* Tabs Nav — navy office bar */
 .main-nav{background:var(--navy);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(15,36,56,.25)}
-.main-nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 12px;-webkit-overflow-scrolling:touch;max-width:1180px}
+.main-nav .wrap{display:flex;gap:2px;flex-wrap:wrap;overflow:visible;padding:0 12px;max-width:1180px}
 .tab-btn{appearance:none;background:transparent;border:none;border-bottom:3px solid transparent;color:#dce7f2;font:inherit;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.86rem;padding:14px 13px;white-space:nowrap;min-height:52px;display:inline-flex;align-items:center;cursor:pointer;border-radius:0}
 .tab-btn:hover{color:#fff;border-bottom-color:var(--gold)}
 .tab-btn[aria-selected="true"]{background:var(--bg);color:var(--navy-head);border-bottom-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+.nav-toggle{display:none;width:100%;appearance:none;background:transparent;border:none;color:#fff;font:inherit;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem;padding:15px 14px;min-height:54px;align-items:center;gap:10px;cursor:pointer;text-align:left}
+.nav-toggle .nav-burger{color:var(--gold);font-size:1.3rem;line-height:1}
+.nav-toggle .nav-current{margin-left:auto;color:var(--gold);font-size:.85rem;text-transform:none;letter-spacing:0}
 .tab-panel{display:none}
 .tab-panel.active{display:block;animation:tabIn .18s ease}
 @keyframes tabIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -236,6 +239,12 @@ footer a:hover{text-decoration:underline}
   .grid-2,.grid-3,.seat-grid,.foot-grid,.form-grid{grid-template-columns:1fr}
   section{padding:38px 0}
   .hero-photo img{height:260px}
+}
+@media(max-width:760px){
+  .nav-toggle{display:flex}
+  .main-nav .wrap{display:none;flex-direction:column;flex-wrap:nowrap;gap:0;padding:0}
+  .main-nav.open .wrap{display:flex}
+  .main-nav .tab-btn{width:100%;justify-content:flex-start;text-align:left;padding:16px;font-size:.95rem;min-height:56px;border-bottom:1px solid rgba(255,255,255,.14);white-space:normal}
 }
 @media(max-width:700px){
   .main-nav .wrap{flex-wrap:wrap;overflow-x:visible}
@@ -778,7 +787,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 })();
 </script>
 
-<nav class="main-nav" aria-label="Main navigation"><div class="wrap" role="tablist" aria-label="Site sections">
+<nav class="main-nav" id="mainNav" aria-label="Main navigation"><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNavList"><span class="nav-burger" aria-hidden="true">☰</span> Menu <span class="nav-current" id="navCurrent">Home</span></button><div class="wrap" id="mainNavList" role="tablist" aria-label="Site sections">
   <button class="tab-btn" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home" type="button">Home</button>
   <button class="tab-btn" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1" data-tab="news" type="button">Public Notices</button>
   <button class="tab-btn" role="tab" id="tab-memorial" aria-controls="panel-memorial" aria-selected="false" tabindex="-1" data-tab="memorial" type="button">In Memoriam</button>
@@ -3476,6 +3485,18 @@ show(0);restart();
       if(status){ status.style.color='#b31942'; status.textContent='Something went wrong sending your application \u2014 please check your connection and try again. Nothing was submitted.'; }
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.getElementById('mainNav'),toggle=document.getElementById('navToggle'),current=document.getElementById('navCurrent');
+  if(!nav||!toggle)return;
+  function label(btn){if(!btn)return '';var c=btn.cloneNode(true);var d=c.querySelector('.new-dot');if(d)d.remove();return c.textContent.trim();}
+  function sync(){var sel=nav.querySelector('.tab-btn[aria-selected="true"]');if(sel&&current)current.textContent=label(sel);}
+  toggle.addEventListener('click',function(){var open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',open?'true':'false');});
+  nav.addEventListener('click',function(e){var t=e.target;var b=t&&t.closest?t.closest('.tab-btn'):null;if(!b)return;nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');setTimeout(sync,0);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});
+  sync();
 })();
 </script>
 </body>
