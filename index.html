@@ -817,7 +817,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
   <button class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" data-tab="projects" type="button">Projects</button>
   <button class="tab-btn" role="tab" id="tab-shelter-watch" aria-controls="panel-shelter-watch" aria-selected="false" tabindex="-1" data-tab="shelter-watch" type="button">Shelter Watch</button>
   <button class="tab-btn" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact" type="button">Report a Finding</button>
-  <button class="tab-btn" role="tab" id="tab-contest" aria-controls="panel-contest" aria-selected="false" tabindex="-1" data-tab="contest" type="button">Christmas Contest</button>
+  <button class="tab-btn" data-tab="contactus">Contact</button> <button class="tab-btn" role="tab" id="tab-contest" aria-controls="panel-contest" aria-selected="false" tabindex="-1" data-tab="contest" type="button">Christmas Contest</button>
   <button class="tab-btn" role="tab" id="tab-pantry" aria-controls="panel-pantry" aria-selected="false" tabindex="-1" data-tab="pantry" type="button">Fiona's Pantry<span class="new-dot">New</span></button>
   <button class="tab-btn" role="tab" id="tab-membership" aria-controls="panel-membership" aria-selected="false" tabindex="-1" data-tab="membership" type="button">Membership</button>
 </div></nav>
@@ -892,7 +892,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
       <div class="a-icon"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" focusable="false"><path d="M5 3a1 1 0 0 1 2 0v1h11.6a.5.5 0 0 1 .4.8L15.4 9l3.6 4.2a.5.5 0 0 1-.4.8H7v7a1 1 0 1 1-2 0V3z"/></svg></div>
       <h3>Report a Concern</h3>
       <p>Seen a shelter condition, a zoo incident, or an animal in danger? Tell us the place, the date, and what you saw — photos help. We read every report.</p>
-      <a class="btn" href="mailto:kerrylewis052@gmail.com?subject=Animal%20Welfare%20Concern%20Report">Email a Report</a>
+      <a class="btn" href="#" data-goto-tab="contact">Report a Finding</a>
     </article>
   </div>
 </div></section>
@@ -976,7 +976,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
   <p>Most lost pets are found close to home — sometimes by a neighbor, sometimes weeks later. Take a breath, work these steps, and let the whole community help you look.</p></div>
   <div class="grid grid-3">
     <article class="card"><span class="tag">Step 1</span><h3>Check the list below</h3><p>Our missing-pets ticker lists pets reported lost across Los Angeles, with links to their PawBoost listings. Check it — and check the shelters — every day.</p></article>
-    <article class="card"><span class="tag">Step 2</span><h3>Add your pet to the ticker</h3><p>Email us your pet’s name, a description, a photo, and where and when they were last seen. We’ll add them to the ticker so neighbors all over the city can watch for them.</p><a class="btn btn-light" href="mailto:kerrylewis052@gmail.com?subject=Missing%20Pet%20Report">Report a Missing Pet</a></article>
+    <article class="card"><span class="tag">Step 2</span><h3>Add your pet to the ticker</h3><p>Email us your pet’s name, a description, a photo, and where and when they were last seen. We’ll add them to the ticker so neighbors all over the city can watch for them.</p><a class="btn btn-light" href="#" data-goto-tab="contact">Report a Missing Pet</a></article>
     <article class="card"><span class="tag">Step 3</span><h3>Registered pets come home faster</h3><p>If your pet is in the AWC Community Pet Registry, we already have their photo and registry number on file — a finder can match them and reach you through the Caucus.</p><button class="btn btn-light" type="button" data-scroll-to="pet-registry">About the Registry ↑</button></article>
   </div>
 </div></section>
@@ -989,7 +989,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
     <span class="ticker-item"><a href="https://www.pawboost.com/landing/pet/Lw9ISm9hT-v4CMSGr0jXq0akflv_oBvm/lost-myklo-los-angeles-ca-90062" target="_blank" rel="noopener"><span class="pet-name">Myklo</span> — male dog, medium white with tan/brown patches, six toes on each hind paw, burgundy collar — last seen Nov 14, 2026, Los Angeles 90062</a></span><span class="ticker-sep" aria-hidden="true">★</span>
     <span class="ticker-item"><span class="pet-name">Milo</span> — male black cat with white chest, paws and nose — last seen Nov 14, 2026, N Mission Rd &amp; Daly St, Los Angeles 90031</span><span class="ticker-sep" aria-hidden="true">★</span>
     <span class="ticker-item"><a href="https://www.pawboost.com/landing/pet/JwhCrf0LWAvnMIW_7lyMRJLPHAgN8CKk/lost-ellie-los-angeles-ca-90023" target="_blank" rel="noopener"><span class="pet-name">Ellie</span> — female dog, small husky runt — last seen Nov 3, 2026, Los Angeles 90023 — $300 reward</a></span><span class="ticker-sep" aria-hidden="true">★</span>
-    <span class="ticker-item">Report a missing pet: <a href="mailto:kerrylewis052@gmail.com?subject=Missing%20Pet%20Report">&nbsp;kerrylewis052@gmail.com</a></span><span class="ticker-sep" aria-hidden="true">★</span>
+    <span class="ticker-item">Report a missing pet: <a href="#" data-goto-tab="contact">&nbsp;use the Report a Finding form</a></span><span class="ticker-sep" aria-hidden="true">★</span>
     <span class="ticker-item">Listings checked Nov 22, 2026 — see PawBoost Los Angeles and LA Animal Services Lost Pets for the full lists.</span><span class="ticker-sep" aria-hidden="true">★</span>
   </div></div>
 </div>
@@ -1050,15 +1050,15 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
           <a href="#pd-update">&rsaquo; Update Information</a>
           <a href="#pd-questions">&rsaquo; Common Questions</a>
         </div>
-        <div class="pd-search"><h5>Search a Tag</h5><p>Have a certificate or tag number? Email it to us and we will verify the record for you.</p><p><a class="pd-go" href="mailto:kerrylewis052@gmail.com?subject=Registry%20Tag%20Search" aria-label="Email a tag search">GO</a></p></div>
-        <div class="pd-contact"><h4>Contact Us</h4><p>Email the Registry<br><a href="mailto:kerrylewis052@gmail.com">kerrylewis052@gmail.com</a></p><p>Call the Caucus<br>1-323-425-4125</p></div>
+        <div class="pd-search"><h5>Search a Tag</h5><p>Have a certificate or tag number? Send it through the Verification form on the Contact tab and we will verify the record for you.</p><p><a class="pd-go" href="#" data-goto-tab="contactus" aria-label="Go to the Verification form">GO</a></p></div>
+        <div class="pd-contact"><h4>Contact Us</h4><p>Contact the Registry<br><a href="#" data-goto-tab="contactus">Use the Contact Forms</a></p><p>Call the Caucus<br>1-323-425-4125</p></div>
       </aside>
       <div class="pd-main">
         <h3 class="pd-title">Pet Services Assistant</h3>
         <p>Registration is an essential part of responsible pet care in our community. To make the registration process easier for you, we have provided answers to the most common questions:</p>
         <div class="pd-box" id="pd-register"><h4>Register Now</h4>
           <div class="pd-row"><span>Online &mdash; free, three steps, certificate by email after review</span><button class="pd-arrow" type="button" data-goto-tab="home" aria-label="Go to the registry form">&rsaquo;</button></div>
-          <div class="pd-row"><span>By Email &mdash; send your pet&rsquo;s details to the Caucus</span><a class="pd-arrow" href="mailto:kerrylewis052@gmail.com?subject=Pet%20Registry%20Registration" aria-label="Register by email">&rsaquo;</a></div>
+          <div class="pd-row"><span>Online &mdash; use the Pet Registry form on the Home tab</span><a class="pd-arrow" href="#" data-goto-tab="home" aria-label="Go to the Pet Registry form">&rsaquo;</a></div>
         </div>
         <div class="pd-box" id="pd-requirements"><h4>Requirements</h4>
           <div class="pd-row"><span>Registration Fee</span><strong>FREE &mdash; no payment, no donation required</strong></div>
@@ -1066,8 +1066,8 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
           <div class="pd-row"><span>What You Will Need</span><span>Pet&rsquo;s name, species &amp; breed, age, color, microchip number if any, and your contact details</span></div>
         </div>
         <div class="pd-box" id="pd-update"><h4>Update Information</h4>
-          <div class="pd-row"><span>Moved, or a new phone number</span><a class="pd-arrow" href="mailto:kerrylewis052@gmail.com?subject=Registry%20Update%20-%20Contact%20Change" aria-label="Update contact information">&rsaquo;</a></div>
-          <div class="pd-row"><span>Pet rehomed, or passed away</span><a class="pd-arrow" href="mailto:kerrylewis052@gmail.com?subject=Registry%20Update%20-%20Pet%20Status" aria-label="Update pet status">&rsaquo;</a></div>
+          <div class="pd-row"><span>Moved, or a new phone number</span><a class="pd-arrow" href="#" data-goto-tab="contactus" aria-label="Update contact information">&rsaquo;</a></div>
+          <div class="pd-row"><span>Pet rehomed, or passed away</span><a class="pd-arrow" href="#" data-goto-tab="contactus" aria-label="Update pet status">&rsaquo;</a></div>
         </div>
         <div class="pd-box pd-qa" id="pd-questions"><h4>Common Questions</h4>
           <p><strong>Is this a government license?</strong> No. The AWC Pet Registry is a free registry run by the Animal Welfare Caucus. It does not replace the pet license your city or county requires &mdash; please keep that current too.</p>
@@ -1089,6 +1089,16 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
   <div class="sec-head"><p class="sec-label">Form AWC-510 · Bulletin Board</p><h2>Public Notices</h2>
   <p>Official statements and announcements from the Animal Welfare Caucus, published for the public record.</p></div>
 
+  <article class="news-article">
+    <p class="news-meta">Policy &bull; December 2, 2026 &bull; Los Angeles, California</p>
+    <h3>Communication and Contact Policy &mdash; Adopted</h3>
+    <p>The Animal Welfare Caucus has adopted a Communication and Contact Policy, approved by the Founder &amp; Chair on December 2, 2026 and effective on approval. Email is discontinued as a public contact channel: the public contacts the Caucus only through the subject-based Contact Forms on this website, the AI Pop-Up Chat, or an Agent Request submitted through the Contact Form. Case details are released for open cases only, and only where the information has already been made public. Every notice and release issued by the Caucus is recorded in the Public Tracker on this site, and every notice published to Facebook carries the disclaimer set out in the policy.</p>
+    <details class="policy-full"><summary>Read the full policy</summary>
+    <p class="policy-line"><strong>Communication and Contact Policy</strong></p>
+    <p class="policy-line">Effective Date: Upon approval by the Authorized Approver &middot; Approved By: Kerry B Lewis &middot; Approval Date: December 2, 2026</p>
+    <p class="policy-line">Approval Date: December 2, 2026</p><p class="policy-line"><strong>1. Purpose</strong></p><p class="policy-line">This Policy establishes the sole approved methods for contacting the Organization, how public inquiries are handled, and how verified information, case details, notices, and releases are made available.</p><p class="policy-line"><strong>2. Discontinuation of Email Contact</strong></p><p class="policy-line">Email contact of any sort is discontinued as an official channel of communication.</p><p class="policy-line">Email addresses will be removed from the website and all public-facing materials.</p><p class="policy-line">The public may not contact the Organization or any individual representative by email.</p><p class="policy-line">All inquiries must use the approved channels provided in Section 3. Email inquiries will not be monitored for response under this Policy.</p><p class="policy-line"><strong>3. Approved Contact Channels</strong></p><p class="policy-line">The only approved channels for public contact are:</p><p class="policy-line">Subject-Based Contact Forms</p><p class="policy-line">AI Pop-Up Chat</p><p class="policy-line">Agent Request submitted through the Contact Form</p><p class="policy-line">No other channel constitutes official contact.</p><p class="policy-line"><strong>4. Subject-Based Contact Forms</strong></p><p class="policy-line">Contact Forms will be organized by subject so inquiries are routed correctly. Subjects will include, at minimum:</p><p class="policy-line">General Inquiry: Questions about who we are and what we do</p><p class="policy-line">Verification: Requests for information on how to verify the Organization</p><p class="policy-line">Case Inquiry: Requests for details on an open case</p><p class="policy-line">Media and Public Notices</p><p class="policy-line">Partnership and Community Support</p><p class="policy-line">Report a Concern</p><p class="policy-line">Each form will require the information needed to process that subject. Incomplete submissions may not receive a response.</p><p class="policy-line"><strong>5. AI Pop-Up Chat</strong></p><p class="policy-line">The website will provide an AI Pop-Up Chat to answer questions related to:</p><p class="policy-line">Who we are</p><p class="policy-line">What we do</p><p class="policy-line">How the public can verify us</p><p class="policy-line">The AI Chat will provide only verified, public information.</p><p class="policy-line">The AI Chat will not disclose internal emails, internal communications, or case details that have not been publicly provided.</p><p class="policy-line"><strong>6. Request to Speak With an Agent</strong></p><p class="policy-line">A visitor may request to speak with an Agent through the Contact Form by providing:</p><p class="policy-line">Full Name</p><p class="policy-line">State</p><p class="policy-line">Email Address for Reply</p><p class="policy-line">Reason for Contact</p><p class="policy-line">The email address provided in this form is for reply purposes only. It does not reinstate email as a general contact channel. Agent responses will be limited to the subject and information provided in the request.</p><p class="policy-line"><strong>7. Case Details</strong></p><p class="policy-line">The public may request Case Details for cases that are currently Open.</p><p class="policy-line">Case Details will be limited to information that has been publicly provided for that case.</p><p class="policy-line">The Organization will not release internal emails, internal case files, or Case Details that have not been publicly provided.</p><p class="policy-line">Closed cases, internal deliberations, and unpublished materials are not subject to disclosure under this Policy.</p><p class="policy-line"><strong>8. Verification</strong></p><p class="policy-line">Verification information will be made available through the Contact Forms, the AI Pop-Up Chat, and the Public Tracker described in Section 9. No verification will be provided through unofficial channels, including direct email or direct messages outside the approved process.</p><p class="policy-line"><strong>9. Public Tracker</strong></p><p class="policy-line">The Public Tracker must be maintained to include:</p><p class="policy-line">All Verified Details</p><p class="policy-line">All Notices issued by the Organization</p><p class="policy-line">All Releases issued by the Organization</p><p class="policy-line">No notice or release is considered complete for public purposes until it is reflected in the Tracker.</p><p class="policy-line"><strong>10. Notices Published to Facebook</strong></p><p class="policy-line">Any Notice published to Facebook, whether as a post, image, or document, must include the following disclaimer written at the bottom:</p><p class="policy-line"><em>Disclaimer: This notice is provided for public information purposes only. It reflects verified information released by the Organization at the time of publication. For the complete record of verified details, notices, and releases, please refer to the Public Tracker and use the approved Contact Forms on our official website. Internal emails and unpublished case details are not released.</em></p><p class="policy-line"><strong>11. Enforcement</strong></p><p class="policy-line">This Policy takes effect when approved by the Authorized Approver.</p><p class="policy-line">Upon effect, all website references to email contact will be removed.</p><p class="policy-line">Staff, volunteers, and representatives will direct all public inquiries to the approved channels in this Policy.</p>
+    </details>
+  </article>
   <article class="news-article">
     <p class="news-meta">Report • November 29, 2026 • Skid Row, Los Angeles</p>
     <h3>Skid Row: Report Sent to LA Animal Services</h3>
@@ -1207,7 +1217,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
     <div class="media-contact">
       <h4>Media Contact</h4>
       <p>Dr. Kerry B. Lewis, Founder &amp; Chair<br>
-      Email: <a href="mailto:kerrylewis052@gmail.com">kerrylewis052@gmail.com</a><br>
+      Media inquiries: <a href="#" data-goto-tab="contactus">Media and Public Notices form</a><br>
       Phone: <a href="tel:3234254125">(323) 425-4125</a><br>
       Web: <a href="https://awc-org.org">awc-org.org</a></p>
     </div>
@@ -1607,7 +1617,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
         </div>
       </article>
     </div>
-    <p class="abuse-note">To report a name for this list, send the name and the official source to the Caucus at <a href="mailto:kerrylewis052@gmail.com?subject=ABUSE%20Watch%20List%20Report">kerrylewis052@gmail.com</a>. A tip alone does not put a name on the list — every entry is verified against an official source first.</p>
+    <p class="abuse-note">To report a name for this list, send the name and the official source through the <a href="#" data-goto-tab="contact">Report a Concern form</a>. A tip alone does not put a name on the list — every entry is verified against an official source first.</p>
   </div>
 
   <div class="alert-red" style="margin-bottom:20px"><strong>The citywide picture (2024, reported figures):</strong> 91% of dogs and 81% of cats who entered LA city shelters left alive — meaning roughly 1 in 5 cats did not. Chesterfield Square / South LA has been reported as the most crowded shelter in the system, and reporting since 2022 has documented dogs going weeks without walks when volunteer coverage falls short. That is why every shelter below has a named watch focus.</div>
@@ -1644,6 +1654,19 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
         <p>The Caucus has filed a formal complaint with Iowa Attorney General Brenna Bird, asking her office to review the Linn County Sheriff&rsquo;s Office investigation into the death of Gemma, the 14-year-old deaf dog found dead on November 24, 2026. The complaint documents an investigation declared complete in eight days, with no arrest, despite doorbell camera footage the Sheriff&rsquo;s Office acknowledges exists; a five-day gap in Gemma&rsquo;s custody, November 16&ndash;21, that has never been publicly explained; a cause of death left &ldquo;undetermined&rdquo; with no answer on whether a necropsy was performed; and two written demands from the Caucus, sent November 25 and 27, that have gone unanswered to date. The complaint concerns the investigation itself &mdash; the charging decision remains with County Attorney Nick Maybanks and is due in writing by December 13, 2026. Copies went to the Linn County Board of Supervisors and the County Attorney&rsquo;s Office. A Notice of Action was posted to the Caucus Facebook Page today.</p>
         <div class="sw-status">
           <span class="sw-chip waiting">Awaiting reply &middot; Due Dec 16, 2026</span>
+        </div>
+      </div>
+    </article>
+    <article class="sw-entry" data-cat="zoo">
+      <div class="sw-entry-card">
+        <div class="sw-entry-top">
+          <span class="sw-date">Wed &middot; Dec 2, 2026</span>
+          <span class="sw-cat">Cincinnati Zoo</span>
+        </div>
+        <h3>Justice for Fiona &mdash; Formal complaint filed with the U.S. Department of Agriculture</h3>
+        <p>The Caucus has filed a formal complaint with USDA APHIS Animal Care against the Cincinnati Zoo &amp; Botanical Garden over the death of Fiona, the 9-year-old Nile hippo who swallowed a visitor&rsquo;s knit hat on November 8, 2026, and died on November 19, 2026. The complaint asks the USDA for a formal investigation; a compliance determination covering the period before the Zoo&rsquo;s remediation of Hippo Cove; an object-entry audit of all exhibits; and enforcement under the Animal Welfare Act. It documents the Zoo&rsquo;s own findings &mdash; a necropsy that found the hat in Fiona&rsquo;s small intestine, and remediation (netting installed, ceiling fans removed) completed by November 23, 2026 &mdash; and the enclosure&rsquo;s incident history back to 1923. Copies went to the AZA Accreditation Department and the Hamilton County Prosecuting Attorney. Case AWC-2026-007. Written acknowledgment demanded by December 16, 2026.</p>
+        <div class="sw-status">
+          <span class="sw-chip waiting">Awaiting acknowledgment &middot; Due Dec 16, 2026</span>
         </div>
       </div>
     </article>
@@ -2085,7 +2108,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 
   </div>
   <p class="sw-empty" id="swEmptyNote">No updates in this section yet — new entries are added as things happen.</p>
-  <p style="font-size:.9rem;color:var(--muted);margin-top:12px">Shelter addresses: LA Animal Services. Citywide live-outcome figures for 2024 as reported by the Los Angeles Times. General LA Animal Services line: <strong>(888) 452-7381</strong>. Saw something at a shelter that concerns you? Report it to the Caucus at <a href="mailto:kerrylewis052@gmail.com?subject=Shelter%20Watch%20Report">kerrylewis052@gmail.com</a> — include the shelter, date, and what you saw.</p>
+  <p style="font-size:.9rem;color:var(--muted);margin-top:12px">Shelter addresses: LA Animal Services. Citywide live-outcome figures for 2024 as reported by the Los Angeles Times. General LA Animal Services line: <strong>(888) 452-7381</strong>. Saw something at a shelter that concerns you? Report it to the Caucus through the <a href="#" data-goto-tab="contact">Report a Finding form</a> — include the shelter, date, and what you saw.</p>
   <p style="font-size:.9rem;color:var(--muted)">Also watched: the <strong>Los Angeles Zoo</strong> (5333 Zoo Drive, Los Angeles) under Zoo Watch — elephant program future, enclosure safeguards, and public reporting after any animal death or transfer.</p>
 </div></section>
 </div><!-- /panel-shelter-watch -->
@@ -2443,7 +2466,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
       <li>Have <strong>no history of animal abuse or neglect</strong> — a verified history means disqualification and a ban</li>
     </ul></div>
   </div>
-  <div class="notice" style="margin-top:20px"><div><strong>Mark your calendar</strong><p>Entries open <strong>December 1, 2026</strong> and close <strong>December 31, 2026</strong>. Voting runs through <strong>January 1, 2027</strong>. Winners announced <strong>January 5, 2027</strong>. Questions? Email <a href="mailto:kerrylewis052@gmail.com?subject=Christmas%20Contest%20—%20Animal%20Welfare%20Caucus">kerrylewis052@gmail.com</a>.</p></div></div>
+  <div class="notice" style="margin-top:20px"><div><strong>Mark your calendar</strong><p>Entries open <strong>December 1, 2026</strong> and close <strong>December 31, 2026</strong>. Voting runs through <strong>January 1, 2027</strong>. Winners announced <strong>January 5, 2027</strong>. Questions? Use the <a href="#" data-goto-tab="contactus">General Inquiry form</a> on the Contact tab.</p></div></div>
 </div></section>
 </div><!-- /panel-contest -->
 
@@ -2639,8 +2662,8 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
           </select></div>
       </div>
       <div class="field"><label for="rDetails">Details *</label><textarea id="rDetails" required placeholder="What did you see, and when? e.g. “Tuesday evening — wet food shelf empty, dry food fine, door won't latch.”"></textarea></div>
-      <button class="btn btn-gold" type="submit">Send Report by Email →</button>
-      <p class="form-note" style="margin-top:12px">This opens a ready-to-send email to the Caucus at kerrylewis052@gmail.com in your mail app. Nothing is stored on this page.</p>
+      <button class="btn btn-gold" type="submit">Send Report</button>
+      <p class="form-note" style="margin-top:12px">Reports go straight to the Caucus. Nothing is stored on this page.</p>
       <p id="reportMsg" aria-live="polite"></p>
     </form>
   </div>
@@ -2665,8 +2688,8 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
       </div>
       <div class="field"><label for="hSpot">Describe the spot *</label><textarea id="hSpot" required placeholder="Where exactly would the cabinet stand? Is it visible from the street, reachable 24/7, and somewhere you can keep an eye on? Do you own the spot, or who would need to say yes?"></textarea></div>
       <div class="field"><label for="hWhy">Anything else?</label><textarea id="hWhy" placeholder="Can you help check and tidy the pantry? Any pets of your own? Anything the Caucus should know? (Optional)"></textarea></div>
-      <button class="btn btn-gold" type="submit">Send Hosting Offer by Email →</button>
-      <p class="form-note" style="margin-top:12px">This opens a ready-to-send email to the Caucus at kerrylewis052@gmail.com. Every hosting offer is read by the Caucus — hosts are approved by the Founder &amp; Chair, and founding hosts get their name on the pantry door.</p>
+      <button class="btn btn-gold" type="submit">Send Hosting Offer</button>
+      <p class="form-note" style="margin-top:12px">Hosting offers go straight to the Caucus. Every hosting offer is read by the Caucus — hosts are approved by the Founder &amp; Chair, and founding hosts get their name on the pantry door.</p>
       <p id="hostMsg" aria-live="polite"></p>
     </form>
   </div>
@@ -2676,13 +2699,124 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 </div><!-- /panel-pantry -->
 
 <!-- MEMBERSHIP PANEL -->
+<div class="tab-panel" id="panel-membership" role="tabpanel" aria-labelledby="tab-membership" data-panel="contactus" hidden>
+ <section id="contactus"><div class="wrap">
+  <div class="sec-head"><p class="sec-label">Form AWC-415 &middot; Contact</p><h2>Contact the Caucus</h2>
+  <p>Under the Caucus&rsquo;s Communication and Contact Policy, adopted December 2, 2026, the Caucus does not take public inquiries by email. Use the subject forms below &mdash; every submission is reviewed by the Founder &amp; Chair. To speak with an agent, use the Agent Request form. Case details are available for open cases only, and only for information already made public.</p></div>
+  <div class="grid grid-3">
+    <article class="card"><h3>General Inquiry</h3><p>Questions about who we are and what we do.</p><button class="btn btn-light ct-toggle" type="button" data-ct-form="ctGeneral" aria-expanded="false">Open the form</button></article>
+    <article class="card"><h3>Verification</h3><p>Requests for information on how to verify the Caucus &mdash; our filing, our EIN, and our public record.</p><button class="btn btn-light ct-toggle" type="button" data-ct-form="ctVerification" aria-expanded="false">Open the form</button></article>
+    <article class="card"><h3>Case Inquiry</h3><p>Requests for details on an open case. Details are limited to information already made public for that case.</p><button class="btn btn-light ct-toggle" type="button" data-ct-form="ctCase" aria-expanded="false">Open the form</button></article>
+    <article class="card"><h3>Media and Public Notices</h3><p>Press inquiries and questions about the Caucus&rsquo;s notices and releases.</p><button class="btn btn-light ct-toggle" type="button" data-ct-form="ctMedia" aria-expanded="false">Open the form</button></article>
+    <article class="card"><h3>Partnership and Community Support</h3><p>Rescues, clinics, community groups, and agencies &mdash; coordinate with the Caucus.</p><button class="btn btn-light ct-toggle" type="button" data-ct-form="ctPartner" aria-expanded="false">Open the form</button></article>
+    <article class="card"><h3>Report a Concern</h3><p>A shelter condition, a zoo incident, an animal in danger &mdash; file a finding on the Report a Finding tab.</p><a class="btn btn-light" href="#" data-goto-tab="contact">Go to Report a Finding</a></article>
+    <article class="card"><h3>Request to Speak With an Agent</h3><p>Ask for an agent response. The email address you provide is for reply purposes only &mdash; it does not reinstate email as a general contact channel.</p><button class="btn btn-light ct-toggle" type="button" data-ct-form="ctAgent" aria-expanded="false">Open the form</button></article>
+  </div>
+  <div class="gi-form-wrap ct-wrap" id="ctGeneral" hidden>
+    <h3>General Inquiry</h3>
+    <form class="ct-form" method="post" novalidate>
+      <input type="hidden" name="_subject" value="AWC Contact — General Inquiry">
+      <input type="hidden" name="_template" value="table">
+      <div class="form-grid">
+        <div class="field"><label>Full name <span class="req" aria-hidden="true">*</span></label><input name="Full name" type="text" autocomplete="name" required></div>
+        <div class="field"><label>State <span class="req" aria-hidden="true">*</span></label><input name="State" type="text" autocomplete="address-level1" required></div>
+        <div class="field"><label>Email address for reply <span class="req" aria-hidden="true">*</span></label><input name="Email address for reply" type="email" autocomplete="email" required></div>
+        
+      </div>
+      <div class="field"><label>Message <span class="req" aria-hidden="true">*</span></label><textarea name="Message" required></textarea></div>
+      <div class="gi-actions"><button class="btn btn-gold" type="submit">Send</button><button class="btn btn-light ct-close" type="button">Close</button></div>
+      <p class="gi-status ct-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="gi-form-wrap ct-wrap" id="ctVerification" hidden>
+    <h3>Verification</h3>
+    <form class="ct-form" method="post" novalidate>
+      <input type="hidden" name="_subject" value="AWC Contact — Verification">
+      <input type="hidden" name="_template" value="table">
+      <div class="form-grid">
+        <div class="field"><label>Full name <span class="req" aria-hidden="true">*</span></label><input name="Full name" type="text" autocomplete="name" required></div>
+        <div class="field"><label>State <span class="req" aria-hidden="true">*</span></label><input name="State" type="text" autocomplete="address-level1" required></div>
+        <div class="field"><label>Email address for reply <span class="req" aria-hidden="true">*</span></label><input name="Email address for reply" type="email" autocomplete="email" required></div>
+        
+      </div>
+      <div class="field"><label>Message <span class="req" aria-hidden="true">*</span></label><textarea name="Message" required></textarea></div>
+      <div class="gi-actions"><button class="btn btn-gold" type="submit">Send</button><button class="btn btn-light ct-close" type="button">Close</button></div>
+      <p class="gi-status ct-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="gi-form-wrap ct-wrap" id="ctCase" hidden>
+    <h3>Case Inquiry</h3>
+    <form class="ct-form" method="post" novalidate>
+      <input type="hidden" name="_subject" value="AWC Contact — Case Inquiry">
+      <input type="hidden" name="_template" value="table">
+      <div class="form-grid">
+        <div class="field"><label>Full name <span class="req" aria-hidden="true">*</span></label><input name="Full name" type="text" autocomplete="name" required></div>
+        <div class="field"><label>State <span class="req" aria-hidden="true">*</span></label><input name="State" type="text" autocomplete="address-level1" required></div>
+        <div class="field"><label>Email address for reply <span class="req" aria-hidden="true">*</span></label><input name="Email address for reply" type="email" autocomplete="email" required></div>
+        <div class="field"><label>Case (name or case number)</label><input name="Case" type="text"></div>
+      </div>
+      <div class="field"><label>Message <span class="req" aria-hidden="true">*</span></label><textarea name="Message" required></textarea></div>
+      <div class="gi-actions"><button class="btn btn-gold" type="submit">Send</button><button class="btn btn-light ct-close" type="button">Close</button></div>
+      <p class="gi-status ct-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="gi-form-wrap ct-wrap" id="ctMedia" hidden>
+    <h3>Media and Public Notices</h3>
+    <form class="ct-form" method="post" novalidate>
+      <input type="hidden" name="_subject" value="AWC Contact — Media and Public Notices">
+      <input type="hidden" name="_template" value="table">
+      <div class="form-grid">
+        <div class="field"><label>Full name <span class="req" aria-hidden="true">*</span></label><input name="Full name" type="text" autocomplete="name" required></div>
+        <div class="field"><label>State <span class="req" aria-hidden="true">*</span></label><input name="State" type="text" autocomplete="address-level1" required></div>
+        <div class="field"><label>Email address for reply <span class="req" aria-hidden="true">*</span></label><input name="Email address for reply" type="email" autocomplete="email" required></div>
+        <div class="field"><label>Outlet / organization</label><input name="Outlet" type="text"></div>
+      </div>
+      <div class="field"><label>Message <span class="req" aria-hidden="true">*</span></label><textarea name="Message" required></textarea></div>
+      <div class="gi-actions"><button class="btn btn-gold" type="submit">Send</button><button class="btn btn-light ct-close" type="button">Close</button></div>
+      <p class="gi-status ct-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="gi-form-wrap ct-wrap" id="ctPartner" hidden>
+    <h3>Partnership and Community Support</h3>
+    <form class="ct-form" method="post" novalidate>
+      <input type="hidden" name="_subject" value="AWC Contact — Partnership and Community Support">
+      <input type="hidden" name="_template" value="table">
+      <div class="form-grid">
+        <div class="field"><label>Full name <span class="req" aria-hidden="true">*</span></label><input name="Full name" type="text" autocomplete="name" required></div>
+        <div class="field"><label>State <span class="req" aria-hidden="true">*</span></label><input name="State" type="text" autocomplete="address-level1" required></div>
+        <div class="field"><label>Email address for reply <span class="req" aria-hidden="true">*</span></label><input name="Email address for reply" type="email" autocomplete="email" required></div>
+        <div class="field"><label>Organization</label><input name="Organization" type="text"></div>
+      </div>
+      <div class="field"><label>Message <span class="req" aria-hidden="true">*</span></label><textarea name="Message" required></textarea></div>
+      <div class="gi-actions"><button class="btn btn-gold" type="submit">Send</button><button class="btn btn-light ct-close" type="button">Close</button></div>
+      <p class="gi-status ct-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="gi-form-wrap ct-wrap" id="ctAgent" hidden>
+    <h3>Request to Speak With an Agent</h3>
+    <form class="ct-form" method="post" novalidate>
+      <input type="hidden" name="_subject" value="AWC Contact — Agent Request">
+      <input type="hidden" name="_template" value="table">
+      <div class="form-grid">
+        <div class="field"><label>Full name <span class="req" aria-hidden="true">*</span></label><input name="Full name" type="text" autocomplete="name" required></div>
+        <div class="field"><label>State <span class="req" aria-hidden="true">*</span></label><input name="State" type="text" autocomplete="address-level1" required></div>
+        <div class="field"><label>Email address for reply <span class="req" aria-hidden="true">*</span></label><input name="Email Address for Reply" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label>Reason for contact <span class="req" aria-hidden="true">*</span></label><textarea name="Reason for Contact" required></textarea></div>
+      <p class="form-note">Agent responses are limited to the subject and information provided in this request.</p>
+      <div class="gi-actions"><button class="btn btn-gold" type="submit">Send request</button><button class="btn btn-light ct-close" type="button">Close</button></div>
+      <p class="gi-status ct-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+ </div></section>
+</div>
 <div class="tab-panel" id="panel-membership" role="tabpanel" aria-labelledby="tab-membership" data-panel="membership" hidden>
 <div id="memberComingSoon">
 <div class="contest-hero"><div class="wrap">
   <span class="contest-badge" id="memberStatusBadge">&#9733; Coming Soon &#9733;</span>
   <h2>Become a <em>Member</em></h2>
   <p>Membership in The Animal Welfare Caucus opens in <strong>Fall 2027</strong>. When it opens, you will be able to join right here on this page.</p>
-  <p>Until then, this tab stays right here so you know it is coming. Questions about membership? Write to us at <a href="mailto:kerrylewis052@gmail.com">kerrylewis052@gmail.com</a>.</p>
+  <p>Until then, this tab stays right here so you know it is coming. Questions about membership? Use the <a href="#" data-goto-tab="contactus">General Inquiry form</a> on the Contact tab.</p>
 </div></div>
 </div>
 
@@ -2745,7 +2879,7 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
       <div class="field"><label><input type="checkbox" id="memAgree"> I support the purpose of The Animal Welfare Caucus and agree to follow its bylaws. *</label></div>
       <div class="field"><label><input type="checkbox" id="memDues"> I understand dues are not donations and are not tax-deductible. *</label></div>
       <button class="btn btn-gold" type="submit" id="memSubmitBtn">Submit Membership Application</button>
-      <p class="form-note" style="margin-top:12px">Applications go to the Caucus at kerrylewis052@gmail.com for review. Nothing is stored on this page.</p>
+      <p class="form-note" style="margin-top:12px">Applications go to the Caucus for review. Nothing is stored on this page.</p>
       <p id="memErr" aria-live="polite"></p>
       <p id="memSubmitStatus" aria-live="polite"></p>
     </form>
@@ -2781,12 +2915,12 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
         <h3 style="margin:0">Animal Welfare Caucus</h3>
       </div>
       <p style="margin:0;font-size:.94rem">A voice for the voiceless. Founded November 2026 in Los Angeles, California, by Dr. Kerry B. Lewis after the death of Fiona the hippo. The Caucus is based in Los Angeles and watches nationwide — cases from anywhere in the United States.</p>
-      <p style="font-size:.94rem">Email: <a href="mailto:kerrylewis052@gmail.com" style="display:inline;padding:0;min-height:0">kerrylewis052@gmail.com</a><br>Phone: (323) 425-4125</p>
+      <p style="font-size:.94rem">Contact: <a href="#" data-goto-tab="contactus" style="display:inline;padding:0;min-height:0">use the Contact Forms on this site</a><br>Phone: (323) 425-4125</p>
       <p class="foot-hours"><strong>Caucus Hours:</strong> Monday–Friday, 7:00 AM – 7:00 PM<br>Closed Saturdays, Sundays, and all holidays — but reports are always open.<br>Holiday closures: closed Thu Dec 24–Fri Dec 25, 2026, reopening Mon Dec 28, 2026; closed Fri Jan 1–Sat Jan 2, 2027, reopening Mon Jan 4, 2027.</p>
     </div>
     <div><h3>About</h3><a href="#" data-goto-tab="home">Our Mission</a><a href="#" data-goto-tab="policy">Policy Platform</a><a href="#" data-goto-tab="projects">Projects</a><a href="#" data-goto-tab="memorial">In Memoriam</a></div>
     <div><h3>Take Action</h3><a href="#" data-goto-tab="shelter-watch">Shelter Watch List</a><a href="#" data-goto-tab="pantry">Fiona's Pantry</a></div>
-    <div><h3>Help an Animal Now</h3><a href="tel:8884527381">LA Animal Services: (888) 452-7381</a><a href="mailto:ani.foster@lacity.org">Foster: ani.foster@lacity.org</a><a href="mailto:kerrylewis052@gmail.com?subject=Animal%20Emergency%20Report">Report to the Caucus</a></div>
+    <div><h3>Help an Animal Now</h3><a href="tel:8884527381">LA Animal Services: (888) 452-7381</a><a href="mailto:ani.foster@lacity.org">Foster: ani.foster@lacity.org</a><a href="#" data-goto-tab="contact">Report to the Caucus</a></div>
   </div>
   <div class="foot-disclaimer" role="region" aria-label="Legal Disclaimer">
     <p class="foot-disclaimer-label">Legal Disclaimer</p>
@@ -2972,43 +3106,43 @@ show(0);restart();
     tabH.addEventListener('click',function(){ showPantryForm('host'); });
   }
 
-  function pantryMailto(subject,lines){
-    var body=lines.filter(function(x){ return x; }).join('\n');
-    window.location.href='mailto:kerrylewis052@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  }
-
   var reportForm=document.getElementById('reportForm');
   if(reportForm) reportForm.addEventListener('submit',function(e){
     e.preventDefault();
     var pantry=document.getElementById('rPantry').value,type=document.getElementById('rType').value,details=document.getElementById('rDetails').value.trim();
     var msg=document.getElementById('reportMsg');
-    if(!pantry||!type||!details){ msg.style.color='#b31942'; msg.textContent='Please choose the pantry, the report type, and add a few details — then the email is ready to send.'; return; }
-    msg.style.color=''; msg.textContent='Opening your mail app with the report ready to send…';
-    pantryMailto("Fiona's Pantry — Report: "+type,[
-      "FIONA'S PANTRY — PANTRY REPORT","",
-      'Pantry: '+pantry,
-      'Report type: '+type,
-      'Name: '+(document.getElementById('rName').value.trim()||'(anonymous)'),
-      'Email: '+(document.getElementById('rEmail').value.trim()||'(not given)'),"",
-      'Details:',details
-    ]);
+    if(!pantry||!type||!details){ msg.style.color='#b31942'; msg.textContent='Please choose the pantry, the report type, and add a few details.'; return; }
+    msg.style.color=''; msg.textContent='Sending your report to the Caucus\u2026';
+    var fd=new FormData();
+    fd.append('_subject',"Fiona's Pantry \u2014 Report: "+type);
+    fd.append('_template','table');
+    fd.append('Pantry',pantry);
+    fd.append('Report type',type);
+    fd.append('Name',document.getElementById('rName').value.trim()||'(anonymous)');
+    fd.append('Email',document.getElementById('rEmail').value.trim()||'(not given)');
+    fd.append('Details',details);
+    fetch('https://formsubmit.co/ajax/kerrylewis052@gmail.com',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+    .then(function(r){ if(!r.ok) throw new Error('send failed'); msg.textContent='Thank you \u2014 your report has been sent to the Caucus.'; reportForm.reset(); })
+    .catch(function(){ msg.style.color='#b31942'; msg.textContent='Your report could not be sent just now \u2014 please try again in a few minutes.'; });
   });
-
-  var hostForm=document.getElementById('hostForm');
+   var hostForm=document.getElementById('hostForm');
   if(hostForm) hostForm.addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('hName').value.trim(),email=document.getElementById('hEmail').value.trim(),
         hood=document.getElementById('hHood').value.trim(),type=document.getElementById('hType').value,spot=document.getElementById('hSpot').value.trim();
     var msg=document.getElementById('hostMsg');
-    if(!name||!email||!hood||!type||!spot){ msg.style.color='#b31942'; msg.textContent='Please fill in every required field — then the email is ready to send.'; return; }
-    msg.style.color=''; msg.textContent='Opening your mail app with your hosting offer ready to send…';
-    pantryMailto("Fiona's Pantry — Hosting Offer: "+hood,[
-      "FIONA'S PANTRY — OFFER TO HOST","",
-      'Name: '+name,'Email: '+email,'Neighborhood: '+hood,'Location type: '+type,"",
-      'The spot:',spot,"",
-      'Anything else:',document.getElementById('hWhy').value.trim()||'(none)'
-    ]);
-  });
+    if(!name||!email||!hood||!type||!spot){ msg.style.color='#b31942'; msg.textContent='Please fill in every required field.'; return; }
+    msg.style.color=''; msg.textContent='Sending your hosting offer to the Caucus\u2026';
+    var fd=new FormData();
+    fd.append('_subject',"Fiona's Pantry \u2014 Hosting Offer: "+hood);
+    fd.append('_template','table');
+    fd.append('Name',name); fd.append('Email',email); fd.append('Neighborhood',hood);
+    fd.append('Location type',type); fd.append('The spot',spot);
+    fd.append('Anything else',document.getElementById('hWhy').value.trim()||'(none)');
+    fetch('https://formsubmit.co/ajax/kerrylewis052@gmail.com',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+    .then(function(r){ if(!r.ok) throw new Error('send failed'); msg.textContent='Thank you \u2014 your hosting offer has been sent to the Caucus.'; hostForm.reset(); })
+    .catch(function(){ msg.style.color='#b31942'; msg.textContent='Your offer could not be sent just now \u2014 please try again in a few minutes.'; });
+  
 })();
 </script>
 <script>
@@ -3637,5 +3771,130 @@ show(0);restart();
   sync();
 })();
 </script>
+
+<style>
+.ct-wrap{margin-top:18px}
+.policy-full{margin-top:10px;border:1px solid var(--border,#ddd);border-radius:8px;padding:12px 16px;background:#fafafa}
+.policy-full summary{cursor:pointer;font-weight:700;color:#0a2340}
+.policy-line{margin:6px 0;font-size:.94rem;line-height:1.5}
+.awc-chat-btn{position:fixed;right:18px;bottom:18px;z-index:9998;background:#0a2340;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.awc-chat-btn:hover{background:#12325c}
+.awc-chat-panel{position:fixed;right:18px;bottom:78px;z-index:9999;width:min(370px,94vw);max-height:72vh;display:flex;flex-direction:column;background:#fff;border:1px solid #0a2340;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.4);overflow:hidden}
+.awc-chat-head{background:#0a2340;color:#fff;padding:12px 16px}
+.awc-chat-head strong{display:block;font-size:16px}
+.awc-chat-head span{font-size:12px;color:#ffd75e}
+.awc-chat-log{padding:12px 16px;overflow-y:auto;font-size:14px;line-height:1.5}
+.awc-chat-msg{margin:0 0 10px;padding:9px 12px;border-radius:10px}
+.awc-chat-msg.bot{background:#eef3fa;color:#14243c}
+.awc-chat-msg.user{background:#fdf6dd;color:#3d3410;text-align:left}
+.awc-chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.awc-chat-chip{background:#fff;border:1px solid #0a2340;color:#0a2340;border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.awc-chat-chip:hover{background:#eef3fa}
+.awc-chat-goto{margin-top:8px;background:#c9a227;color:#0a2340;border:none;border-radius:6px;padding:7px 12px;font-weight:800;cursor:pointer}
+.awc-chat-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #ddd}
+.awc-chat-row input{flex:1;padding:9px;border:1px solid #bbb;border-radius:6px;font-size:14px}
+.awc-chat-row button{background:#0a2340;color:#fff;border:none;border-radius:6px;padding:9px 14px;font-weight:700;cursor:pointer}
+</style>
+<button id="awcChatBtn" class="awc-chat-btn" type="button" aria-haspopup="dialog" aria-expanded="false">Ask AWC</button>
+<div id="awcChatPanel" class="awc-chat-panel" role="dialog" aria-label="Ask AWC chat" hidden>
+  <div class="awc-chat-head"><strong>Ask AWC</strong><span>Verified public information only</span></div>
+  <div class="awc-chat-log" id="awcChatLog"></div>
+  <div class="awc-chat-chips" id="awcChatChips">
+    <button type="button" class="awc-chat-chip" data-q="Who are you?">Who are you?</button>
+    <button type="button" class="awc-chat-chip" data-q="What do you do?">What do you do?</button>
+    <button type="button" class="awc-chat-chip" data-q="How can I verify the Caucus?">Verify the Caucus</button>
+    <button type="button" class="awc-chat-chip" data-q="How do I contact you?">Contact</button>
+    <button type="button" class="awc-chat-chip" data-q="Case details">Case details</button>
+    <button type="button" class="awc-chat-chip" data-q="Report a concern">Report a concern</button>
+  </div>
+  <div class="awc-chat-row">
+    <input id="awcChatInput" type="text" placeholder="Ask about the Caucus..." aria-label="Type your question">
+    <button id="awcChatSend" type="button">Send</button>
+  </div>
+</div>
+<script>
+(function(){
+  /* Contact subject forms (Form AWC-415) */
+  document.querySelectorAll('.ct-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-ct-form');
+      document.querySelectorAll('.ct-wrap').forEach(function(w){
+        if(w.id===id){ w.hidden=!w.hidden; btn.setAttribute('aria-expanded', String(!w.hidden)); }
+        else { w.hidden=true; }
+      });
+      document.querySelectorAll('.ct-toggle').forEach(function(b){ if(b!==btn) b.setAttribute('aria-expanded','false'); });
+    });
+  });
+  document.querySelectorAll('.ct-close').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var w=btn.closest('.ct-wrap'); if(w) w.hidden=true;
+      document.querySelectorAll('.ct-toggle').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    });
+  });
+  document.querySelectorAll('.ct-form').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var status=form.querySelector('.ct-status');
+      var ok=true;
+      form.querySelectorAll('[required]').forEach(function(f){ if(!f.value.trim()) ok=false; });
+      if(!ok){ if(status){ status.style.color='#b31942'; status.textContent='Please complete every required field.'; } return; }
+      if(status){ status.style.color=''; status.textContent='Sending\u2026'; }
+      fetch('https://formsubmit.co/ajax/kerrylewis052@gmail.com',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('send failed');
+        if(status) status.textContent='Thank you \u2014 your submission has been sent. Every submission is reviewed by the Founder & Chair.';
+        form.reset(); })
+      .catch(function(){ if(status){ status.style.color='#b31942'; status.textContent='Your submission could not be sent just now \u2014 please try again in a few minutes.'; } });
+    });
+  });
+
+  /* AI Pop-Up Chat — verified public information only */
+  var KB=[
+    {k:['verify','verification','legit','real','scam','fake','ein','filing','filed','registered','registration','nonprofit','501','tax','prove','proof'], a:'You can verify the Caucus three ways. (1) California Secretary of State business search: ANIMAL WELFARE CAUCUS AWC, a nonprofit mutual benefit corporation filed December 1, 2026, Document No. B20260520449 \u2014 the filing is pending activation. (2) Our EIN is 43-3247652, published on this site. (3) The Public Tracker on this site records every verified detail, notice, and release we issue. Our Facebook Page is Meta Verified. One plain fact: the Caucus is not tax-exempt, and donations are not tax-deductible.'},
+    {k:['contact','email','phone','reach','talk','agent','speak','call you','message','write to'], a:'Under our Communication and Contact Policy, the Caucus does not take public inquiries by email. Please use the Contact Forms on this site \u2014 General Inquiry, Verification, Case Inquiry, Media and Public Notices, Partnership and Community Support \u2014 or the Agent Request form if you need an agent response.', g:'contactus', gl:'Go to the Contact Forms'},
+    {k:['report','concern','abuse','neglect','danger','cruelty','finding','saw','witness'], a:'To report a shelter condition, a zoo incident, or an animal in danger, use the Report a Finding form \u2014 reports are always open, and every report is read.', g:'contact', gl:'Go to Report a Finding'},
+    {k:['case','fiona','gemma','details','investigation','update on'], a:'Case details are available for open cases only, and only for information already made public. The public record lives on the Shelter Watch tab and in the Public Tracker. Internal emails, internal case files, and unpublished materials are not released.', g:'shelter-watch', gl:'Go to Shelter Watch'},
+    {k:['who are you','who is','founder','founded','about','kerry','chair','board','joshua','organization','organisation'], a:'The Animal Welfare Caucus is an animal-welfare watchdog and advocacy organization founded on November 22, 2026, by Dr. Kerry B. Lewis, its Founder & Chair. It is based in Los Angeles and watches nationwide. Joshua Byrd serves as Director of Policy. The Caucus does not take in animals.'},
+    {k:['what do you do','work','programs','watch','registry','pantry','volunteer','contest','mission','services','help'], a:'The Caucus runs a Shelter Watch List and Zoo Watch, justice casework on cruelty cases, a free Pet Registry, a Report a Finding service, and public policy work. Fiona\u2019s Pantry \u2014 free community pet pantries \u2014 is coming Summer 2027, and the Volunteer Portal opens January 5, 2027.'},
+    {k:['donate','donation','give','money','dues','membership','join','support'], a:'Plainly: the Caucus is not a tax-exempt organization, and donations are not tax-deductible \u2014 we say so everywhere we ask. Membership enrollment opens September 1, 2027.'},
+    {k:['hours','open','closed','when','holiday'], a:'Caucus hours are Monday\u2013Friday, 7:00 AM \u2013 7:00 PM Pacific. Reports are always open, including weekends and holidays.'}
+  ];
+  var FALLBACK='I can only answer questions about who we are, what we do, and how to verify us. For anything else, please use the Contact Forms \u2014 every submission is reviewed by the Founder & Chair.';
+  var btn=document.getElementById('awcChatBtn'), panel=document.getElementById('awcChatPanel'),
+      log=document.getElementById('awcChatLog'), input=document.getElementById('awcChatInput'),
+      send=document.getElementById('awcChatSend'), greeted=false;
+  function addMsg(text, who, entry){
+    var p=document.createElement('p'); p.className='awc-chat-msg '+who; p.textContent=text; log.appendChild(p);
+    if(entry && entry.g){
+      var b=document.createElement('button'); b.type='button'; b.className='awc-chat-goto'; b.textContent=entry.gl||'Go';
+      b.addEventListener('click',function(){
+        var t=document.querySelector('[data-tab="'+entry.g+'"]'); if(t) t.click();
+        panel.hidden=true; btn.setAttribute('aria-expanded','false');
+      });
+      log.appendChild(b);
+    }
+    log.scrollTop=log.scrollHeight;
+  }
+  function answer(q){
+    var text=q.toLowerCase(), best=null, bestScore=0;
+    KB.forEach(function(e){ var sc=0; e.k.forEach(function(k){ if(text.indexOf(k)>=0) sc++; }); if(sc>bestScore){ bestScore=sc; best=e; } });
+    if(best) addMsg(best.a,'bot',best); else addMsg(FALLBACK,'bot',{g:'contactus',gl:'Go to the Contact Forms'});
+  }
+  function submit(){
+    var q=input.value.trim(); if(!q) return;
+    addMsg(q,'user'); input.value=''; setTimeout(function(){ answer(q); },200);
+  }
+  btn.addEventListener('click',function(){
+    panel.hidden=!panel.hidden; btn.setAttribute('aria-expanded',String(!panel.hidden));
+    if(!panel.hidden && !greeted){ greeted=true; addMsg('Hello \u2014 I\u2019m the Caucus\u2019s site assistant. I answer questions about who we are, what we do, and how to verify us, using verified public information only.','bot'); }
+    if(!panel.hidden) input.focus();
+  });
+  send.addEventListener('click',submit);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); submit(); } });
+  document.querySelectorAll('.awc-chat-chip').forEach(function(ch){
+    ch.addEventListener('click',function(){ var q=ch.getAttribute('data-q'); addMsg(q,'user'); setTimeout(function(){ answer(q); },200); });
+  });
+})();
+</script>
+
 </body>
 </html>
