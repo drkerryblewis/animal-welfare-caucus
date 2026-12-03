@@ -3378,7 +3378,7 @@ show(0);restart();
     fetch('https://formsubmit.co/ajax/kerrylewis052@gmail.com',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
     .then(function(r){ if(!r.ok) throw new Error('send failed'); msg.textContent='Thank you \u2014 your hosting offer has been sent to the Caucus.'; hostForm.reset(); })
     .catch(function(){ msg.style.color='#b31942'; msg.textContent='Your offer could not be sent just now \u2014 please try again in a few minutes.'; });
-  
+  });
 })();
 </script>
 <script>
@@ -3941,6 +3941,7 @@ show(0);restart();
   });
 })();
 
+</script>
 <script>
 /* Membership — opens September 1, 2027. Until then the tab shows Coming Soon only. */
 (function(){
