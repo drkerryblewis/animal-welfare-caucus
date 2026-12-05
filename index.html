@@ -746,6 +746,11 @@ blockquote.pull cite{display:block;margin-top:10px;font-family:"Public Sans",san
 .pd-grass{height:26px;background:linear-gradient(180deg,#8bc34a,#558b2f)}
 .pd-legal{font-size:12.5px;color:#555;padding:10px 18px;margin:0;background:#fafafa}
 @media (max-width:720px){.pd-cols{flex-direction:column}.pd-side{width:100%}}
+
+/* awc-readability-fix Dec 4 2026: findings/incident log boxes (cream) keep dark text in dark mode */
+div[style*="#fdfcf7"]{color:#12212f !important;}
+div[style*="#fdfcf7"] p,div[style*="#fdfcf7"] strong,div[style*="#fdfcf7"] span,div[style*="#fdfcf7"] li,div[style*="#fdfcf7"] h3,div[style*="#fdfcf7"] h4{color:#12212f !important;}
+div[style*="#fdfcf7"] a{color:#0b5394 !important;}
 </style>
 </head>
 <body>
