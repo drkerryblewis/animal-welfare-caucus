@@ -819,6 +819,7 @@ div[style*="#0a2530"] a{color:#9fd4e8 !important;}
 
 <nav class="main-nav" id="mainNav" aria-label="Main navigation"><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNavList"><span class="nav-burger" aria-hidden="true">☰</span> Menu <span class="nav-current" id="navCurrent">Home</span></button><div class="wrap" id="mainNavList" role="tablist" aria-label="Site sections">
   <button class="tab-btn" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home" type="button">Home</button>
+<button class="tab-btn" role="tab" id="tab-decedent" aria-controls="panel-decedent" aria-selected="false" tabindex="-1" data-tab="decedent" type="button">Decedent Files</button>
 <button class="tab-btn" role="tab" id="tab-coldcases" aria-controls="panel-coldcases" aria-selected="false" tabindex="-1" data-tab="coldcases" type="button">Cold Case Files</button>
 
         
@@ -2202,7 +2203,96 @@ div[style*="#0a2530"] a{color:#9fd4e8 !important;}
 </div><!-- /panel-coldcases -->
 
 <!-- CONTACT PANEL -->
-<div class="tab-panel" id="panel-contactus" role="tabpanel" aria-labelledby="tab-contactus" data-panel="contactus" hidden>
+
+  <!-- DECEDENT FILES PANEL (Form AWC-210) -->
+  <div class="tab-panel" id="panel-decedent" role="tabpanel" aria-labelledby="tab-decedent" data-panel="decedent" hidden>
+  <section style="max-width:900px;margin:0 auto;padding:28px 18px 36px;">
+    <div style="text-align:center;">
+      <p style="font-family:'Courier New',monospace;color:#9fd4e8;letter-spacing:.18em;font-size:.8rem;margin:0 0 8px;">FORM AWC-210 &middot; DECEDENT FILES</p>
+      <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:34px;letter-spacing:.05em;color:#dde5ec;margin:0 0 8px;">DECEDENT FILES</h2>
+      <p style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.15rem;color:#e8c547;margin:0 0 14px;">Where the memory of a beloved pet lives on forever.</p>
+      <p style="color:#c9d6e2;line-height:1.6;max-width:65ch;margin:0 auto 20px;">Share a free obituary with a picture, a name, and a memory. Family, friends, and community can visit, remember, and leave kind words. There is no cost to submit or to view an obituary.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;">
+        <button type="button" class="btn btn-gold" data-obit-scroll="obit-submit" style="background:#c9a227;color:#0c1116;font-weight:700;border:none;border-radius:6px;padding:12px 20px;cursor:pointer;">STEP 1 &mdash; Submit an Obituary</button>
+        <button type="button" class="btn btn-light" data-obit-scroll="obit-recent" style="background:transparent;color:#9fd4e8;border:1px solid #2a7d94;border-radius:6px;padding:12px 20px;cursor:pointer;">View Recent Obituaries</button>
+      </div>
+    </div>
+
+    <div style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;margin-top:26px;">
+      <h3 style="font-family:Georgia,'Times New Roman',serif;color:#e8c547;letter-spacing:.04em;margin:0 0 10px;">Search the Files</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;">
+        <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obitSearch">Search by pet name</label><input id="obitSearch" type="text" placeholder="Pet name" style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+        <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obitType">Type of pet</label><select id="obitType" style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"><option value="">All pets</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="other">Other Pet</option></select></div>
+        <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obitCity">City / Neighborhood</label><input id="obitCity" type="text" placeholder="City" style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+        <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obitSort">Sort by</label><select id="obitSort" style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="az">Name A to Z</option></select></div>
+      </div>
+    </div>
+
+    <div style="margin-top:30px;">
+      <h3 style="font-family:Georgia,'Times New Roman',serif;color:#e8c547;letter-spacing:.04em;margin:0 0 10px;">Featured Memorials</h3>
+      <div style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;">
+        <p style="color:#c9d6e2;line-height:1.6;margin:0;">No featured memorials yet. As obituaries are published, the Caucus will mark selected files as Featured here &mdash; three at a time.</p>
+      </div>
+    </div>
+
+    <div id="obit-recent" style="margin-top:30px;">
+      <h3 style="font-family:Georgia,'Times New Roman',serif;color:#e8c547;letter-spacing:.04em;margin:0 0 10px;">Recent Deaths</h3>
+      <div id="obitList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+        <div id="obitEmpty" style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;grid-column:1/-1;">
+          <p style="color:#c9d6e2;line-height:1.6;margin:0;">No decedent files have been published yet. When the first obituary clears review, it will appear here &mdash; newest first, with photo, name, dates, and city. To open the first file, submit an obituary below.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="obit-submit" style="margin-top:34px;">
+      <h3 style="font-family:Georgia,'Times New Roman',serif;color:#e8c547;letter-spacing:.04em;margin:0 0 10px;">STEP 1 &mdash; Submit a Free Obituary</h3>
+      <form id="obitForm" method="post" novalidate style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;">
+        <p style="font-size:.88rem;color:#a9b7c4;line-height:1.55;margin:0 0 16px;">Notice at Collection: we collect your name, email, and the details and photos you submit so we can review and publish the obituary and respond to you. Your email is for confirmation only and is never published on this site. We do not sell your information. See the Privacy Policy on the Policy tab.</p>
+        <input type="hidden" name="_subject" value="AWC-210 - New Obituary Submission (Decedent Files)">
+        <input type="hidden" name="_template" value="table">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obYourName">Your Name *</label><input id="obYourName" name="Your Name" type="text" autocomplete="name" required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obYourEmail">Your Email (confirmation only &mdash; never published) *</label><input id="obYourEmail" name="Your Email" type="email" autocomplete="email" required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obPetName">Pet Name *</label><input id="obPetName" name="Pet Name" type="text" required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obPetType">Type of Pet *</label><select id="obPetType" name="Type of Pet" required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"><option value="">Choose one</option><option>Dog</option><option>Cat</option><option>Other</option></select></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obPetTypeOther">If Other, write the type</label><input id="obPetTypeOther" name="Type of Pet (Other)" type="text" style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obCity">City *</label><input id="obCity" name="City" type="text" required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obDob">Date of Birth (Optional)</label><input id="obDob" name="Date of Birth" type="date" style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obPassed">Date Passed *</label><input id="obPassed" name="Date Passed" type="date" required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+          <div><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obPhotos">Photo Upload (1 required, up to 3) *</label><input id="obPhotos" name="Photos" type="file" accept="image/*" multiple required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></div>
+        </div>
+        <div style="margin-top:14px;"><label style="display:block;font-size:.86rem;color:#a9b7c4;margin:0 0 5px;letter-spacing:.03em;" for="obStory">Obituary / Memory (up to 500 words) *</label><textarea id="obStory" name="Obituary / Memory" rows="7" maxlength="4000" required style="width:100%;box-sizing:border-box;background:#0c1116;border:1px solid #2a7d94;border-radius:6px;color:#dde5ec;padding:10px 12px;font-size:.95rem;"></textarea></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;color:#c9d6e2;line-height:1.55;margin-top:16px;font-size:.94rem;"><input id="obPermission" name="Permission" type="checkbox" required style="margin-top:4px;"> I have the right to share this photo and story and I give permission to publish it.</label>
+        <div style="margin-top:18px;"><button type="submit" class="btn btn-gold" style="background:#c9a227;color:#0c1116;font-weight:700;border:none;border-radius:6px;padding:12px 22px;cursor:pointer;">Submit Obituary for Review</button></div>
+        <p id="obitStatus" role="status" aria-live="polite" style="color:#9fd4e8;margin:12px 0 0;"></p>
+      </form>
+      <div id="obitSuccess" hidden style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;margin-top:16px;">
+        <p style="color:#dde5ec;line-height:1.6;margin:0;">Thank you. Your obituary has been received for review. You will get a confirmation by email when it is published. There is no cost.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:34px;">
+      <h3 style="font-family:Georgia,'Times New Roman',serif;color:#e8c547;letter-spacing:.04em;margin:0 0 10px;">How It Works</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;">
+        <div style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;"><p style="color:#dde5ec;line-height:1.6;margin:0;"><strong style="color:#e8c547;">Step 1: Submit</strong> &mdash; Fill out the form above with a photo and a memory.</p></div>
+        <div style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;"><p style="color:#dde5ec;line-height:1.6;margin:0;"><strong style="color:#e8c547;">Step 2: Review</strong> &mdash; Our team reviews it to make sure the photo and story are complete and respectful.</p></div>
+        <div style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;"><p style="color:#dde5ec;line-height:1.6;margin:0;"><strong style="color:#e8c547;">Step 3: Published</strong> &mdash; Your obituary is published on this page where family and community can visit anytime.</p></div>
+      </div>
+    </div>
+
+    <div style="border:1px solid #c9a227;border-radius:10px;padding:20px;margin-top:34px;background:#131c24;">
+      <h3 style="font-family:Georgia,'Times New Roman',serif;color:#e8c547;letter-spacing:.04em;margin:0 0 10px;">Disclaimer</h3>
+      <p style="color:#c9d6e2;line-height:1.6;margin:0;">DECEDENT FILES is a free community memorial service provided by The Animal Welfare Caucus. Obituaries are free to submit and free to view. Submitting an obituary does not create a legal record, a government license, or a veterinary record. Please only submit photos and stories you have the right to share. If you need to update or remove an obituary, use the Contact Forms on this site with the pet name and the email used to submit it.</p>
+    </div>
+
+    <div style="background:#131c24;border:1px solid #2a7d94;border-radius:10px;padding:20px;margin-top:26px;">
+      <h3 style="font-family:Georgia,'Times New Roman',serif;color:#e8c547;letter-spacing:.04em;margin:0 0 10px;">Need Help?</h3>
+      <p style="color:#c9d6e2;line-height:1.6;margin:0;">Use the <a href="#" data-goto-tab="contactus" style="color:#9fd4e8;">Contact Forms</a> on this site and include the pet name &mdash; or text AWC to (213) 854-1664, Monday&ndash;Friday, 7:00 AM &ndash; 7:00 PM PT.</p>
+    </div>
+  </section>
+  </div>
+
+  <div class="tab-panel" id="panel-contactus" role="tabpanel" aria-labelledby="tab-contactus" data-panel="contactus" hidden>
  <section id="contactus"><div class="wrap">
   <div class="sec-head"><p class="sec-label">Form AWC-415 &middot; Contact</p><h2>Contact the Caucus</h2>
   <p>Under the Caucus&rsquo;s Communication and Contact Policy, adopted December 2, 2026, the Caucus does not take public inquiries by email. Use the subject forms below &mdash; every submission is reviewed by the Founder &amp; Chair. To speak with an agent, use the Agent Request form. Case details are available for open cases only, and only for information already made public.</p></div>
@@ -2330,7 +2420,7 @@ div[style*="#0a2530"] a{color:#9fd4e8 !important;}
       <p style="font-size:.94rem">Phone: (323) 425-4125<br>Text: AWC to (213) 854-1664<br>Contact: <a href="#" data-goto-tab="contactus" style="display:inline;padding:0;min-height:0">use the Contact Forms on this site</a></p>
       <p class="foot-hours"><strong>Caucus Hours:</strong> Monday&ndash;Friday, 7:00 AM &ndash; 7:00 PM PT<br>Closed weekends and holidays &mdash; reports are always open.</p>
     </div>
-    <div><h3>Explore</h3><a href="#" data-goto-tab="home">Our Mission</a><a href="#" data-goto-tab="coldcases">Cold Case Files</a><a href="#" data-goto-tab="memorial">In Memoriam</a><a href="#" data-goto-tab="policy">Policy Platform</a><a href="#" data-goto-tab="projects">Projects</a></div>
+    <div><h3>Explore</h3><a href="#" data-goto-tab="home">Our Mission</a><a href="#" data-goto-tab="coldcases">Cold Case Files</a><a href="#" data-goto-tab="decedent">Decedent Files</a><a href="#" data-goto-tab="memorial">In Memoriam</a><a href="#" data-goto-tab="policy">Policy Platform</a><a href="#" data-goto-tab="projects">Projects</a></div>
     <div><h3>Take Action</h3><a href="#" data-goto-tab="shelter-watch">Shelter Watch</a><a href="https://form.jotform.com/263357699163067" target="_blank" rel="noopener">Report Pet Abuse</a><a href="#" data-goto-tab="contactus">Contact the Caucus</a><a href="tel:8884527381">LA Animal Services: (888) 452-7381</a><a href="mailto:ani.foster@lacity.org">Foster: ani.foster@lacity.org</a></div>
     <div class="foot-legal"><h3>Legal</h3><a href="#legal-privacy" data-goto-tab="policy" data-legal="legal-privacy">Privacy Policy</a><a href="#legal-terms" data-goto-tab="policy" data-legal="legal-terms">Terms of Use</a><a href="#legal-accessibility" data-goto-tab="policy" data-legal="legal-accessibility">Accessibility Statement</a><a href="#legal-donotsell" data-goto-tab="policy" data-legal="legal-donotsell">Do Not Sell or Share My Personal Information</a></div>
   </div>
@@ -3235,5 +3325,67 @@ document.addEventListener('click', function (e) {
   setTimeout(function () { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400);
 });
 </script>
+
+<script>
+/* Decedent Files (Form AWC-210) - scroll buttons, listing filters, obituary form */
+(function(){
+  document.querySelectorAll('[data-obit-scroll]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=document.getElementById(btn.getAttribute('data-obit-scroll'));
+      if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  var list=document.getElementById('obitList');
+  function cards(){ return list ? Array.prototype.slice.call(list.querySelectorAll('.obit-card')) : []; }
+  function applyFilters(){
+    var q=(document.getElementById('obitSearch').value||'').toLowerCase();
+    var ty=document.getElementById('obitType').value||'';
+    var ci=(document.getElementById('obitCity').value||'').toLowerCase();
+    cards().forEach(function(c){
+      var ok=true;
+      if(q && (c.getAttribute('data-name')||'').toLowerCase().indexOf(q)===-1) ok=false;
+      if(ty && (c.getAttribute('data-type')||'')!==ty) ok=false;
+      if(ci && (c.getAttribute('data-city')||'').toLowerCase().indexOf(ci)===-1) ok=false;
+      c.style.display=ok?'':'none';
+    });
+  }
+  function applySort(){
+    if(!list) return;
+    var mode=document.getElementById('obitSort').value;
+    var cs=cards();
+    cs.sort(function(a,b){
+      if(mode==='az') return (a.getAttribute('data-name')||'').localeCompare(b.getAttribute('data-name')||'');
+      var da=a.getAttribute('data-date')||'', db=b.getAttribute('data-date')||'';
+      return mode==='old' ? da.localeCompare(db) : db.localeCompare(da);
+    });
+    cs.forEach(function(c){ list.appendChild(c); });
+  }
+  ['obitSearch','obitCity'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',applyFilters); });
+  var tyEl=document.getElementById('obitType'); if(tyEl) tyEl.addEventListener('change',applyFilters);
+  var soEl=document.getElementById('obitSort'); if(soEl) soEl.addEventListener('change',applySort);
+  var form=document.getElementById('obitForm');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var status=document.getElementById('obitStatus');
+      var req=['obYourName','obYourEmail','obPetName','obPetType','obCity','obPassed','obStory'];
+      for(var i=0;i<req.length;i++){ var f=document.getElementById(req[i]); if(!f || !f.value.trim()){ status.textContent='Please complete every required field.'; return; } }
+      var photos=document.getElementById('obPhotos');
+      if(!photos || !photos.files || photos.files.length===0){ status.textContent='Please add at least one photo.'; return; }
+      if(photos.files.length>3){ status.textContent='Up to 3 photos, please.'; return; }
+      if(!document.getElementById('obPermission').checked){ status.textContent='Please check the permission box so we can publish the obituary.'; return; }
+      status.textContent='Sending...';
+      fetch('https://formsubmit.co/ajax/kerrylewis052@gmail.com',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('send failed');
+        form.hidden=true;
+        document.getElementById('obitSuccess').hidden=false;
+        document.getElementById('obitSuccess').scrollIntoView({behavior:'smooth',block:'center'});
+      })
+      .catch(function(){ status.textContent='Something went wrong sending. Please try again, or text AWC to (213) 854-1664.'; });
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
