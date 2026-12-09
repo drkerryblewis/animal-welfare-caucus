@@ -819,6 +819,7 @@ div[style*="#0a2530"] a{color:#9fd4e8 !important;} /* Dec 7 2026: cream boxes ke
 
 <nav class="main-nav" id="mainNav" aria-label="Main navigation"><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNavList"><span class="nav-burger" aria-hidden="true">☰</span> Menu <span class="nav-current" id="navCurrent">Home</span></button><div class="wrap" id="mainNavList" role="tablist" aria-label="Site sections">
   <button class="tab-btn" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home" type="button">Home</button>
+<button class="tab-btn" role="tab" id="tab-registry" aria-controls="panel-registry" aria-selected="false" tabindex="-1" data-tab="registry" type="button">Registry</button>
 <button class="tab-btn" role="tab" id="tab-pal" aria-controls="panel-pal" aria-selected="false" tabindex="-1" data-tab="pal" type="button">Prevent-A-Litter</button>
 <button class="tab-btn" role="tab" id="tab-coldcases" aria-controls="panel-coldcases" aria-selected="false" tabindex="-1" data-tab="coldcases" type="button">Cold Case Files</button>
 
@@ -1947,6 +1948,196 @@ render();
   </div>
 </section>
 </div><!-- /panel-pal -->
+
+<!-- REGISTRY PANEL -->
+<div class="tab-panel" id="panel-registry" role="tabpanel" aria-labelledby="tab-registry" data-panel="registry" hidden>
+<section style="max-width:1000px;margin:0 auto;padding:28px 18px 36px;">
+  <style>
+    .reg-controls{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px;}
+    .reg-controls input[type="search"]{flex:1 1 260px;padding:10px 12px;font-size:15px;border:1px solid #b9b29a;border-radius:6px;background:#ffffff;color:#1c2733;}
+    .reg-controls select{padding:10px 12px;font-size:15px;border:1px solid #b9b29a;border-radius:6px;background:#ffffff;color:#1c2733;}
+    .reg-count{font-family:'Courier New',monospace;font-size:12.5px;letter-spacing:.08em;color:#5a4a12 !important;margin:8px 0 12px;}
+    div.reg-table-wrap{background:#fdfcf7;border-color:#d8d2c0;}
+    table.reg-table{background:#fdfcf7;min-width:680px;}
+    table.reg-table th{background:#0a2530;color:#f2f6f9;font-family:Georgia,'Times New Roman',serif;letter-spacing:.04em;}
+    table.reg-table td{color:#1c2733;border-top:1px solid #ddd6c2;padding:10px 12px;}
+    table.reg-table tbody tr.reg-row{cursor:pointer;}
+    table.reg-table tbody tr.reg-row:hover td{background:#f3efe0;}
+    .reg-badge{display:inline-block;background:#9e2b25;color:#ffffff;font-size:11px;font-weight:bold;letter-spacing:.12em;padding:3px 9px;border-radius:3px;}
+    .reg-badge.reg-badge-charged{background:#c9a227;color:#1c2733;}
+    .reg-presumption{font-style:italic;}
+    .reg-record{color:#9e2b25;font-weight:bold;font-family:'Courier New',monospace;font-size:13.5px;}
+    .reg-photo-none{font-size:11.5px;color:#6b7280;font-style:italic;}
+    .reg-detail{border:1px solid #b9b29a;border-left:5px solid #9e2b25;background:#ffffff;border-radius:6px;padding:16px 18px;margin-top:16px;color:#1c2733;}
+    .reg-detail h3{margin:0 0 8px;font-family:Georgia,serif;color:#12212f;}
+    .reg-detail p{margin:0 0 7px;color:#1c2733;font-size:14.5px;line-height:1.55;}
+    .reg-detail a{color:#7a1f1a;}
+    .reg-detail-close{float:right;background:#0a2530;color:#f2f6f9;border:none;border-radius:4px;padding:5px 12px;font-size:13px;cursor:pointer;}
+    .reg-foot{border-top:2px solid #c9a227;margin-top:20px;padding-top:12px;}
+    .reg-foot p{font-size:12.5px;line-height:1.6;color:#3c4652 !important;margin:0 0 8px;}
+  </style>
+  <div style="background:#0a2530;border:1px solid #2a7d94;border-radius:10px;padding:26px 24px;box-shadow:inset 0 0 28px rgba(42,125,148,.22);text-align:center;">
+    <p style="font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:#8fb8c9;margin:0;">PUBLIC RECORD REGISTRY</p>
+    <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:.05em;color:#f2f6f9;margin:8px 0 0;">ANIMAL ABUSER DATABASE</h2>
+  </div>
+  <div style="background:#fdfcf7;border:1px solid #d8d2c0;border-radius:10px;padding:22px 24px;margin-top:18px;">
+    <p style="color:#1c2733;font-size:15.5px;line-height:1.65;margin:0 0 16px;">Every name here is here because a court record puts it here. Search before you sell, adopt out, hire, or hand over an animal.</p>
+    <div class="reg-controls">
+      <input id="regSearch" type="search" placeholder="Search by name, city, or case number" aria-label="Search the registry">
+      <select id="regState" aria-label="Filter by state"><option value="">All States</option></select>
+      <select id="regStatus" aria-label="Filter by status"><option value="">All Statuses</option><option value="CONVICTED">CONVICTED</option><option value="CHARGED">CHARGED</option></select>
+    </div>
+    <p class="reg-count" id="regCount">Entries published: 0</p>
+    <div class="table-wrap reg-table-wrap">
+      <table class="reg-table" id="regTable">
+        <thead><tr><th>#</th><th>Record</th><th>Photo</th><th>Last Name</th><th>First Name</th><th>City, State</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody id="regBody"></tbody>
+      </table>
+    </div>
+    <div id="regDetail" class="reg-detail" hidden></div>
+    <div class="reg-foot">
+      <p><strong>INCLUSION STANDARD:</strong> no name appears on a tip, a post, or an accusation alone &mdash; a court record or official source is required for every entry.</p>
+      <p><strong>CORRECTIONS:</strong> acquitted, dismissed, or expunged cases are removed or corrected with a dated entry, through the Right-of-Reply process on the Contact tab.</p>
+    </div>
+  </div>
+</section>
+</div><!-- /panel-registry -->
+<script>
+/* AWC ANIMAL ABUSER DATABASE -- public registry.
+   Entries are added by editing the REGISTRY_ENTRIES array below.
+   Record shape:
+   { last: "Doe", first: "John", city: "Sample City", state: "ST",
+     status: "CONVICTED",          // "CONVICTED" | "CHARGED"
+     tier: 1,                      // 1 | 2 | 3
+     yob: 1980,                    // year of birth (optional)
+     date: "2026-01-15",           // conviction date
+     caseNo: "00-CR-0000",
+     offense: "Animal Cruelty",
+     statute: "Penal Code 00.0",
+     court: "Superior Court, Sample County",
+     source: "Court record",
+     sourceUrl: "https://example.org/record",
+     verified: "2026-01-20",       // date the Caucus verified the record
+     photo: "",                    // optional URL -- only an official booking photo on the public record
+     notes: "" }
+   An entry may be added ONLY after verification against a court record or official source. */
+var REGISTRY_ENTRIES = [];
+(function(){
+  var body=document.getElementById('regBody');
+  if(!body) return;
+  var searchEl=document.getElementById('regSearch');
+  var stateEl=document.getElementById('regState');
+  var statusEl=document.getElementById('regStatus');
+  var countEl=document.getElementById('regCount');
+  var detail=document.getElementById('regDetail');
+  var states={};
+  REGISTRY_ENTRIES.forEach(function(e){ if(e.state) states[e.state]=true; });
+  Object.keys(states).sort().forEach(function(s){
+    var o=document.createElement('option'); o.value=s; o.textContent=s; stateEl.appendChild(o);
+  });
+  function txt(v){ return (v===null||v===undefined)?'':String(v); }
+  function cell(tr,content){ var td=document.createElement('td'); if(typeof content==='string'){ td.textContent=content; } else if(content){ td.appendChild(content); } tr.appendChild(td); return td; }
+  function showDetail(e){
+    detail.innerHTML='';
+    var close=document.createElement('button');
+    close.type='button'; close.className='reg-detail-close'; close.textContent='Close';
+    close.addEventListener('click',function(){ detail.hidden=true; detail.innerHTML=''; });
+    detail.appendChild(close);
+    var h=document.createElement('h3');
+    h.textContent=(txt(e.last).toUpperCase())+(e.first?', '+e.first:'');
+    detail.appendChild(h);
+    function line(label,value){
+      if(value===null||value===undefined||value==='') return;
+      var p=document.createElement('p');
+      var strong=document.createElement('strong'); strong.textContent=label+': ';
+      p.appendChild(strong); p.appendChild(document.createTextNode(txt(value)));
+      detail.appendChild(p);
+    }
+    line('Status',e.status);
+    if(e.status==='CHARGED'){
+      var pres=document.createElement('p');
+      pres.className='reg-presumption';
+      pres.textContent='Presumed innocent. This entry records a charge, not a finding.';
+      detail.appendChild(pres);
+    }
+    line('Record (case no.)',e.caseNo);
+    line('Offense',e.offense);
+    line('Statute',e.statute);
+    line('Court',e.court);
+    line('City, State',txt(e.city)+(e.state?', '+e.state:''));
+    line('Conviction date',e.date);
+    if(e.tier) line('Tier',e.tier);
+    if(e.yob) line('Year of Birth',e.yob);
+    if(e.source){
+      var p=document.createElement('p');
+      var strong=document.createElement('strong'); strong.textContent='Source: ';
+      p.appendChild(strong);
+      if(e.sourceUrl){
+        var a=document.createElement('a'); a.href=e.sourceUrl; a.target='_blank'; a.rel='noopener'; a.textContent=txt(e.source);
+        p.appendChild(a);
+      } else { p.appendChild(document.createTextNode(txt(e.source))); }
+      detail.appendChild(p);
+    }
+    line('Verified',e.verified);
+    line('Notes',e.notes);
+    detail.hidden=false;
+    detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function render(){
+    var q=(searchEl.value||'').toLowerCase();
+    var st=stateEl.value||'';
+    var sf=statusEl.value||'';
+    body.innerHTML='';
+    var shown=0;
+    REGISTRY_ENTRIES.forEach(function(e,idx){
+      var hay=(txt(e.last)+' '+txt(e.first)+' '+txt(e.city)+' '+txt(e.caseNo)).toLowerCase();
+      if(q && hay.indexOf(q)<0) return;
+      if(st && e.state!==st) return;
+      if(sf && e.status!==sf) return;
+      shown++;
+      var tr=document.createElement('tr');
+      tr.className='reg-row'; tr.tabIndex=0; tr.setAttribute('role','button');
+      tr.setAttribute('aria-label','View registry entry for '+txt(e.first)+' '+txt(e.last));
+      cell(tr,String(idx+1));
+      var rec=document.createElement('span'); rec.className='reg-record'; rec.textContent=txt(e.caseNo);
+      cell(tr,rec);
+      if(e.photo){
+        var img=document.createElement('img'); img.src=e.photo; img.alt='Booking photo of '+txt(e.first)+' '+txt(e.last);
+        img.style.width='54px'; img.style.height='64px'; img.style.objectFit='cover';
+        cell(tr,img);
+      } else {
+        var none=document.createElement('span'); none.className='reg-photo-none'; none.textContent='No photo on record';
+        cell(tr,none);
+      }
+      cell(tr,txt(e.last));
+      cell(tr,txt(e.first));
+      cell(tr,txt(e.city)+(e.state?', '+e.state:''));
+      var badge=document.createElement('span'); badge.className='reg-badge'+(e.status==='CHARGED'?' reg-badge-charged':''); badge.textContent=txt(e.status)||'CONVICTED';
+      cell(tr,badge);
+      cell(tr,txt(e.date));
+      tr.addEventListener('click',function(){ showDetail(e); });
+      tr.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); showDetail(e); } });
+      body.appendChild(tr);
+    });
+    if(REGISTRY_ENTRIES.length===0){
+      var tr0=document.createElement('tr');
+      var td0=document.createElement('td'); td0.colSpan=8;
+      td0.textContent='No entries published yet. Entries are added only after verification against a court record.';
+      tr0.appendChild(td0); body.appendChild(tr0);
+    } else if(shown===0){
+      var tr1=document.createElement('tr');
+      var td1=document.createElement('td'); td1.colSpan=8;
+      td1.textContent='No entries match your search.';
+      tr1.appendChild(td1); body.appendChild(tr1);
+    }
+    countEl.textContent='Entries published: '+REGISTRY_ENTRIES.length+(((q||st||sf)&&REGISTRY_ENTRIES.length)?' \u2014 '+shown+' shown':'');
+  }
+  searchEl.addEventListener('input',render);
+  stateEl.addEventListener('change',render);
+  statusEl.addEventListener('change',render);
+  render();
+})();
+</script>
 
 <!-- CONTACT PANEL -->
 <div class="tab-panel" id="panel-contactus" role="tabpanel" aria-labelledby="tab-contactus" data-panel="contactus" hidden>
