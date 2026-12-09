@@ -93,8 +93,8 @@ button,[role="button"],select,summary,input,textarea{min-height:2.25rem}
 
 /* Tabs Nav — navy office bar */
 .main-nav{background:var(--navy);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(15,36,56,.25)}
-.main-nav .wrap{display:flex;gap:2px;flex-wrap:wrap;overflow:visible;padding:0 12px;max-width:1180px}
-.tab-btn{appearance:none;background:transparent;border:none;border-bottom:3px solid transparent;color:#dce7f2;font:inherit;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.86rem;padding:14px 13px;white-space:nowrap;min-height:52px;display:inline-flex;align-items:center;cursor:pointer;border-radius:0}
+.main-nav .wrap{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:0 12px;max-width:1180px}
+.tab-btn{appearance:none;background:transparent;border:none;border-bottom:3px solid transparent;color:#dce7f2;font:inherit;font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:.8rem;padding:14px 9px;white-space:nowrap;min-height:52px;display:inline-flex;align-items:center;cursor:pointer;border-radius:0;flex:0 0 auto}
 .tab-btn:hover{color:#fff;border-bottom-color:var(--gold)}
 .tab-btn[aria-selected="true"]{background:var(--bg);color:var(--navy-head);border-bottom-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
 .nav-toggle{display:none;width:100%;appearance:none;background:transparent;border:none;color:#fff;font:inherit;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem;padding:15px 14px;min-height:54px;align-items:center;gap:10px;cursor:pointer;text-align:left}
@@ -248,7 +248,7 @@ footer a:hover{text-decoration:underline}
   .main-nav .tab-btn{width:100%;justify-content:flex-start;text-align:left;padding:16px;font-size:.95rem;min-height:56px;border-bottom:1px solid rgba(255,255,255,.14);white-space:normal}
 }
 @media(max-width:700px){
-  .main-nav .wrap{flex-wrap:wrap;overflow-x:visible}
+  .main-nav .wrap{flex-wrap:nowrap;overflow-x:auto}
   .tab-btn{padding:12px 10px;font-size:.82rem}
   table{min-width:0}
   table thead{position:absolute;left:-9999px}
