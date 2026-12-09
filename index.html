@@ -1981,7 +1981,7 @@ render();
     <p style="color:#1c2733;font-size:15.5px;line-height:1.65;margin:0 0 16px;">Every name here is here because a court record puts it here. Search before you sell, adopt out, hire, or hand over an animal.</p>
     <div class="reg-controls">
       <input id="regSearch" type="search" placeholder="Search by name, city, or case number" aria-label="Search the registry">
-      <select id="regState" aria-label="Filter by state"><option value="">All States</option></select>
+      <select id="regState" aria-label="Filter by state"><option value="">All States</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
       <select id="regStatus" aria-label="Filter by status"><option value="">All Statuses</option><option value="CONVICTED">CONVICTED</option><option value="CHARGED">CHARGED</option></select>
     </div>
     <p class="reg-count" id="regCount">Entries published: 0</p>
@@ -2027,11 +2027,9 @@ var REGISTRY_ENTRIES = [];
   var statusEl=document.getElementById('regStatus');
   var countEl=document.getElementById('regCount');
   var detail=document.getElementById('regDetail');
-  var states={};
-  REGISTRY_ENTRIES.forEach(function(e){ if(e.state) states[e.state]=true; });
-  Object.keys(states).sort().forEach(function(s){
-    var o=document.createElement('option'); o.value=s; o.textContent=s; stateEl.appendChild(o);
-  });
+  /* State options are static in the markup (all 50 states, listed outright);
+     option values are the two-letter abbreviations REGISTRY_ENTRIES records
+     use in their state field, so the state filter below matches as before. */
   function txt(v){ return (v===null||v===undefined)?'':String(v); }
   function cell(tr,content){ var td=document.createElement('td'); if(typeof content==='string'){ td.textContent=content; } else if(content){ td.appendChild(content); } tr.appendChild(td); return td; }
   function showDetail(e){
