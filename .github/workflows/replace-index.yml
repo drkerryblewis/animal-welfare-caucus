@@ -1,7 +1,7 @@
 name: Replace index.html with uploaded file
 
 on:
-  workflow_dispatch:
+    push:
 
 permissions:
   contents: write
