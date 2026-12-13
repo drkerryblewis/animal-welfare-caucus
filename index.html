@@ -834,6 +834,42 @@ div[style*="#0a2530"] a{color:#9fd4e8 !important;} /* Dec 7 2026: cream boxes ke
 })();
 </script>
 
+<div class="thanks-banner" id="nyCountdown" role="region" aria-label="Countdown to the New Year" style="display:none"><div class="wrap">
+  <h2 id="nyCountdownTitle">Countdown to 2027</h2>
+  <p id="nyCountdownText">Counting down to the New Year.</p>
+</div></div>
+<script>
+(function(){
+  var banner=document.getElementById("nyCountdown");
+  if(!banner)return;
+  var title=document.getElementById("nyCountdownTitle");
+  var text=document.getElementById("nyCountdownText");
+  /* Countdown to Jan 1, 2027, 00:00 PST (= Jan 1, 2027 08:00 UTC). At midnight the strip
+     becomes the New Year greeting; it removes itself at the end of Jan 1, 2027 PST
+     (= Jan 2, 2027 07:59 UTC), so nothing holiday-related remains on Jan 2, 2027. */
+  var target=Date.UTC(2027,0,1,8,0,0);
+  var cutoff=Date.UTC(2027,0,2,7,59,0);
+  function pad(n){ return (n<10?"0":"")+n; }
+  function tick(){
+    var now=Date.now();
+    if(now>=cutoff){ if(banner.parentNode){ banner.parentNode.removeChild(banner); } return; }
+    banner.style.display="";
+    if(now>=target){
+      title.textContent="Happy New Year";
+      text.textContent="2027 is here. Thank you for standing with the animals — the Caucus is back to full operations on Monday, January 4, 2027.";
+      return;
+    }
+    var s=Math.floor((target-now)/1000);
+    var d=Math.floor(s/86400); s-=d*86400;
+    var h=Math.floor(s/3600); s-=h*3600;
+    var m=Math.floor(s/60); s-=m*60;
+    text.textContent=d+" days, "+pad(h)+":"+pad(m)+":"+pad(s)+" until 2027 — a new year for every pet waiting for a home.";
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+</script>
+
 <nav class="main-nav" id="mainNav" aria-label="Main navigation"><button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNavList"><span class="nav-burger" aria-hidden="true">☰</span> Menu <span class="nav-current" id="navCurrent">Home</span></button><div class="wrap" id="mainNavList" role="tablist" aria-label="Site sections">
   <button class="tab-btn" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home" type="button">Home</button>
 <button class="tab-btn" role="tab" id="tab-registry" aria-controls="panel-registry" aria-selected="false" tabindex="-1" data-tab="registry" type="button">Registry</button>
