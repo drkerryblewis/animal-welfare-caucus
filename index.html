@@ -736,26 +736,42 @@ details.about-full p{line-height:1.65}
 <div class="page-section"><h1>All Services, One Place</h1>
 <p>Every AWC service in one grid — same cards, same look. Learn more, save a service, or send an email request.</p>
 <div class="quick-actions"><button type="button" onclick="showTab('contact')"><span class="qa-ico">🚨</span>Report a Case</button><button type="button" onclick="showTab('cases')"><span class="qa-ico">🐾</span>Browse Cases</button><button type="button" onclick="showTab('services')"><span class="qa-ico">📋</span>Pet Registry</button><button type="button" onclick="showTab('books')"><span class="qa-ico">📚</span>Gift of Books</button></div>
-<div class="layout-with-sidebar"><div><div class="grid"><article class="card"><div class="card-body">
+<div class="layout-with-sidebar"><div><div class="grid">
+<article class="card"><div class="card-body">
 <div class="svc-ico">🐾</div><h3>AWC Pet Cases</h3><p>The hero service — every documented case file, open to the public.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
 <button type="button" class="act-btn" data-act="share" data-title="AWC Pet Cases">↪️ Share <span class="cnt">0</span></button></div>
 <div class="btn-row"><button type="button" class="btn btn-blue" data-tab-link="cases">Open</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
+</div></article>
+<article class="card"><div class="card-body">
+<div class="svc-ico">👀</div><h3>AWC Shelter Watch</h3><p>Watch list, shelter updates, and what AWC is watching — cards for each shelter, with the dates the Caucus is owed.</p>
+<div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
+<button type="button" class="act-btn" data-act="save">🔖 Save</button>
+<button type="button" class="act-btn" data-act="share" data-title="AWC Shelter Watch">↪️ Share <span class="cnt">0</span></button></div>
+<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-shelter-watch">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
+</div></article>
+<article class="card"><div class="card-body">
+<div class="svc-ico">📋</div><h3>Convicted Offender Registry</h3><p>The Caucus’s registry of convicted animal-abuse offenders — 77 entries, each sourced to an official record.</p>
+<div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
+<button type="button" class="act-btn" data-act="save">🔖 Save</button>
+<button type="button" class="act-btn" data-act="share" data-title="Convicted Offender Registry">↪️ Share <span class="cnt">0</span></button></div>
+<div class="btn-row"><button type="button" class="btn btn-blue" data-tab-link="registry">Open</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
+</div></article>
+<article class="card"><div class="card-body">
 <div class="svc-ico">🐶</div><h3>AWC Community Pet Registry</h3><p>Voluntary, free, lost-dog registry. Photo + details on file, certificate by email. NOT a government license.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
 <button type="button" class="act-btn" data-act="share" data-title="AWC Community Pet Registry">↪️ Share <span class="cnt">0</span></button></div>
 <div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-pet-registry">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
-<div><span class="pill pill-monitoring">Coming Soon</span></div>
-<div class="svc-ico">⚖️</div><h3>AWC Pet Legal Advocacy &amp; Custody Help</h3><p>Navigation / paperwork / mediation help. Does NOT make a court decide. Does NOT replace a lawyer.</p>
+</div></article>
+<article class="card"><div class="card-body">
+<div class="svc-ico">🎓</div><h3>Humane Education — The AWC Online Classroom</h3><p>The Caucus’s public classroom: how animal protection actually works, taught from real case files. Free to join.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
-<button type="button" class="act-btn" data-act="share" data-title="AWC Pet Legal Advocacy &amp; Custody Help">↪️ Share <span class="cnt">0</span></button></div>
-<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-legal-help">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
+<button type="button" class="act-btn" data-act="share" data-title="Humane Education — The AWC Online Classroom">↪️ Share <span class="cnt">0</span></button></div>
+<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-humane-education">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
+</div></article>
 <article class="card"><div class="card-body">
 <div><span class="pill pill-open">Applications Open</span></div>
 <div class="svc-ico">📚</div><h3>Legal Documentation Fellowship</h3><p>Law and policy graduate students support AWC casework on the research side — public records, court dockets, and state-law research. Pilot term Spring 2027. Fellows give no legal advice and make no case decisions.</p>
@@ -763,55 +779,52 @@ details.about-full p{line-height:1.65}
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
 <button type="button" class="act-btn" data-act="share" data-title="Legal Documentation Fellowship">↪️ Share <span class="cnt">0</span></button></div>
 <div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-fellowship">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
-<div class="svc-ico">🩺</div><h3>Prevent-A-Litter</h3><p>Starting January 5, 2027. Spay and neuter vouchers for the pets we serve — eligibility under Federal Government guidelines, published in full on this page.</p>
-<div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
-<button type="button" class="act-btn" data-act="save">🔖 Save</button>
-<button type="button" class="act-btn" data-act="share" data-title="Prevent-A-Litter">↪️ Share <span class="cnt">0</span></button></div>
-<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-prevent-a-litter">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
-<div class="svc-ico">👀</div><h3>AWC Shelter Watch</h3><p>Watch list, shelter updates, and what AWC is watching — cards for each shelter, with the dates the Caucus is owed.</p>
-<div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
-<button type="button" class="act-btn" data-act="save">🔖 Save</button>
-<button type="button" class="act-btn" data-act="share" data-title="AWC Shelter Watch">↪️ Share <span class="cnt">0</span></button></div>
-<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-shelter-watch">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
-<div class="svc-ico">🎓</div><h3>Humane Education — The AWC Online Classroom</h3><p>The Caucus’s public classroom: how animal protection actually works, taught from real case files. Free to join.</p>
-<div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
-<button type="button" class="act-btn" data-act="save">🔖 Save</button>
-<button type="button" class="act-btn" data-act="share" data-title="Humane Education — The AWC Online Classroom">↪️ Share <span class="cnt">0</span></button></div>
-<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-humane-education">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
+</div></article>
+<article class="card"><div class="card-body">
 <div class="svc-ico">🧭</div><h3>Chapter Training &amp; Certification</h3><p>Apply. Train. Certify. Then lead. The path to chartering an AWC chapter in your community.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
 <button type="button" class="act-btn" data-act="share" data-title="Chapter Training &amp; Certification">↪️ Share <span class="cnt">0</span></button></div>
 <div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-chapter-training">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
+</div></article>
+<article class="card"><div class="card-body">
 <div class="svc-ico">✅</div><h3>AWC Certified</h3><p>A records-based certification seal for shelters — no fee, cannot be bought, twelve-month term.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
 <button type="button" class="act-btn" data-act="share" data-title="AWC Certified">↪️ Share <span class="cnt">0</span></button></div>
 <div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-awc-certified">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
+</div></article>
+<article class="card"><div class="card-body">
 <div class="svc-ico">📚</div><h3>AWC Gift of Books — Obituaries</h3><p>Free obituaries with pictures. The memory of deceased pets lives forever.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
 <button type="button" class="act-btn" data-act="share" data-title="AWC Gift of Books — Obituaries">↪️ Share <span class="cnt">0</span></button></div>
 <div class="btn-row"><button type="button" class="btn btn-blue" data-tab-link="books">Open</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
+</div></article>
+<article class="card"><div class="card-body">
+<div class="svc-ico">🩺</div><h3>Prevent-A-Litter</h3><p>Starting January 5, 2027. Spay and neuter vouchers for the pets we serve — eligibility under Federal Government guidelines, published in full on this page.</p>
+<div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
+<button type="button" class="act-btn" data-act="save">🔖 Save</button>
+<button type="button" class="act-btn" data-act="share" data-title="Prevent-A-Litter">↪️ Share <span class="cnt">0</span></button></div>
+<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-prevent-a-litter">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
+</div></article>
+<article class="card"><div class="card-body">
 <div class="svc-ico">🤝</div><h3>AWC Community Advisory Board</h3><p>Board members, how to join, and how to get involved.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
 <button type="button" class="act-btn" data-act="share" data-title="AWC Community Advisory Board">↪️ Share <span class="cnt">0</span></button></div>
 <div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-advisory-board">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article><article class="card"><div class="card-body">
-<div class="svc-ico">📋</div><h3>Convicted Offender Registry</h3><p>The Caucus’s registry of convicted animal-abuse offenders — 77 entries, each sourced to an official record.</p>
+</div></article>
+<article class="card"><div class="card-body">
+<div><span class="pill pill-monitoring">Coming Soon</span></div>
+<div class="svc-ico">⚖️</div><h3>AWC Pet Legal Advocacy &amp; Custody Help</h3><p>Navigation / paperwork / mediation help. Does NOT make a court decide. Does NOT replace a lawyer.</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like">❤️ Like <span class="cnt">0</span></button>
 <button type="button" class="act-btn" data-act="save">🔖 Save</button>
-<button type="button" class="act-btn" data-act="share" data-title="Convicted Offender Registry">↪️ Share <span class="cnt">0</span></button></div>
-<div class="btn-row"><button type="button" class="btn btn-blue" data-tab-link="registry">Open</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
-</div></article></div></div><aside class="sidebar">
+<button type="button" class="act-btn" data-act="share" data-title="AWC Pet Legal Advocacy &amp; Custody Help">↪️ Share <span class="cnt">0</span></button></div>
+<div class="btn-row"><button type="button" class="btn btn-blue" data-open-detail="detail-legal-help">Learn More</button><button type="button" class="btn btn-ghost" data-tab-link="contact">Email Request</button></div>
+</div></article>
+</div>
+<aside class="sidebar">
 <div class="side-box"><h3>How It Works</h3>
 <p><strong>1.</strong> Email / Report<br><strong>2.</strong> AWC Reviews<br><strong>3.</strong> Community Helps</p></div>
 <div class="side-box"><h3>Email Only</h3><p>Email is the ONLY way cases are logged and reviewed. Please do not message on Facebook for case reporting — Facebook messages will not be reviewed or opened.</p>
