@@ -297,6 +297,15 @@ details.about-full p{line-height:1.65}
 .hero .hero-sub{margin-left:auto;margin-right:auto}
 .hero .searchbar{margin-left:auto;margin-right:auto}
 .hero .hero-btns{justify-content:center}
+
+/* How-cases dropdown — Dec 16, 2026. */
+.how-cases{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin:14px 0 18px;overflow:hidden}
+.how-cases summary{cursor:pointer;padding:13px 18px;font-weight:700;color:var(--navy);font-size:.98rem;list-style:none}
+.how-cases summary::-webkit-details-marker{display:none}
+.how-cases summary::after{content:"▾";float:right;color:var(--orange,#e8762d)}
+.how-cases[open ] summary::after{content:"▴"}
+.how-cases-body{padding:2px 18px 14px;border-top:1px solid var(--border)}
+.how-cases-body p{font-size:.93rem;line-height:1.55;margin:9px 0;color:var(--body)}
 </style>
 </head>
 <body>
@@ -412,6 +421,14 @@ details.about-full p{line-height:1.65}
 <section class="tab-panel" data-panel="cases" id="panel-cases"><div class="wrap">
 <div class="page-section"><h1>AWC Pet Cases</h1>
 <p>Every case the Caucus documents — sourced, dated, and open to the public. Tap a case to read the full file, follow it, or leave a helpful update.</p>
+<details class="how-cases"><summary>How an AWC case works — our process</summary><div class="how-cases-body">
+<p><strong>1. A case starts by email.</strong> Cases are logged and reviewed by email only — send the facts, photos, and documents to animalwelfarecaucus@gmail.com.</p>
+<p><strong>2. The Caucus opens a file.</strong> Every case gets a file number and is built from the public record — court records, agency responses, and verified reporting. Nothing goes in on a tip alone.</p>
+<p><strong>3. We follow up on the record.</strong> The Caucus puts its questions to the agencies involved in writing, on a set cadence. Every reply — and every non-answer — is entered in the file with its date.</p>
+<p><strong>4. The record goes to the decision-makers.</strong> Petitions, filings, and escalation, until there is a decision on the record.</p>
+<p>Case files are published here as they develop. Records that do not go public are held in a private file — you can request them through AWC Records Request, under Services.</p>
+</div></details>
+
 <div class="search-inline"><input type="search" id="caseSearch" placeholder="Search cases, pets, locations" aria-label="Search cases"></div>
 <div class="filters">
 <button type="button" class="chip active" data-filter="ALL">All Cases</button>
