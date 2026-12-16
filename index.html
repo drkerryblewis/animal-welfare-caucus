@@ -378,6 +378,19 @@ details.about-full p{line-height:1.65}
 .pt-msg{background:#eef3fa;border-radius:12px;padding:10px 14px;margin:0 0 10px;color:#102036}
 .pt-msg-meta{font-size:.8rem;color:#5a6675;margin-bottom:4px}
 .pt-fineprint{margin-top:22px;color:#44506a;font-size:.92rem}
+
+/* Portal admin (demo) */
+.pt-admin-login{max-width:520px;margin:18px auto;background:#fff;border:1px solid #d9dee6;border-radius:16px;padding:22px}
+.pt-admin-login label{display:block;font-weight:600;margin:12px 0 6px;color:#102036}
+.pt-admin-login input{width:100%;padding:11px 12px;border:1px solid #c3cad4;border-radius:10px;font-size:1rem;box-sizing:border-box}
+.pt-table{width:100%;border-collapse:collapse;background:#fff}
+.pt-table th,.pt-table td{border:1px solid #d9dee6;padding:10px;text-align:left;vertical-align:top}
+.pt-table th{background:#eef3fa;color:#102036}
+.pt-edit{background:#fff;border:1px solid #d9dee6;border-radius:14px;padding:18px;margin-top:16px}
+.pt-edit label{display:block;font-weight:600;margin:12px 0 6px;color:#102036}
+.pt-edit input[type="text"],.pt-edit textarea,.pt-edit select{width:100%;padding:10px 12px;border:1px solid #c3cad4;border-radius:10px;font-size:1rem;box-sizing:border-box}
+.pt-saved{display:none;background:#e7f6ec;border:1px solid #a9d8b8;color:#14532d;border-radius:10px;padding:10px 12px;margin-top:14px}
+.pt-linkbtn{background:none;border:0;color:#1A2B5C;text-decoration:underline;cursor:pointer;font-size:1rem;padding:0}
 </style>
 </head>
 <body>
@@ -1278,6 +1291,19 @@ details.about-full p{line-height:1.65}
 <div class="pt-demo-creds"><strong>Demo sign-ins</strong><br>Case AWC-2026-0142 &middot; demo@example.com<br>Case AWC-2026-0187 &middot; demo2@example.com</div>
 </div>
 <div id="ptDash" style="display:none"></div>
+<div class="pt-admin-login" id="ptAdminLoginBox">
+<h2 style="margin-top:0">Admin Sign-In</h2>
+<p style="color:#44506a">For the President of the Caucus. Review every case, update the status, and add timeline entries, documents, and messages.</p>
+<label for="ptAdminEmail">Admin email</label>
+<input id="ptAdminEmail" type="email" placeholder="admin@example.com" autocomplete="off">
+<label for="ptAdminPass">Passcode</label>
+<input id="ptAdminPass" type="password" placeholder="Passcode" autocomplete="off">
+<button type="button" class="pt-btn" id="ptAdminLoginBtn">Sign In as Admin</button>
+<div class="pt-error" id="ptAdminError">That admin email and passcode do not match.</div>
+<div class="pt-demo-creds"><strong>Demo admin sign-in</strong><br>admin@example.com &middot; passcode AWC-ADMIN<br><span style="font-size:.9rem">Demonstration only. The live portal gives the admin a private account verified by the Caucus, and every change is saved to the case record.</span></div>
+</div>
+<div id="ptAdmin" style="display:none"></div>
+
 <p class="pt-fineprint">Portal hours: 8:00 AM &ndash; 5:00 PM Pacific, Monday&ndash;Friday. Reports are always open. Cases are logged and reviewed by email only: animalwelfarecaucus@gmail.com. The Animal Welfare Caucus is a civilian documentation body. Nothing in this portal is legal advice, and using it does not create an attorney&ndash;client relationship.</p>
 </div>
 </div></section>
@@ -3225,6 +3251,9 @@ details.about-full p{line-height:1.65}
 </script>
 <script>
 (function(){
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var PT_STATUSES = ['Intake','In Review','Waiting for Information','In Mediation/Navigation','Referred','On Hold','Closed','Closed \u2014 Referred'];
+  var PT_ADMIN = { email: 'admin@example.com', pass: 'AWC-ADMIN' };
   var PT_CASES = {
     'AWC-2026-0142': {
       email: 'demo@example.com',
@@ -3267,21 +3296,21 @@ details.about-full p{line-height:1.65}
   function ptRender(caseNo, d){
     var h = '';
     h += '<div class="pt-demo-banner">DEMONSTRATION — sample case data only. Live private sign-ins open once the secure system behind this page is finished; until then, your case information comes by email.</div>';
-    h += '<div class="pt-dash-head"><h2 style="margin:0">Case ' + caseNo + '</h2><button type="button" class="pt-btn secondary" id="ptLogoutBtn">Sign Out</button></div>';
+    h += '<div class="pt-dash-head"><h2 style="margin:0">Case ' + esc(caseNo) + '</h2><button type="button" class="pt-btn secondary" id="ptLogoutBtn">Sign Out</button></div>';
     h += '<div class="pt-grid">';
-    h += '<div class="pt-card"><h3>Pet Profile</h3><p><strong>' + d.petName + '</strong></p><p>' + d.petLines.join('<br>') + '</p></div>';
-    h += '<div class="pt-card"><h3>Case Status</h3><p><span class="pt-badge">' + d.status + '</span></p><p>' + d.statusText + '</p></div>';
+    h += '<div class="pt-card"><h3>Pet Profile</h3><p><strong>' + esc(d.petName) + '</strong></p><p>' + d.petLines.map(esc).join('<br>') + '</p></div>';
+    h += '<div class="pt-card"><h3>Case Status</h3><p><span class="pt-badge">' + esc(d.status) + '</span></p><p>' + esc(d.statusText) + '</p></div>';
     h += '<div class="pt-card"><h3>Timeline</h3><ul class="pt-tl">';
-    d.timeline.forEach(function(e){ h += '<li><strong>' + e[0] + '</strong>' + e[1] + '</li>'; });
+    d.timeline.forEach(function(e){ h += '<li><strong>' + esc(e[0]) + '</strong>' + esc(e[1]) + '</li>'; });
     h += '</ul></div>';
     h += '<div class="pt-card"><h3>Checklist</h3><ul class="pt-check">';
-    d.checklist.forEach(function(c){ h += '<li class="' + (c[0] ? 'done' : 'todo') + '">' + (c[0] ? '&#10003; ' : '&#9744; ') + c[1] + '</li>'; });
+    d.checklist.forEach(function(c){ h += '<li class="' + (c[0] ? 'done' : 'todo') + '">' + (c[0] ? '&#10003; ' : '&#9744; ') + esc(c[1]) + '</li>'; });
     h += '</ul></div>';
     h += '<div class="pt-card"><h3>Documents</h3><ul class="pt-doc">';
-    d.docs.forEach(function(doc){ h += '<li>&#128196; ' + doc + '</li>'; });
+    d.docs.forEach(function(doc){ h += '<li>&#128196; ' + esc(doc) + '</li>'; });
     h += '</ul><p style="font-size:.9rem;color:#5a6675">Sample list only. In the live portal, documents open here.</p></div>';
     h += '<div class="pt-card"><h3>Messages</h3>';
-    d.messages.forEach(function(m){ h += '<div class="pt-msg"><div class="pt-msg-meta">' + m[0] + '</div>' + m[1] + '</div>'; });
+    d.messages.forEach(function(m){ h += '<div class="pt-msg"><div class="pt-msg-meta">' + esc(m[0]) + '</div>' + esc(m[1]) + '</div>'; });
     h += '<p style="font-size:.9rem;color:#5a6675">To reply, email animalwelfarecaucus@gmail.com with your case number in the subject line.</p></div>';
     h += '</div>';
     return h;
@@ -3297,6 +3326,7 @@ details.about-full p{line-height:1.65}
       dash.innerHTML = ptRender(caseNo, d);
       dash.style.display = 'block';
       document.getElementById('ptLoginBox').style.display = 'none';
+      document.getElementById('ptAdminLoginBox').style.display = 'none';
       document.getElementById('ptLogoutBtn').addEventListener('click', ptLogout);
       window.scrollTo({top:0, behavior:'smooth'});
     } else {
@@ -3307,8 +3337,100 @@ details.about-full p{line-height:1.65}
     document.getElementById('ptDash').style.display = 'none';
     document.getElementById('ptDash').innerHTML = '';
     document.getElementById('ptLoginBox').style.display = 'block';
+    document.getElementById('ptAdminLoginBox').style.display = 'block';
     document.getElementById('ptCase').value = '';
     document.getElementById('ptEmail').value = '';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  /* ---------- Admin (demo) ---------- */
+  function ptAdminHome(){
+    var counts = {};
+    Object.keys(PT_CASES).forEach(function(k){ counts[PT_CASES[k].status] = (counts[PT_CASES[k].status]||0)+1; });
+    var summary = Object.keys(counts).map(function(s){ return esc(s) + ': ' + counts[s]; }).join(' &middot; ');
+    var h = '';
+    h += '<div class="pt-demo-banner">ADMIN DEMONSTRATION — changes you make here show in the portal for this visit only. In the live portal, every change saves to the case record.</div>';
+    h += '<div class="pt-dash-head"><h2 style="margin:0">Admin — Review Cases</h2><button type="button" class="pt-btn secondary" id="ptAdminOutBtn">Sign Out</button></div>';
+    h += '<p style="color:#44506a">' + summary + '</p>';
+    h += '<table class="pt-table"><tr><th>Case</th><th>Pet</th><th>Client email</th><th>Status</th><th></th></tr>';
+    Object.keys(PT_CASES).forEach(function(k){
+      var d = PT_CASES[k];
+      h += '<tr><td>' + esc(k) + '</td><td>' + esc(d.petName) + '</td><td>' + esc(d.email) + '</td><td><span class="pt-badge">' + esc(d.status) + '</span></td><td><button type="button" class="pt-btn" style="margin-top:0" data-pt-edit="' + esc(k) + '">Review / Add Details</button></td></tr>';
+    });
+    h += '</table><div id="ptEditZone"></div>';
+    var zone = document.getElementById('ptAdmin');
+    zone.innerHTML = h;
+    document.getElementById('ptAdminOutBtn').addEventListener('click', ptAdminLogout);
+    zone.querySelectorAll('[data-pt-edit]').forEach(function(b){
+      b.addEventListener('click', function(){ ptAdminEdit(b.getAttribute('data-pt-edit')); });
+    });
+  }
+  function ptAdminEdit(caseNo){
+    var d = PT_CASES[caseNo];
+    var h = '<div class="pt-edit"><h3 style="margin-top:0">Case ' + esc(caseNo) + ' — ' + esc(d.petName) + '</h3>';
+    h += '<label>Status</label><select id="ptEdStatus">';
+    PT_STATUSES.forEach(function(s){ h += '<option value="' + esc(s) + '"' + (s === d.status ? ' selected' : '') + '>' + esc(s) + '</option>'; });
+    h += '</select>';
+    h += '<label>Status note (what the client reads)</label><textarea id="ptEdStatusText" rows="3">' + esc(d.statusText) + '</textarea>';
+    h += '<label>Pet name</label><input type="text" id="ptEdPetName" value="' + esc(d.petName) + '">';
+    h += '<label>Pet profile (one line per row)</label><textarea id="ptEdPetLines" rows="4">' + esc(d.petLines.join('\n')) + '</textarea>';
+    h += '<label>Checklist</label><div id="ptEdChecks">';
+    d.checklist.forEach(function(c, i){ h += '<div><label style="font-weight:400"><input type="checkbox" data-pt-check="' + i + '"' + (c[0] ? ' checked' : '') + '> ' + esc(c[1]) + '</label></div>'; });
+    h += '</div>';
+    h += '<label>Add a timeline entry — date</label><input type="text" id="ptEdTlDate" placeholder="December 16, 2026">';
+    h += '<label>Timeline entry — what happened</label><input type="text" id="ptEdTlText" placeholder="Follow-up sent to the agency.">';
+    h += '<label>Add a document (name)</label><input type="text" id="ptEdDoc" placeholder="Agency reply letter">';
+    h += '<label>Add a message to the client</label><textarea id="ptEdMsg" rows="2" placeholder="We received the agency reply today."></textarea>';
+    h += '<button type="button" class="pt-btn" id="ptEdApply">Apply Changes (Demo)</button>';
+    h += '<div class="pt-saved" id="ptEdSaved">Saved for this demo visit. Sign in as the client to see the case exactly as they will.</div>';
+    h += '</div>';
+    document.getElementById('ptEditZone').innerHTML = h;
+    document.getElementById('ptEdApply').addEventListener('click', function(){ ptAdminApply(caseNo); });
+    document.getElementById('ptEditZone').scrollIntoView({behavior:'smooth'});
+  }
+  function ptAdminApply(caseNo){
+    var d = PT_CASES[caseNo];
+    d.status = document.getElementById('ptEdStatus').value;
+    d.statusText = document.getElementById('ptEdStatusText').value;
+    d.petName = document.getElementById('ptEdPetName').value;
+    d.petLines = document.getElementById('ptEdPetLines').value.split('\n').filter(function(x){ return x.trim() !== ''; });
+    document.querySelectorAll('[data-pt-check]').forEach(function(cb){
+      var i = parseInt(cb.getAttribute('data-pt-check'), 10);
+      d.checklist[i][0] = cb.checked ? 1 : 0;
+    });
+    var tlDate = document.getElementById('ptEdTlDate').value.trim();
+    var tlText = document.getElementById('ptEdTlText').value.trim();
+    if(tlDate && tlText){ d.timeline.push([tlDate, tlText]); }
+    var doc = document.getElementById('ptEdDoc').value.trim();
+    if(doc){ d.docs.push(doc); }
+    var msg = document.getElementById('ptEdMsg').value.trim();
+    if(msg){ d.messages.push(['Animal Welfare Caucus — today', msg]); }
+    ptAdminHome();
+    ptAdminEdit(caseNo);
+    document.getElementById('ptEdSaved').style.display = 'block';
+  }
+  function ptAdminLogin(){
+    var email = document.getElementById('ptAdminEmail').value.trim().toLowerCase();
+    var pass = document.getElementById('ptAdminPass').value;
+    var err = document.getElementById('ptAdminError');
+    if(email === PT_ADMIN.email && pass === PT_ADMIN.pass){
+      err.style.display = 'none';
+      document.getElementById('ptLoginBox').style.display = 'none';
+      document.getElementById('ptAdminLoginBox').style.display = 'none';
+      var zone = document.getElementById('ptAdmin');
+      zone.style.display = 'block';
+      ptAdminHome();
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      err.style.display = 'block';
+    }
+  }
+  function ptAdminLogout(){
+    var zone = document.getElementById('ptAdmin');
+    zone.style.display = 'none';
+    zone.innerHTML = '';
+    document.getElementById('ptLoginBox').style.display = 'block';
+    document.getElementById('ptAdminLoginBox').style.display = 'block';
+    document.getElementById('ptAdminPass').value = '';
     window.scrollTo({top:0, behavior:'smooth'});
   }
   var btn = document.getElementById('ptLoginBtn');
@@ -3316,6 +3438,12 @@ details.about-full p{line-height:1.65}
   ['ptCase','ptEmail'].forEach(function(id){
     var el = document.getElementById(id);
     if(el){ el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ ptLogin(); } }); }
+  });
+  var abtn = document.getElementById('ptAdminLoginBtn');
+  if(abtn){ abtn.addEventListener('click', ptAdminLogin); }
+  ['ptAdminEmail','ptAdminPass'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){ el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ ptAdminLogin(); } }); }
   });
 })();
 </script>
