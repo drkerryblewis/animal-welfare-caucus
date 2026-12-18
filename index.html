@@ -285,12 +285,12 @@ details.about-full p{line-height:1.65}
 .hero p{margin-left:auto;margin-right:auto}
 .badges{justify-content:center}
 
-/* Service circles — Dec 16, 2026, at the President's direction. */
-.svc-circles{display:flex;flex-wrap:wrap;gap:18px 14px;justify-content:center;margin:18px 0 6px}
-.svc-circle{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;padding:0;font:inherit}
-.svc-circle-ico{width:76px;height:76px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:var(--shadow);transition:transform .15s ease}
-.svc-circle:hover .svc-circle-ico{transform:scale(1.07)}
-.svc-circle-lbl{font-size:12.5px;font-weight:600;color:var(--body);text-align:center;line-height:1.25}
+/* Service tiles — rebuilt Dec 18, 2026, at the President's direction (navy tiles replace the Dec 16 circles). */
+.svc-circles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}@media(max-width:560px){.svc-circles{grid-template-columns:repeat(2,1fr)}}
+.svc-circle{background:var(--navy);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:64px;padding:16px 10px;font:inherit;border-radius:10px;box-shadow:var(--shadow);transition:transform .15s ease}
+
+.svc-circle:hover{transform:translateY(-2px)}
+.svc-circle-lbl{font-size:15px;font-weight:700;color:#fdf6e3;text-align:center;line-height:1.3;letter-spacing:.2px}
 
 /* Hero centering fix — Dec 16, 2026: subtitle block, search bar, and buttons centered with the hero text. */
 .hero .hero-sub{margin-left:auto;margin-right:auto}
@@ -475,7 +475,7 @@ details.about-full p{line-height:1.65}
 <p class="card-status">OPEN — opened November 30, 2026; last update December 3, 2026</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like" aria-label="Like">❤️ Like <span class="cnt">0</span></button><button type="button" class="act-btn" data-open-detail="detail-case-007">💬 Comment</button><button type="button" class="act-btn" data-act="follow" aria-label="Follow">🔔 Follow</button><button type="button" class="act-btn" data-act="share" data-title="AWC-2026-CIN-007 Cincinnati Zoo &amp; Botanical Garden">↪️ Share <span class="cnt">0</span></button></div>
 <button type="button" class="btn btn-blue btn-block" data-open-detail="detail-case-007">Read the full case file</button>
-</div></article><h2>AWC Services</h2><div class="svc-circles"><button type="button" class="svc-circle" data-tab-link="services"><span class="svc-circle-ico">🐾</span><span class="svc-circle-lbl">Pet Cases</span></button><button type="button" class="svc-circle" data-open-detail="detail-shelter-watch"><span class="svc-circle-ico">👀</span><span class="svc-circle-lbl">Shelter Watch</span></button><button type="button" class="svc-circle" data-tab-link="services"><span class="svc-circle-ico">📋</span><span class="svc-circle-lbl">Offender Registry</span></button><button type="button" class="svc-circle" data-open-detail="detail-pet-registry"><span class="svc-circle-ico">🐶</span><span class="svc-circle-lbl">Community Pet Registry</span></button><button type="button" class="svc-circle" data-open-detail="detail-humane-education"><span class="svc-circle-ico">🎓</span><span class="svc-circle-lbl">Humane Education</span></button><button type="button" class="svc-circle" data-open-detail="detail-fellowship"><span class="svc-circle-ico">📚</span><span class="svc-circle-lbl">Legal Documentation Fellowship</span></button><button type="button" class="svc-circle" data-open-detail="detail-chapter-training"><span class="svc-circle-ico">🧭</span><span class="svc-circle-lbl">Chapter Training</span></button><button type="button" class="svc-circle" data-open-detail="detail-awc-certified"><span class="svc-circle-ico">✅</span><span class="svc-circle-lbl">Certified</span></button><button type="button" class="svc-circle" data-tab-link="services"><span class="svc-circle-ico">📚</span><span class="svc-circle-lbl">Gift of Books</span></button><button type="button" class="svc-circle" data-open-detail="detail-prevent-a-litter"><span class="svc-circle-ico">🩺</span><span class="svc-circle-lbl">Prevent-A-Litter</span></button><button type="button" class="svc-circle" data-open-detail="detail-advisory-board"><span class="svc-circle-ico">🤝</span><span class="svc-circle-lbl">Community Advisory Board</span></button><button type="button" class="svc-circle" data-open-detail="detail-records-request"><span class="svc-circle-ico">🗂️</span><span class="svc-circle-lbl">Records Request</span></button></div></div>
+</div></article><h2>AWC Services</h2><div class="svc-circles"><button type="button" class="svc-circle" data-tab-link="services"><span class="svc-circle-lbl">Pet Cases</span></button><button type="button" class="svc-circle" data-open-detail="detail-shelter-watch"><span class="svc-circle-lbl">Shelter Watch</span></button><button type="button" class="svc-circle" data-tab-link="services"><span class="svc-circle-lbl">Offender Registry</span></button><button type="button" class="svc-circle" data-open-detail="detail-pet-registry"><span class="svc-circle-lbl">Community Pet Registry</span></button><button type="button" class="svc-circle" data-open-detail="detail-humane-education"><span class="svc-circle-lbl">Humane Education</span></button><button type="button" class="svc-circle" data-open-detail="detail-fellowship"><span class="svc-circle-lbl">Legal Documentation Fellowship</span></button><button type="button" class="svc-circle" data-open-detail="detail-chapter-training"><span class="svc-circle-lbl">Chapter Training</span></button><button type="button" class="svc-circle" data-open-detail="detail-awc-certified"><span class="svc-circle-lbl">Certified</span></button><button type="button" class="svc-circle" data-tab-link="services"><span class="svc-circle-lbl">Gift of Books</span></button><button type="button" class="svc-circle" data-open-detail="detail-prevent-a-litter"><span class="svc-circle-lbl">Prevent-A-Litter</span></button><button type="button" class="svc-circle" data-open-detail="detail-advisory-board"><span class="svc-circle-lbl">Community Advisory Board</span></button><button type="button" class="svc-circle" data-open-detail="detail-records-request"><span class="svc-circle-lbl">Records Request</span></button></div></div>
 <div class="page-section"><h2>In the News</h2><div class="feed-post oldpaper"><h3>Animal Welfare Caucus seeks answers in Gemma Jean investigation</h3><div class="legacy"><div>
 <div><span><span>Est. November 2026 · Los Angeles</span><br><span>Media Coverage</span></span><div><span>â</span></div></div>
 <div><h2>In the News</h2><p>Independent news coverage of the Caucus, entered into the record as it is verified.</p></div>
@@ -1000,30 +1000,7 @@ details.about-full p{line-height:1.65}
 <div class="side-box emergency"><h3>⚠️ Emergency</h3><p>If animal in immediate danger, contact local animal control / emergency services.</p></div>
 </aside></div>
 </div></div></section>
-<section class="tab-panel" data-panel="adoption" id="panel-adoption"><div class="wrap">
-<h1>Adoption</h1>
-<p>Animals legally available for adoption through shelters, rescues, and approved fosters. AWC lists and refers. The holding organization completes the adoption.</p>
-<p>The Adoption Tab is a listing and referral service only. The Animal Welfare Caucus is not a shelter through this tab, does not house the listed animals, and does not take ownership of a listed animal unless a separate formal surrender is signed in writing. Listing is free. AWC does not collect an adoption fee for another organization; any adoption fee is set by, and paid directly to, the holding organization.</p>
-<div class="filters">
-<button type="button" class="chip active" data-afilter="ALL">All Animals</button>
-<button type="button" class="chip" data-afilter="DOGS">Dogs</button>
-<button type="button" class="chip" data-afilter="CATS">Cats</button>
-<button type="button" class="chip" data-afilter="SMALL">Small Animals</button>
-<button type="button" class="chip" data-afilter="SENIOR">Senior</button>
-<button type="button" class="chip" data-afilter="SPECIAL">Special Needs</button>
-<button type="button" class="chip" data-afilter="URGENT">Urgent</button>
-</div>
-<div class="grid" id="adoptGrid"></div>
-<div class="pt-info" id="adoptEmpty"><p style="margin:0">No animals are listed at this time. Please check back. New verified listings are added as they are approved.</p></div>
-<h2>How Adoption Works</h2>
-<p><strong>Step 1:</strong> The adopter contacts the holding shelter, rescue, or approved foster directly through the contact or link on the listing.</p>
-<p><strong>Step 2:</strong> The holding organization runs its own application, screening, contract, and fees.</p>
-<p><strong>Step 3:</strong> AWC does not approve or deny the adoption and does not sign the adoption contract unless AWC is the holding organization in writing.</p>
-<h2>List an Animal</h2>
-<p>Shelters, rescues, and approved fosters may submit a listing through the <a href="https://docs.google.com/forms/d/e/1FAIpQLScFao-YafJRHBrNIZLgfwwTyqZ0DCpr251pRdADOLQVmePFkA/viewform" target="_blank" rel="noopener">Adoption Listing Submission form</a>. Every listing must include: a clear photo of the animal; name, species, breed or best description, age, sex, and size or weight if known; city and state where the animal is held; the holding organization’s name; a direct adoption contact or link; spay or neuter, vaccination, and microchip status, or “Not confirmed”; known medical or behavior notes from the holding organization; the date the animal became available; and the AWC case number, if the animal is connected to an AWC case. AWC verifies the holding organization, the contact, and that the animal is still available before posting. Listings expire 30 days after posting unless the holding organization confirms in writing that the animal is still available. Public comments are not opened on individual adoption listings; questions go directly to the holding organization.</p>
-<p><a class="btn btn-navy" href="https://docs.google.com/forms/d/e/1FAIpQLScFao-YafJRHBrNIZLgfwwTyqZ0DCpr251pRdADOLQVmePFkA/viewform" target="_blank" rel="noopener">Open the Adoption Listing form</a></p><h2>Disclaimer</h2>
-<p>AWC does not guarantee the health, behavior, age, breed, or history of a listed animal. Information is provided by the holding organization. Adopters must confirm all details directly with the holding organization before adopting. The Adoption Tab does not replace a shelter, rescue, veterinarian, or lawyer.</p>
-</div></section>
+<section class="tab-panel" data-panel="adoption" id="panel-adoption"><div class="wrap"> <h1>Adoption</h1> <div style="background:#1A2B5C;border-radius:14px;padding:18px 22px;margin:22px 0 6px;color:#ffffff"><span style="display:inline-block;background:#e8762d;color:#ffffff;font-weight:700;font-size:12px;letter-spacing:1.5px;padding:4px 10px;border-radius:999px;margin-bottom:8px">COMING SOON</span><div style="font-size:20px;font-weight:700;margin:2px 0 6px">Adoption — listings and referrals</div><p style="margin:0 0 6px;color:#dde5ec">The Adoption Tab is closed for now. When it opens, shelters, rescues, and approved fosters will list animals here, free — AWC lists and refers, and the holding organization completes the adoption. Watch this page for the announcement.</p></div> </div></section>
 <section class="tab-panel" data-panel="books" id="panel-books"><div class="wrap">
 <div class="books-theme">
 <h1>The Gift of Books — Where Memory Lives Forever</h1>
@@ -2469,7 +2446,7 @@ details.about-full p{line-height:1.65}
 <p class="card-area">Los Angeles, CA</p>
 <p class="card-status">Status: OPEN · Opened November 22, 2026 · Last update December 2, 2026</p>
 <div class="card-actions"><button type="button" class="act-btn" data-act="like" aria-label="Like">❤️ Like <span class="cnt">0</span></button><button type="button" class="act-btn" data-open-detail="detail-case-001">💬 Comment</button><button type="button" class="act-btn" data-act="follow" aria-label="Follow">🔔 Follow</button><button type="button" class="act-btn" data-act="share" data-title="Chesterfield Square / South LA — LA Animal Services">↪️ Share <span class="cnt">0</span></button></div>
-<button type="button" class="btn btn-blue btn-block" data-open-detail="detail-case-001">View the case file</button></div><p><a class="btn btn-navy" href="https://docs.google.com/forms/d/e/1FAIpQLSfEdSKXkoLsQjH0UH8k2CofhCNWxT24sAgtHedbsiDS2NFgvQ/viewform" target="_blank" rel="noopener">Open the Shelter Watch Report form</a></p><p><a class="btn btn-navy" href="https://docs.google.com/forms/d/e/1FAIpQLSfwtE4sN4saojtWu9-Tm3G20Bz3HcjozbyjNRFbibuTSgOS9w/viewform" target="_blank" rel="noopener">Open the Community Pet Registry form</a></p><p><a class="btn btn-navy" href="https://docs.google.com/forms/d/e/1FAIpQLSdqyHPG-vSgYlmxPPnOq-nkCf4WDCZzMKTLG8rOt0FA1e_M1g/viewform" target="_blank" rel="noopener">Open the Prevent-A-Litter Sign-Up form</a></p></article><article class="card"><div class="card-body">
+<button type="button" class="btn btn-blue btn-block" data-open-detail="detail-case-001">View the case file</button></div></article><article class="card"><div class="card-body">
 <div><span class="pill pill-rating">High Concern</span> <span class="case-num">AWC-2026-NC-004</span></div>
 <h3>North Central — LA Animal Services</h3>
 <p class="card-area">Los Angeles, CA</p>
