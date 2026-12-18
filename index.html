@@ -214,7 +214,7 @@ table.reg tbody tr:hover td{background:#F1F5FF}
 .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:70;box-shadow:0 -3px 14px rgba(26,43,92,.10);padding-bottom:env(safe-area-inset-bottom)}
 .bottom-nav button{flex:1;background:none;border:0;padding:8px 2px 10px;font-family:inherit;font-size:.74rem;font-weight:800;color:var(--body);cursor:pointer;min-height:58px}
 .bottom-nav button .bn-ico{display:block;font-size:1.3rem;line-height:1.25}
-.bottom-nav button.active{color:var(--blue)}
+.bottom-nav button.active{color:var(--blue);background:#E3EBFF;border-radius:12px}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
 .toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;z-index:120;display:none;box-shadow:var(--shadow);max-width:92vw;text-align:center}
@@ -351,11 +351,31 @@ details.about-full p{line-height:1.65}
 .oldpaper a{color:#5a4512}
 
 /* Client Case Portal */
-.pt-note{background:#fdfcf7;border:1px solid #e3dcc4;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1c2733}
-.pt-login{max-width:520px;margin:18px auto;background:#fff;border:1px solid #d9dee6;border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(16,32,54,.06)}
+.pt-note{background:#F4F7FE;border:1px solid #DFE4F0;border-left:5px solid #1A2B5C;border-radius:16px;padding:18px 20px;margin:14px 0;color:#1c2733}
+.pt-login{max-width:520px;margin:18px auto;background:#fff;border:1px solid #d9dee6;border-radius:20px;padding:26px;box-shadow:0 8px 24px rgba(26,43,92,.10);position:relative}
 .pt-login label{display:block;font-weight:600;margin:12px 0 6px;color:#102036}
 .pt-login input{width:100%;padding:11px 12px;border:1px solid #c3cad4;border-radius:10px;font-size:1rem;box-sizing:border-box}
-.pt-btn{display:inline-block;background:#1A2B5C;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:1rem;cursor:pointer;margin-top:16px}
+#ptAuthTitle{display:inline-block;border-bottom:3px solid #FF6B1A;padding-bottom:4px}
+.pt-sub{color:#5a6675;margin:6px 0 4px}
+.pt-badge{position:absolute;top:20px;right:22px;width:46px;height:46px;border-radius:50%;background:#FDF1E3;display:flex;align-items:center;justify-content:center}
+.pt-field{position:relative}
+.pt-field .pt-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none}
+.pt-field input{padding-left:42px}
+.pt-field input#ptPass{padding-right:46px}
+.pt-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;padding:6px;line-height:0}
+.pt-links{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.pt-textlink{background:none;border:0;padding:0;color:#1A2B5C;font-weight:600;font-size:.98rem;cursor:pointer;text-decoration:none}
+.pt-textlink:hover{text-decoration:underline}
+.pt-dash{color:#9aa5b5}
+.pt-privacy{text-align:center;color:#5a6675;font-size:.92rem;margin:14px 0 0}
+.pt-note-head{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:800;color:#1A2B5C;margin-bottom:8px}
+.pt-note-ico{width:30px;height:30px;flex:0 0 auto}
+.pt-note-ico.sm{width:26px;height:26px}
+.pt-note p{margin:0 0 .6em}
+.pt-note-vol{display:flex;gap:10px;align-items:flex-start;border-top:1px dashed #C6CFE4;margin-top:12px;padding-top:12px}
+.pt-note-vol p{margin:0}
+.pt-btn{display:block;width:100%;background:#1A2B5C;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:18px}
+.pt-btn::after{content:" \2192"}
 .pt-btn:hover{background:#243a7d}
 .pt-btn.secondary{background:#e8ecf3;color:#102036;margin-top:0}
 .pt-error{display:none;background:#fdecec;border:1px solid #e5b4b4;color:#7a1f1f;border-radius:10px;padding:10px 12px;margin-top:14px}
@@ -1346,19 +1366,22 @@ details.about-full p{line-height:1.65}
 </div></div></section>
 <section class="tab-panel" data-panel="portal" id="panel-portal"><div class="wrap">
 <div class="page-section"><h1>Client Case Portal</h1>
-<div style="background:#fff4e0;border:2px solid #f2760a;border-radius:12px;padding:14px 16px;margin:14px 0;color:#102036"><strong style="color:#b3540a">HOLIDAY CLOSURE:</strong> The Caucus is closed December 25, 2026 through January 2, 2027. Casework continues during the closure, and emails will not be answered until January 4, 2027. <strong>To have a case looked at before the closure, it must be submitted by noon on December 24, 2026.</strong> Reports are always open.</div>
 <p>If the Caucus is working a case for your animal, this is where you follow it. Sign in to see your pet&rsquo;s profile, your case status, the timeline, your checklist, your documents, and messages from the Caucus.</p>
-<div class="pt-note"><strong>How access works.</strong> Create an account with the email address on file for your case. For privacy, a new account sees nothing until the Caucus verifies it and links it to your case number &mdash; that check is done by a person, not a machine. If your case is not linked yet, the portal will tell you, and you can write to us at animalwelfarecaucus@gmail.com with your case number in the subject line. <strong>Volunteers and Legal Documentation Fellows:</strong> sign in with the account the Caucus approved for you.</div>
+<div class="pt-note"><div class="pt-note-head"><svg class="pt-note-ico" viewBox="0 0 24 24" fill="none" stroke="#1A2B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11 13.5 15 9.5"/></svg><span>How access works.</span></div><p>Create an account with the email address on file for your case. For privacy, a new account sees nothing until the Caucus verifies it and links it to your case number &mdash; that check is done by a person, not a machine. If your case is not linked yet, the portal will tell you, and you can write to us at <a href="mailto:animalwelfarecaucus@gmail.com">animalwelfarecaucus@gmail.com</a> with your case number in the subject line.</p><div class="pt-note-vol"><svg class="pt-note-ico sm" viewBox="0 0 24 24" fill="none" stroke="#1A2B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p><strong>Volunteers and Legal Documentation Fellows:</strong><br>sign in with the account the Caucus approved for you.</p></div></div>
 <div class="pt-login" id="ptLoginBox">
+<div class="pt-badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="#E86A10"><ellipse cx="12" cy="15.5" rx="5" ry="4"/><circle cx="5.2" cy="10" r="1.9"/><circle cx="9" cy="7.2" r="1.9"/><circle cx="15" cy="7.2" r="1.9"/><circle cx="18.8" cy="10" r="1.9"/></svg></div>
 <h2 style="margin-top:0" id="ptAuthTitle">Sign in</h2>
+<p class="pt-sub">Access your case portal securely.</p>
 <label for="ptEmail">Email address</label>
-<input id="ptEmail" type="email" placeholder="you@example.com" autocomplete="email">
+<div class="pt-field"><svg class="pt-ico" viewBox="0 0 24 24" fill="none" stroke="#7c8698" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><input id="ptEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
 <label for="ptPass">Password</label>
-<input id="ptPass" type="password" placeholder="Your password" autocomplete="current-password">
+<div class="pt-field"><svg class="pt-ico" viewBox="0 0 24 24" fill="none" stroke="#7c8698" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input id="ptPass" type="password" placeholder="Your password" autocomplete="current-password"><button type="button" class="pt-eye" id="ptEye" aria-label="Show or hide password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7c8698" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <button type="button" class="pt-btn" id="ptAuthBtn">Sign In</button>
 <div class="pt-error" id="ptError"></div>
 <div class="pt-info" id="ptInfo" style="display:none"></div>
-<p style="margin-top:14px"><button type="button" class="pt-linkbtn" id="ptModeBtn">New here? Create an account</button></p>
+<div class="pt-links"><button type="button" class="pt-textlink" id="ptForgot">Forgot password?</button><span class="pt-dash">&mdash;</span><a class="pt-textlink" href="mailto:animalwelfarecaucus@gmail.com?subject=Portal%20help">Need help? Contact us</a></div>
+<p class="pt-privacy"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#5a6675" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Your information is private and protected.</p>
+<p style="margin-top:10px;text-align:center"><button type="button" class="pt-linkbtn" id="ptModeBtn">New here? Create an account</button></p>
 </div>
 <div id="ptDash" style="display:none"></div>
 <div id="ptAdmin" style="display:none"></div>
@@ -3189,6 +3212,7 @@ details.about-full p{line-height:1.65}
   window.showTab = function(name){
     $$('.tab-panel').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel')===name); });
     $$('[data-tab-link]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab-link')===name); });
+    if(name==='portal'){ $$('.bottom-nav [data-tab-link="cases"]').forEach(function(b){ b.classList.add('active'); }); }
     window.scrollTo({top:0, behavior:'smooth'});
   };
   $$('[data-tab-link]').forEach(function(b){
@@ -3671,6 +3695,21 @@ details.about-full p{line-height:1.65}
     document.getElementById('ptAuthBtn').textContent = (mode === 'in') ? 'Sign In' : 'Create Account';
     modeBtn.textContent = (mode === 'in') ? 'New here? Create an account' : 'Already have an account? Sign in';
     showErr(''); showInfo('');
+  }); }
+  var forgotBtn = document.getElementById('ptForgot');
+  if(forgotBtn){ forgotBtn.addEventListener('click', function(){
+    var em = document.getElementById('ptEmail').value.trim().toLowerCase();
+    showErr(''); showInfo('');
+    if(!em){ showErr('Enter your email address above, then tap Forgot password.'); return; }
+    sb.auth.resetPasswordForEmail(em, { redirectTo: 'https://awc-org.org/' }).then(function(res){
+      if(res.error){ showErr(res.error.message); return; }
+      showInfo('Password reset email sent. Check your inbox for the link to set a new password.');
+    });
+  }); }
+  var eyeBtn = document.getElementById('ptEye');
+  if(eyeBtn){ eyeBtn.addEventListener('click', function(){
+    var pp = document.getElementById('ptPass');
+    pp.type = (pp.type === 'password') ? 'text' : 'password';
   }); }
   sb.auth.getSession().then(function(res){
     if(res.data.session){ me = res.data.session.user; enterSignedIn(); }
