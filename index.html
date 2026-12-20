@@ -518,6 +518,8 @@ details.about-full p{line-height:1.65}
   .sp-rail{flex:none;width:auto;border-right:0;border-bottom:1px solid #b9c4cf}
   .sp-photo{height:230px}
 }
+/* === Portal v4 — separate record screen (Dec 20, 2026) === */
+.pt-recback{margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -3438,12 +3440,11 @@ details.about-full p{line-height:1.65}
 
   function renderAdminV2(){
     var zone = document.getElementById('ptAdmin');
-    var h = '';
+    var h = '<div id="ptDashMain">';
     h += '<div class="pt-dash-head"><h2 style="margin:0">Admin — Case Dashboard</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
     h += '<p style="color:#44506a">' + recList.length + ' dashboard record' + (recList.length === 1 ? '' : 's') + ' &middot; ' + legacyCases.length + ' legacy portal case' + (legacyCases.length === 1 ? '' : 's') + '</p>';
     h += '<div class="pt-searchrow"><input type="text" id="ptSearch" placeholder="Search case ID, animal, jurisdiction, responsible party, agency or court number…"></div>';
     h += '<div id="ptRecList">' + groupedListHTML('admin') + '</div>';
-    h += '<div id="ptRecZone"></div>';
     h += '<div id="ptUploadsZone"><p style="color:#5a6675">Loading client uploads…</p></div>';
     /* New dashboard record */
     h += '<div class="pt-edit"><h3 style="margin-top:0">Open a New Dashboard Record</h3>'
@@ -3476,7 +3477,7 @@ details.about-full p{line-height:1.65}
       h += '</td></tr>';
     });
     h += '</table>';
-    h += '<div id="ptEditZone"></div>';
+    h += '</div><div id="ptRecZone"></div><div id="ptEditZone"></div>';
     zone.innerHTML = h;
     zone.style.display = 'block';
     document.getElementById('ptDash').style.display = 'none';
@@ -3529,16 +3530,36 @@ details.about-full p{line-height:1.65}
       b.addEventListener('click', function(){ openAdminRecord(b.getAttribute('data-pt-rec')); });
     });
   }
-  function openAdminRecord(caseNo){
+  var REC_BACK_HTML = '<div class="pt-recback"><button type="button" class="pt-btn secondary" data-pt-recback="1">&larr; Back to Dashboard</button></div>';
+  function enterRecordView(){
+    var main = document.getElementById('ptDashMain');
+    if(main){ main.style.display = 'none'; }
+    var panel = document.getElementById('panel-portal');
+    if(panel){ panel.scrollIntoView({behavior:'smooth'}); }
+  }
+  function wireRecBack(zone){
+    var b = zone.querySelector('[data-pt-recback]');
+    if(b){ b.addEventListener('click', function(){
+      zone.innerHTML = '';
+      var main = document.getElementById('ptDashMain');
+      if(main){ main.style.display = 'block'; }
+      var panel = document.getElementById('panel-portal');
+      if(panel){ panel.scrollIntoView({behavior:'smooth'}); }
+    }); }
+  }
+  function openAdminRecord(caseNo, notice){
     var rec = recMap[caseNo];
     if(!rec){ return; }
+    var ez = document.getElementById('ptEditZone'); if(ez){ ez.innerHTML = ''; }
     var zone = document.getElementById('ptRecZone');
-    zone.innerHTML = recordViewHTML(rec, 'admin')
+    zone.innerHTML = REC_BACK_HTML + (notice ? '<div class="pt-saved" style="display:block">' + esc(notice) + '</div>' : '')
+      + recordViewHTML(rec, 'admin')
       + '<div style="margin-top:12px"><button type="button" class="pt-btn" id="ptRecEditBtn">Edit This Record</button></div>';
     wireTabs(zone);
+    wireRecBack(zone);
     loadNotesThread(caseNo);
     document.getElementById('ptRecEditBtn').addEventListener('click', function(){ renderRecordEditor(caseNo); });
-    zone.scrollIntoView({behavior:'smooth'});
+    enterRecordView();
   }
   function loadUploadsAdmin(){
     sb.from('case_uploads').select('*').order('created_at', { ascending: false }).limit(50).then(function(res){
@@ -3576,7 +3597,9 @@ details.about-full p{line-height:1.65}
     if(!rec){ return; }
     var rp = rec.pub, ri = rec.internal || { notes: '', alerts: [] };
     var a = rp.animal, inc = rp.incident, med = rp.medical;
-    var h = '<div class="pt-edit"><h3 style="margin-top:0">Edit Record — ' + esc(caseNo) + '</h3>';
+    var rz0 = document.getElementById('ptRecZone'); if(rz0){ rz0.innerHTML = ''; }
+    var mn0 = document.getElementById('ptDashMain'); if(mn0){ mn0.style.display = 'none'; }
+    var h = '<div class="pt-recback"><button type="button" class="pt-btn secondary" id="ptReBackBtn">&larr; Back to Record</button></div><div class="pt-edit"><h3 style="margin-top:0">Edit Record — ' + esc(caseNo) + '</h3>';
     h += '<p class="pt-fineprint">Public fields are what volunteers see (record_public) and clients see for their own case. Internal fields (notes, alerts) are admin-only under Bylaws \u00A78.8 — never put private contact details, exact house addresses, juvenile names, or off-the-record material in a public field.</p>';
     h += '<label>Group</label><select id="ptReGroup">' + DASH_GROUPS.map(function(g){ return '<option value="' + esc(g) + '"' + (g === rp.group ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>';
     h += '<label>Status</label><select id="ptReStatus">' + DASH_STATUSES.map(function(s){ return '<option value="' + esc(s) + '"' + (s === rp.status ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>';
@@ -3627,7 +3650,8 @@ details.about-full p{line-height:1.65}
     h += '</div>';
     document.getElementById('ptEditZone').innerHTML = h;
     document.getElementById('ptReSave').addEventListener('click', function(){ saveRecordEditor(caseNo); });
-    document.getElementById('ptEditZone').scrollIntoView({behavior:'smooth'});
+    document.getElementById('ptReBackBtn').addEventListener('click', function(){ openAdminRecord(caseNo); });
+    document.getElementById('panel-portal').scrollIntoView({behavior:'smooth'});
   }
   function parseJsonField(id, label){
     var raw = document.getElementById(id).value.trim();
@@ -3692,9 +3716,7 @@ details.about-full p{line-height:1.65}
       recMap[caseNo] = { pub: normPublic(rp, caseNo), internal: normInternal(ri) };
       document.getElementById('ptRecList').innerHTML = groupedListHTML('admin');
       wireRecButtons(document.getElementById('ptAdmin'));
-      openAdminRecord(caseNo);
-      var s = document.getElementById('ptReSaved');
-      if(s){ s.style.display = 'block'; }
+      openAdminRecord(caseNo, 'Record saved.');
     });
   }
 
@@ -3846,12 +3868,12 @@ details.about-full p{line-height:1.65}
   }
   function renderVolunteerV2(){
     var zone = document.getElementById('ptAdmin');
-    var h = '';
+    var h = '<div id="ptDashMain">';
     h += '<div class="pt-dash-head"><h2 style="margin:0">Volunteer — Case Dashboard</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
     h += '<div class="pt-note">You can read every case record and add work notes — research, docket checks, records work. Work notes are staff-only: clients never see them. Internal file material is held by the President. Case records themselves are changed by the President only.</div>';
     h += '<div class="pt-searchrow"><input type="text" id="ptSearch" placeholder="Search case ID, animal, jurisdiction, responsible party, agency or court number…"></div>';
     h += '<div id="ptRecList">' + groupedListHTML('volunteer') + '</div>';
-    h += '<div id="ptVolZone"></div>';
+    h += '</div><div id="ptVolZone"></div>';
     zone.innerHTML = h;
     zone.style.display = 'block';
     document.getElementById('ptDash').style.display = 'none';
@@ -3872,8 +3894,9 @@ details.about-full p{line-height:1.65}
     var rec = recMap[caseNo];
     if(!rec){ return; }
     var zone = document.getElementById('ptVolZone');
-    zone.innerHTML = recordViewHTML(rec, 'volunteer');
+    zone.innerHTML = REC_BACK_HTML + recordViewHTML(rec, 'volunteer');
     wireTabs(zone);
+    wireRecBack(zone);
     loadNotesThread(caseNo);
     var btn = document.getElementById('ptVolNoteBtn');
     if(btn){
@@ -3888,7 +3911,7 @@ details.about-full p{line-height:1.65}
         });
       });
     }
-    zone.scrollIntoView({behavior:'smooth'});
+    enterRecordView();
   }
   function renderVolunteerLegacy(){
     var rows = legacyCases;
