@@ -416,6 +416,74 @@ details.about-full p{line-height:1.65}
 .pt-login input[type="password"]{width:100%;padding:11px 12px;border:1px solid #c3cad4;border-radius:10px;font-size:1rem;box-sizing:border-box}
 .pt-edit select,.pt-edit input[type="email"]{width:100%;padding:10px 12px;border:1px solid #c3cad4;border-radius:10px;font-size:1rem;box-sizing:border-box}
 
+/* Client Case Portal — Dashboard v2 additions (spec Dec 20, 2026).
+   Append AFTER the existing portal CSS (portal-current-css.txt content).
+   Extends the pt- family; palette matches the existing portal:
+   navy #1A2B5C / #102036, soft panels #F4F7FE / #eef3fa, borders #d9dee6,
+   accent orange #FF6B1A. */
+
+/* Search row */
+.pt-searchrow{margin:14px 0 6px}
+.pt-searchrow input{width:100%;padding:12px 14px;border:1px solid #c3cad4;border-radius:10px;font-size:1rem;box-sizing:border-box;background:#fff;color:#102036}
+.pt-searchrow input:focus{outline:2px solid #1A2B5C;outline-offset:1px}
+
+/* Grouped record list */
+.pt-group{margin:20px 0}
+.pt-group-head{font-size:1.12rem;font-weight:800;color:#1A2B5C;border-bottom:3px solid #FF6B1A;padding-bottom:5px;margin-bottom:10px}
+.pt-group-count{display:inline-block;background:#FDF1E3;color:#7a3c00;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;margin-left:6px;vertical-align:middle}
+
+/* Record header (Shelter Pro style: photo slot left, identity right) */
+.pt-rec{background:#fff;border:1px solid #d9dee6;border-radius:14px;padding:18px;margin-top:16px}
+.pt-rec-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.pt-rec-photo{width:150px;height:150px;object-fit:cover;border-radius:12px;border:1px solid #d9dee6;flex:0 0 auto;background:#F4F7FE}
+.pt-rec-nophoto{display:flex;align-items:center;justify-content:center;text-align:center;color:#5a6675;font-size:.9rem;font-weight:600}
+.pt-rec-headmain{flex:1 1 320px;min-width:260px}
+.pt-rec-animal{font-size:1.3rem;font-weight:800;color:#102036}
+.pt-rec-bits{font-size:1rem;font-weight:600;color:#44506a}
+.pt-rec-meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;color:#1c2733}
+.pt-rec-meta .pt-badge{position:static;width:auto;height:auto;border-radius:999px}
+
+/* Status badge variants (base .pt-badge is navy) */
+.pt-status-charged-in-court{background:#7a1f1f}
+.pt-status-closed{background:#44506a}
+.pt-status-suspended{background:#8a6d00}
+.pt-status-lead{background:#5b4a8a}
+.pt-status-monitoring{background:#14532d}
+.pt-status-pending-answers{background:#1A2B5C}
+.pt-status-open{background:#1A2B5C}
+
+/* Tabs */
+.pt-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;border-bottom:2px solid #d9dee6}
+.pt-tab{background:#eef3fa;color:#102036;border:1px solid #d9dee6;border-bottom:0;border-radius:10px 10px 0 0;padding:9px 16px;font-size:.98rem;font-weight:700;cursor:pointer}
+.pt-tab:hover{background:#dfe8f7}
+.pt-tab.active{background:#1A2B5C;color:#fff;border-color:#1A2B5C}
+.pt-tabpane{display:none;padding:16px 4px 4px}
+.pt-tabpane.active{display:block}
+.pt-tabpane h4{color:#1A2B5C;margin:16px 0 8px}
+.pt-tabpane h4:first-child{margin-top:0}
+
+/* Key-value rows inside Summary / Case-Incident tabs */
+.pt-kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 22px}
+.pt-kv{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #eef1f5}
+.pt-kv-k{font-weight:700;color:#102036;flex:0 0 42%}
+.pt-kv-v{color:#1c2733}
+
+/* Alert flags */
+.pt-flag{background:#fff8e6;border:1px solid #e3cf7e;border-left:5px solid #FF6B1A;border-radius:10px;padding:10px 14px;margin:0 0 10px;color:#4a3a00;font-weight:600}
+
+/* Record editor JSON areas */
+.pt-json{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.45;background:#F4F7FE}
+.pt-edit h4{color:#1A2B5C;margin:22px 0 4px;border-bottom:2px solid #FF6B1A;padding-bottom:3px}
+
+/* Client upload card */
+.pt-up-list{margin-top:14px}
+.pt-up-list h4{color:#1A2B5C;margin:0 0 8px}
+
+/* Narrow screens: photo stacks above the identity block */
+@media (max-width:560px){
+  .pt-rec-photo{width:110px;height:110px}
+  .pt-tab{padding:8px 11px;font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -2819,19 +2887,97 @@ details.about-full p{line-height:1.65}
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
+<script>/* ============================================================================
+   AWC Client Case Portal — Dashboard v2 script
+   Replacement for the current portal IIFE (portal-current-script.html).
+   Spec: spec-portal-dashboard-2026-12-20.md (approved December 20, 2026).
+
+   Pure JS, no build step. On integration this file's contents go inside a
+   single script block exactly where the current portal IIFE
+   sits (see BUILD-NOTES.md). supabase-js v2 UMD must already be loaded by
+   the page, as today (window.supabase).
+
+   Design rules:
+   - Auth flow, DOM ids (ptLoginBox, ptDash, ptAdmin, ptEditZone) and the
+     pt- class family are preserved from the current portal.
+   - Role routing is identical: profiles.is_admin -> admin dashboard;
+     is_volunteer -> record list/view; otherwise -> client (own case).
+   - Admin reads the base table case_records (record_public +
+     record_internal). Volunteers and clients read ONLY the view
+     case_records_public (record_public only) — record_internal never
+     reaches their browsers (enforced again in schema-v2.sql RLS).
+   - Graceful degradation: if the v2 tables/view are missing or empty,
+     every role falls back to the legacy cases-table views copied from
+     the current portal, so nothing breaks before migration.
+   ============================================================================ */
 (function(){
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function clone(o){ return JSON.parse(JSON.stringify(o == null ? {} : o)); }
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function fmtDate(iso){
+    if(!iso){ return ''; }
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+    if(!m){ return String(iso); }
+    return MONTHS[parseInt(m[2],10)-1] + ' ' + parseInt(m[3],10) + ', ' + m[1];
+  }
+
   var SB_URL = 'https://cilyvucjexiotudnubhl.supabase.co';
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpbHl2dWNqZXhpb3R1ZG51YmhsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczODc3MTgsImV4cCI6MjExMjk2MzcxOH0.kT28brBvCcYxuGbe3B5nOVJ5SNIFIpBVZlJPjkSD94c';
   var sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+  /* Legacy case statuses (cases table) — unchanged from the current portal. */
   var PT_STATUSES = ['Intake','In Review','Waiting for Information','In Mediation/Navigation','Referred','On Hold','Closed','Closed — Referred'];
+  /* Dashboard statuses and groups — spec sections 2 and 3. */
+  var DASH_STATUSES = ['Open','Charged / In Court','Pending Answers','Monitoring','Suspended','Closed','Lead'];
+  var DASH_GROUPS = ['Open — Charged / In Court','Open — December 19, 2026','Open — Pending Answers','Records-Only Tracks','Leads and Watch List','Suspended','Closed — Archive'];
+  var TRACK_STATUSES = ['Outstanding','Answered','Partial','Non-answer'];
+
   var mode = 'in';
   var me = null, myProfile = null, allProfiles = [];
+  var recMap = {};      /* case_number -> { pub:{}, internal:{}|null } */
+  var recList = [];     /* case_numbers in load order */
+  var legacyCases = []; /* rows from the legacy cases table */
 
   function showErr(msg){ var e = document.getElementById('ptError'); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
   function showInfo(msg){ var e = document.getElementById('ptInfo'); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
 
+  function blankPublic(caseNo){
+    return {
+      case_number: caseNo, group: 'Open — Pending Answers', status: 'Open',
+      jurisdiction: '', opened: '', next_deadline: { date: '', label: '' }, handler: 'President',
+      animal: { name: '', species: '', breed: '', sex: '', age: '', color: '', size: '', microchip: '', photo_url: '' },
+      summary: '', owner_custodian: '', responsible_party: '',
+      incident: { agency: '', agency_case_number: '', court: '', court_case_number: '', statutes: '', charges: '', court_dates: [], criteria: [] },
+      agency_track: [], history: [], documents: [],
+      medical: { summary: '', release_on_file: false, notes: '' },
+      flags: [], client_status: '', next_step: { text: '', date: '' }
+    };
+  }
+  function normPublic(p, caseNo){
+    var b = blankPublic(caseNo || (p && p.case_number) || '');
+    p = p || {};
+    Object.keys(b).forEach(function(k){
+      if(p[k] !== undefined && p[k] !== null){ b[k] = p[k]; }
+    });
+    b.animal = Object.assign(blankPublic('').animal, p.animal || {});
+    b.incident = Object.assign(blankPublic('').incident, p.incident || {});
+    b.medical = Object.assign(blankPublic('').medical, p.medical || {});
+    b.next_deadline = Object.assign({ date: '', label: '' }, p.next_deadline || {});
+    b.next_step = Object.assign({ text: '', date: '' }, p.next_step || {});
+    if(!Array.isArray(b.agency_track)){ b.agency_track = []; }
+    if(!Array.isArray(b.history)){ b.history = []; }
+    if(!Array.isArray(b.documents)){ b.documents = []; }
+    if(!Array.isArray(b.flags)){ b.flags = []; }
+    if(!Array.isArray(b.incident.court_dates)){ b.incident.court_dates = []; }
+    if(!Array.isArray(b.incident.criteria)){ b.incident.criteria = []; }
+    return b;
+  }
+  function normInternal(i){
+    i = i || {};
+    return { notes: i.notes || '', alerts: Array.isArray(i.alerts) ? i.alerts : [] };
+  }
+
+  /* ================= Legacy rendering (fallback, copied behavior) ================= */
   function caseHTML(caseNo, d){
     var h = '';
     h += '<div class="pt-dash-head"><h2 style="margin:0">Case ' + esc(caseNo) + '</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
@@ -2858,6 +3004,221 @@ details.about-full p{line-height:1.65}
     root.querySelectorAll('[data-pt-out]').forEach(function(b){ b.addEventListener('click', ptSignOut); });
   }
 
+  /* ================= v2 record rendering ================= */
+  function statusClass(st){
+    return 'pt-status-' + String(st || '').toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-+|-+$/g,'');
+  }
+  function recHeaderHTML(rp, showSignOut){
+    var a = rp.animal || {};
+    var animalName = a.name || '(animal not named in the record)';
+    var bits = [a.species, a.breed].filter(function(x){ return x; }).join(' · ');
+    var photo = a.photo_url
+      ? '<img class="pt-rec-photo" src="' + esc(a.photo_url) + '" alt="">'
+      : '<div class="pt-rec-photo pt-rec-nophoto">No photo<br>on file</div>';
+    var h = '<div class="pt-rec-head">';
+    h += photo;
+    h += '<div class="pt-rec-headmain">';
+    h += '<div class="pt-dash-head" style="margin:0 0 6px"><h2 style="margin:0">' + esc(rp.case_number) + '</h2>' + (showSignOut ? '<button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button>' : '') + '</div>';
+    h += '<div class="pt-rec-animal">' + esc(animalName) + (bits ? ' <span class="pt-rec-bits">' + esc(bits) + '</span>' : '') + '</div>';
+    h += '<div class="pt-rec-meta">';
+    h += '<span class="pt-badge ' + statusClass(rp.status) + '">' + esc(rp.status || 'Open') + '</span>';
+    if(rp.jurisdiction){ h += '<span><strong>Jurisdiction:</strong> ' + esc(rp.jurisdiction) + '</span>'; }
+    if(rp.opened){ h += '<span><strong>Opened:</strong> ' + esc(fmtDate(rp.opened)) + '</span>'; }
+    if(rp.next_deadline && (rp.next_deadline.date || rp.next_deadline.label)){
+      h += '<span><strong>Next deadline:</strong> ' + esc(rp.next_deadline.label || '') + (rp.next_deadline.date ? ' — ' + esc(fmtDate(rp.next_deadline.date)) : '') + '</span>';
+    }
+    if(rp.handler){ h += '<span><strong>Handler:</strong> ' + esc(rp.handler) + '</span>'; }
+    h += '</div></div></div>';
+    return h;
+  }
+  function kv(label, val){
+    if(!val){ return ''; }
+    return '<div class="pt-kv"><div class="pt-kv-k">' + esc(label) + '</div><div class="pt-kv-v">' + esc(val) + '</div></div>';
+  }
+  function tabSummary(rp){
+    var a = rp.animal || {};
+    var h = '<div class="pt-kv-grid">';
+    h += kv('Species', a.species) + kv('Breed', a.breed) + kv('Sex', a.sex) + kv('Age', a.age)
+       + kv('Color / markings', a.color) + kv('Size', a.size) + kv('Microchip', a.microchip)
+       + kv('Owner / custodian', rp.owner_custodian) + kv('Responsible party', rp.responsible_party);
+    h += '</div>';
+    if(rp.summary){ h += '<h4>What happened — from the record</h4><p>' + esc(rp.summary) + '</p>'; }
+    if(!h.replace(/<[^>]+>/g,'').trim()){ h = '<p style="color:#5a6675">Nothing in the public summary yet.</p>'; }
+    return h;
+  }
+  function tabIncident(rp){
+    var i = rp.incident || {};
+    var h = '<div class="pt-kv-grid">';
+    h += kv('Agency', i.agency) + kv('Agency case number', i.agency_case_number)
+       + kv('Court', i.court) + kv('Court case number', i.court_case_number)
+       + kv('Statute(s)', i.statutes) + kv('Charges', i.charges);
+    h += '</div>';
+    if((i.court_dates || []).length){
+      h += '<h4>Court dates</h4><ul class="pt-tl">';
+      i.court_dates.forEach(function(d){ h += '<li>' + esc(d) + '</li>'; });
+      h += '</ul>';
+    }
+    if((i.criteria || []).length){
+      h += '<h4>Case Opening Criteria at opening</h4><ul class="pt-check">';
+      i.criteria.forEach(function(c){
+        if(typeof c === 'string'){ h += '<li class="done">&#10003; ' + esc(c) + '</li>'; }
+        else { h += '<li class="' + (c.met ? 'done' : 'todo') + '">' + (c.met ? '&#10003; ' : '&#9744; ') + esc(c.label) + '</li>'; }
+      });
+      h += '</ul>';
+    }
+    if(!h.replace(/<[^>]+>/g,'').trim()){ h = '<p style="color:#5a6675">No official-record details entered yet.</p>'; }
+    return h;
+  }
+  function tabAgency(rp, clientView){
+    var rows = rp.agency_track || [];
+    if(!rows.length){ return '<p style="color:#5a6675">No agency correspondence logged yet.</p>'; }
+    var h = '<table class="pt-table"><tr><th>Party</th><th>Sent</th><th>Reply due</th><th>Status</th>' + (clientView ? '' : '<th>Note</th>') + '</tr>';
+    rows.forEach(function(t){
+      h += '<tr><td>' + esc(t.party) + '</td><td>' + esc(fmtDate(t.date)) + '</td><td>' + esc(fmtDate(t.due)) + '</td>'
+         + '<td><span class="pt-badge">' + esc(t.status || 'Outstanding') + '</span></td>'
+         + (clientView ? '' : '<td>' + esc(t.note || '') + (t.mailbox ? '<div class="pt-msg-meta">Sent from: ' + esc(t.mailbox) + '</div>' : '') + '</td>') + '</tr>';
+    });
+    h += '</table>';
+    return h;
+  }
+  function tabHistory(rp, clientSafeOnly){
+    var rows = (rp.history || []).filter(function(e){ return !clientSafeOnly || e.client_safe; });
+    if(!rows.length){ return '<p style="color:#5a6675">No timeline entries yet.</p>'; }
+    var h = '<ul class="pt-tl">';
+    rows.forEach(function(e){ h += '<li><strong>' + esc(e.date) + '</strong>' + esc(e.text) + '</li>'; });
+    h += '</ul>';
+    return h;
+  }
+  function tabDocuments(rp, role){
+    var docs = (rp.documents || []).filter(function(d){
+      if(role === 'admin'){ return true; }
+      return (d.visibility || 'public') === 'public';
+    });
+    if(!docs.length){ return '<p style="color:#5a6675">No ' + (role === 'admin' ? '' : 'public ') + 'documents on this record yet.</p>'; }
+    var h = '<ul class="pt-doc">';
+    docs.forEach(function(d){
+      var label = '&#128196; ' + esc(d.name);
+      if(d.url){ label = '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + label + '</a>'; }
+      h += '<li>' + label + (role === 'admin' ? ' <span class="pt-badge">' + esc(d.visibility || 'public') + '</span>' : '') + '</li>';
+    });
+    h += '</ul>';
+    return h;
+  }
+  function tabMedical(rp, role){
+    var m = rp.medical || {};
+    var h = '';
+    h += '<p><strong>Release on file (Form AWC-MR-1):</strong> ' + (m.release_on_file ? 'Yes' : 'No') + '</p>';
+    if(m.summary){ h += '<p>' + esc(m.summary) + '</p>'; }
+    if(role === 'admin' && m.notes){ h += '<h4>Internal medical notes</h4><p>' + esc(m.notes) + '</p>'; }
+    if(!m.summary && role !== 'admin'){ h += '<p style="color:#5a6675">No medical information on this record.</p>'; }
+    h += '<p class="pt-fineprint">Veterinary records are held and shown only as the owner\u2019s signed release allows (Bylaws \u00A78.8(c)).</p>';
+    return h;
+  }
+  function flagsHTML(list){
+    if(!list || !list.length){ return '<p style="color:#5a6675">No flags on this record.</p>'; }
+    var h = '';
+    list.forEach(function(f){ h += '<div class="pt-flag">&#9873; ' + esc(f) + '</div>'; });
+    return h;
+  }
+  function tabsHTML(rp, role, internal){
+    /* role: 'admin' | 'volunteer' | 'client'. internal: normInternal() or null. */
+    var tabs = [
+      ['summary', 'Summary', tabSummary(rp)],
+      ['incident', 'Case / Incident', tabIncident(rp)],
+      ['agency', 'Agency Track', tabAgency(rp, role === 'client')],
+      ['history', 'History', tabHistory(rp, role === 'client')],
+      ['documents', 'Documents', tabDocuments(rp, role)],
+      ['medical', 'Medical', tabMedical(rp, role)]
+    ];
+    if(role === 'admin'){
+      var notesBody = '';
+      if(internal && internal.notes){ notesBody += '<p>' + esc(internal.notes) + '</p>'; }
+      notesBody += '<div id="ptRecNotesThread"><p style="color:#5a6675">Loading staff work notes…</p></div>';
+      tabs.push(['notes', 'Notes', notesBody]);
+      var alerts = flagsHTML((internal && internal.alerts) || []);
+      if((rp.flags || []).length){ alerts += '<h4>Shared flags (volunteers see these)</h4>' + flagsHTML(rp.flags); }
+      tabs.push(['alerts', 'Alerts', alerts]);
+    } else if(role === 'volunteer'){
+      var vNotes = '<h4 style="margin-top:0">Flags on this record</h4>' + flagsHTML(rp.flags)
+        + '<h4>Work notes — staff only</h4><div id="ptRecNotesThread"><p style="color:#5a6675">Loading staff work notes…</p></div>'
+        + '<label style="display:block;font-weight:600;margin:12px 0 6px">Add a work note</label>'
+        + '<textarea id="ptVolNoteText" rows="3" style="width:100%;padding:10px 12px;border:1px solid #c3cad4;border-radius:10px;box-sizing:border-box" placeholder="Docket checked today: next hearing is…"></textarea>'
+        + '<button type="button" class="pt-btn" id="ptVolNoteBtn">Add Note</button>'
+        + '<div class="pt-saved" id="ptVolSaved">Note added.</div>';
+      tabs.push(['notes', 'Notes', vNotes]);
+      tabs.push(['alerts', 'Alerts', flagsHTML(rp.flags)]);
+    }
+    var h = '<div class="pt-tabs" role="tablist">';
+    tabs.forEach(function(t, idx){ h += '<button type="button" class="pt-tab' + (idx === 0 ? ' active' : '') + '" data-pt-tab="' + t[0] + '">' + esc(t[1]) + '</button>'; });
+    h += '</div>';
+    tabs.forEach(function(t, idx){
+      h += '<div class="pt-tabpane' + (idx === 0 ? ' active' : '') + '" data-pt-pane="' + t[0] + '">' + t[2] + '</div>';
+    });
+    return h;
+  }
+  function wireTabs(root){
+    var btns = root.querySelectorAll('[data-pt-tab]');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var key = b.getAttribute('data-pt-tab');
+        btns.forEach(function(x){ x.classList.toggle('active', x === b); });
+        root.querySelectorAll('[data-pt-pane]').forEach(function(p){
+          p.classList.toggle('active', p.getAttribute('data-pt-pane') === key);
+        });
+      });
+    });
+  }
+  function loadNotesThread(caseNo){
+    sb.from('case_notes').select('*').eq('case_number', caseNo).order('created_at').then(function(res){
+      var nz = document.getElementById('ptRecNotesThread');
+      if(!nz){ return; }
+      var notes = res.data || [];
+      if(!notes.length){ nz.innerHTML = '<p style="color:#5a6675">No staff work notes yet on this case.</p>'; return; }
+      nz.innerHTML = notes.map(function(n){ return '<div class="pt-msg"><div class="pt-msg-meta">' + esc(n.author_email || 'Staff') + ' — ' + esc(new Date(n.created_at).toLocaleString()) + '</div>' + esc(n.note) + '</div>'; }).join('');
+    });
+  }
+  function recordViewHTML(rec, role){
+    var rp = rec.pub;
+    var h = '<div class="pt-rec">';
+    h += recHeaderHTML(rp, false);
+    h += tabsHTML(rp, role, rec.internal);
+    h += '</div>';
+    return h;
+  }
+  function searchTextFor(rp, legacy){
+    var parts = [rp.case_number, rp.jurisdiction, rp.responsible_party, rp.owner_custodian, rp.status, rp.group];
+    var a = rp.animal || {};
+    parts.push(a.name, a.species, a.breed);
+    var i = rp.incident || {};
+    parts.push(i.agency, i.agency_case_number, i.court, i.court_case_number, i.statutes);
+    if(legacy){ parts.push(legacy.pet_name, legacy.case_number); }
+    return parts.filter(function(x){ return x; }).join(' ').toLowerCase();
+  }
+
+  /* ================= Data loading ================= */
+  function loadRecordsAdmin(){
+    return sb.from('case_records').select('case_number,record_public,record_internal').order('case_number').then(function(res){
+      if(res.error){ return false; }
+      recMap = {}; recList = [];
+      (res.data || []).forEach(function(r){
+        recMap[r.case_number] = { pub: normPublic(r.record_public, r.case_number), internal: normInternal(r.record_internal) };
+        recList.push(r.case_number);
+      });
+      return recList.length > 0;
+    });
+  }
+  function loadRecordsPublic(){
+    return sb.from('case_records_public').select('case_number,record_public').order('case_number').then(function(res){
+      if(res.error){ return false; }
+      recMap = {}; recList = [];
+      (res.data || []).forEach(function(r){
+        recMap[r.case_number] = { pub: normPublic(r.record_public, r.case_number), internal: null };
+        recList.push(r.case_number);
+      });
+      return recList.length > 0;
+    });
+  }
+
   function enterSignedIn(){
     document.getElementById('ptLoginBox').style.display = 'none';
     showErr(''); showInfo('');
@@ -2869,87 +3230,460 @@ details.about-full p{line-height:1.65}
     });
   }
 
+  /* ================= Client ================= */
+  function clientRecordHTML(rec, legacyRow){
+    var rp = rec.pub;
+    var h = '<div class="pt-rec">';
+    h += recHeaderHTML(rp, true);
+    if(rp.client_status){ h += '<div class="pt-note"><strong>Where your case stands:</strong> ' + esc(rp.client_status) + '</div>'; }
+    if(rp.next_step && (rp.next_step.text || rp.next_step.date)){
+      h += '<div class="pt-note"><strong>Next step:</strong> ' + esc(rp.next_step.text || '') + (rp.next_step.date ? ' <span class="pt-msg-meta">(' + esc(fmtDate(rp.next_step.date)) + ')</span>' : '') + '</div>';
+    }
+    h += '<div class="pt-grid">';
+    h += '<div class="pt-card"><h3>Your animal</h3>' + tabSummary(rp) + '</div>';
+    h += '<div class="pt-card"><h3>Timeline</h3>' + tabHistory(rp, true) + '</div>';
+    h += '<div class="pt-card"><h3>Agency answers</h3>' + tabAgency(rp, true) + '</div>';
+    h += '<div class="pt-card"><h3>Documents</h3>' + tabDocuments(rp, 'client') + '</div>';
+    h += '<div class="pt-card"><h3>Send us a document or photo</h3>'
+      + '<p style="color:#5a6675;font-size:.95rem">Tell us the file name and anything we should know about it, then send the file itself through the Contact form on this site with your case number. Everything you send lands in your file as internal material until staff review it — it is never published automatically.</p>'
+      + '<label style="display:block;font-weight:600;margin:10px 0 6px">File name</label>'
+      + '<input type="text" class="pt-up-file" style="width:100%;padding:10px 12px;border:1px solid #c3cad4;border-radius:10px;box-sizing:border-box" placeholder="vet-records-may.pdf">'
+      + '<label style="display:block;font-weight:600;margin:10px 0 6px">Note for staff</label>'
+      + '<textarea class="pt-up-note" rows="2" style="width:100%;padding:10px 12px;border:1px solid #c3cad4;border-radius:10px;box-sizing:border-box" placeholder="These are the records from the clinic."></textarea>'
+      + '<button type="button" class="pt-btn" data-pt-upload="' + esc(rp.case_number) + '">Log this upload</button>'
+      + '<div class="pt-saved" data-pt-upsaved="1">Logged. Staff will review it.</div>'
+      + '<div class="pt-up-list" data-pt-uplist="' + esc(rp.case_number) + '"></div>'
+      + '</div>';
+    h += '</div></div>';
+    return h;
+  }
+  function loadClientUploads(caseNo){
+    sb.from('case_uploads').select('file_name,note,created_at,reviewed').eq('case_number', caseNo).order('created_at').then(function(res){
+      var zone = document.querySelector('[data-pt-uplist="' + caseNo + '"]');
+      if(!zone){ return; }
+      var rows = res.data || [];
+      if(!rows.length){ zone.innerHTML = ''; return; }
+      zone.innerHTML = '<h4>Your logged uploads</h4>' + rows.map(function(u){
+        return '<div class="pt-msg"><div class="pt-msg-meta">' + esc(new Date(u.created_at).toLocaleString()) + (u.reviewed ? ' — reviewed by staff' : ' — awaiting staff review') + '</div>&#128196; ' + esc(u.file_name || '') + (u.note ? '<br>' + esc(u.note) : '') + '</div>';
+      }).join('');
+    });
+  }
   function renderClient(){
     sb.from('cases').select('*').order('case_number').then(function(res){
       var rows = res.data || [];
+      legacyCases = rows;
       var dash = document.getElementById('ptDash');
       if(!rows.length){
         dash.innerHTML = '<div class="pt-dash-head"><h2 style="margin:0">Your account</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>'
           + '<div class="pt-note"><strong>Your case is not linked yet.</strong> The Caucus verifies every account before a case is connected to it. If you have not already, use the Contact form on this site with your case number and the name of your animal. Once your account is linked, your case will appear here.</div>';
-      } else {
-        dash.innerHTML = rows.map(function(r){ return caseHTML(r.case_number, r); }).join('');
+        dash.style.display = 'block';
+        wireSignOuts(dash);
+        window.scrollTo({top:0, behavior:'smooth'});
+        return;
       }
-      dash.style.display = 'block';
-      wireSignOuts(dash);
-      window.scrollTo({top:0, behavior:'smooth'});
+      loadRecordsPublic().then(function(){
+        dash.innerHTML = rows.map(function(r){
+          var rec = recMap[r.case_number];
+          if(rec){ return clientRecordHTML(rec, r); }
+          return caseHTML(r.case_number, r); /* legacy fallback until this case is migrated */
+        }).join('');
+        dash.style.display = 'block';
+        wireSignOuts(dash);
+        dash.querySelectorAll('[data-pt-upload]').forEach(function(b){
+          b.addEventListener('click', function(){
+            var caseNo = b.getAttribute('data-pt-upload');
+            var card = b.closest('.pt-card');
+            var file = card.querySelector('.pt-up-file').value.trim();
+            var note = card.querySelector('.pt-up-note').value.trim();
+            if(!file){ alert('Enter the file name first.'); return; }
+            sb.from('case_uploads').insert({ case_number: caseNo, uploader_email: me.email, file_name: file, note: note }).then(function(r2){
+              if(r2.error){ alert('Could not log the upload: ' + r2.error.message); return; }
+              card.querySelector('.pt-up-file').value = '';
+              card.querySelector('.pt-up-note').value = '';
+              var s = card.querySelector('[data-pt-upsaved]');
+              if(s){ s.style.display = 'block'; }
+              loadClientUploads(caseNo);
+            });
+          });
+        });
+        rows.forEach(function(r){ if(recMap[r.case_number]){ loadClientUploads(r.case_number); } });
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
     });
   }
 
-  /* ---------- Admin ---------- */
-  function renderAdmin(){
-    Promise.all([
-      sb.from('cases').select('*').order('case_number'),
-      sb.from('profiles').select('id,email,is_admin,is_volunteer').order('email')
-    ]).then(function(results){
-      var cases = results[0].data || [];
-      allProfiles = results[1].data || [];
-      var counts = {};
-      cases.forEach(function(c){ counts[c.status] = (counts[c.status]||0)+1; });
-      var summary = Object.keys(counts).map(function(s){ return esc(s) + ': ' + counts[s]; }).join(' &middot; ');
-      var h = '';
-      h += '<div class="pt-dash-head"><h2 style="margin:0">Admin — Review Cases</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
-      h += '<p style="color:#44506a">' + cases.length + ' case' + (cases.length === 1 ? '' : 's') + (summary ? ' &middot; ' + summary : '') + '</p>';
-      h += '<table class="pt-table"><tr><th>Case</th><th>Pet</th><th>Linked account</th><th>Assigned to</th><th>Status</th><th></th></tr>';
-      cases.forEach(function(c){
-        var linked = c.client_id ? (emailOf(c.client_id) || 'linked') : '<em>not linked</em>';
-        h += '<tr><td>' + esc(c.case_number) + '</td><td>' + esc(c.pet_name) + '</td><td>' + linked + '</td><td>' + (c.assigned_email ? esc(c.assigned_email) : '—') + '</td><td><span class="pt-badge">' + esc(c.status) + '</span></td><td><button type="button" class="pt-btn" style="margin-top:0" data-pt-edit="' + esc(c.case_number) + '">Review / Add Details</button></td></tr>';
-      });
-      h += '</table>';
-      h += '<div class="pt-edit"><h3 style="margin-top:0">Open a New Case</h3>'
-        + '<label>Case number</label><input type="text" id="ptNewCaseNo" placeholder="AWC-2026-0000">'
-        + '<label>Pet name</label><input type="text" id="ptNewPet" placeholder="Pet name">'
-        + '<button type="button" class="pt-btn" id="ptNewCaseBtn">Create Case</button>'
-        + '<div class="pt-saved" id="ptNewSaved">Case created. Open it below to add details and link the client’s account.</div></div>';
-      h += '<h3 style="margin-top:26px">Accounts</h3><table class="pt-table"><tr><th>Email</th><th>Role</th><th></th></tr>';
-      allProfiles.forEach(function(p){
-        var role = p.is_admin ? 'Admin' : (p.is_volunteer ? 'Volunteer / Fellow' : 'Client');
-        h += '<tr><td>' + esc(p.email || p.id) + '</td><td>' + role + '</td><td>';
-        if(!p.is_admin){ h += '<button type="button" class="pt-btn" style="margin-top:0" data-pt-vol="' + esc(p.id) + '" data-pt-volstate="' + (p.is_volunteer ? '1' : '0') + '">' + (p.is_volunteer ? 'Remove Volunteer' : 'Make Volunteer') + '</button>'; }
-        h += '</td></tr>';
-      });
-      h += '</table>';
-      h += '<div id="ptEditZone"></div>';
-      var zone = document.getElementById('ptAdmin');
-      zone.innerHTML = h;
-      zone.style.display = 'block';
-      wireSignOuts(zone);
-      zone.querySelectorAll('[data-pt-edit]').forEach(function(b){
-        b.addEventListener('click', function(){ renderEditor(b.getAttribute('data-pt-edit'), cases); });
-      });
-      zone.querySelectorAll('[data-pt-vol]').forEach(function(b){
-        b.addEventListener('click', function(){
-          var makeVol = b.getAttribute('data-pt-volstate') !== '1';
-          sb.from('profiles').update({ is_volunteer: makeVol }).eq('id', b.getAttribute('data-pt-vol')).then(function(res){
-            if(res.error){ alert('Could not change the role: ' + res.error.message); return; }
-            renderAdmin();
-          });
-        });
-      });
-      document.getElementById('ptNewCaseBtn').addEventListener('click', function(){
-        var no = document.getElementById('ptNewCaseNo').value.trim().toUpperCase();
-        var pet = document.getElementById('ptNewPet').value.trim();
-        if(!no || !pet){ return; }
-        sb.from('cases').insert({ case_number: no, pet_name: pet }).then(function(res){
-          if(res.error){ alert('Could not create the case: ' + res.error.message); return; }
-          renderAdmin();
-        });
-      });
-      window.scrollTo({top:0, behavior:'smooth'});
-    });
-  }
+  /* ================= Admin ================= */
   function emailOf(id){
     var p = allProfiles.filter(function(x){ return x.id === id; })[0];
     return p ? p.email : null;
+  }
+  function renderAdmin(){
+    Promise.all([
+      sb.from('cases').select('*').order('case_number'),
+      sb.from('profiles').select('id,email,is_admin,is_volunteer').order('email'),
+      loadRecordsAdmin()
+    ]).then(function(results){
+      legacyCases = results[0].data || [];
+      allProfiles = results[1].data || [];
+      var hasRecords = results[2];
+      if(hasRecords){ renderAdminV2(); }
+      else { renderAdminLegacy(); }
+    });
+  }
+
+  function groupedListHTML(role){
+    var q = (document.getElementById('ptSearch') ? document.getElementById('ptSearch').value : '').trim().toLowerCase();
+    var groups = {};
+    recList.forEach(function(no){
+      var rec = recMap[no];
+      var legacy = legacyCases.filter(function(c){ return c.case_number === no; })[0];
+      if(q && searchTextFor(rec.pub, legacy).indexOf(q) === -1){ return; }
+      var g = rec.pub.group || 'Open — Pending Answers';
+      if(!groups[g]){ groups[g] = []; }
+      groups[g].push(no);
+    });
+    var order = DASH_GROUPS.slice();
+    Object.keys(groups).forEach(function(g){ if(order.indexOf(g) === -1){ order.push(g); } });
+    var h = '';
+    var shown = 0;
+    order.forEach(function(g){
+      var list = groups[g];
+      if(!list || !list.length){ return; }
+      h += '<div class="pt-group"><div class="pt-group-head">' + esc(g) + ' <span class="pt-group-count">' + list.length + '</span></div>';
+      h += '<table class="pt-table"><tr><th>Case</th><th>Animal</th><th>Jurisdiction</th><th>Status</th><th>Next deadline</th><th></th></tr>';
+      list.forEach(function(no){
+        var rp = recMap[no].pub;
+        var a = rp.animal || {};
+        var dl = rp.next_deadline && rp.next_deadline.date ? fmtDate(rp.next_deadline.date) : (rp.next_deadline ? (rp.next_deadline.label || '') : '');
+        h += '<tr><td>' + esc(no) + '</td><td>' + esc(a.name || '') + (a.species ? ' <span class="pt-msg-meta">(' + esc(a.species) + ')</span>' : '') + '</td><td>' + esc(rp.jurisdiction || '') + '</td>'
+          + '<td><span class="pt-badge ' + statusClass(rp.status) + '">' + esc(rp.status || '') + '</span></td><td>' + esc(dl) + '</td>'
+          + '<td><button type="button" class="pt-btn" style="margin-top:0" data-pt-rec="' + esc(no) + '">Open Record</button></td></tr>';
+        shown++;
+      });
+      h += '</table></div>';
+    });
+    if(!shown){ h = '<p style="color:#5a6675">No records match.</p>'; }
+    return h;
+  }
+
+  function renderAdminV2(){
+    var zone = document.getElementById('ptAdmin');
+    var h = '';
+    h += '<div class="pt-dash-head"><h2 style="margin:0">Admin — Case Dashboard</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
+    h += '<p style="color:#44506a">' + recList.length + ' dashboard record' + (recList.length === 1 ? '' : 's') + ' &middot; ' + legacyCases.length + ' legacy portal case' + (legacyCases.length === 1 ? '' : 's') + '</p>';
+    h += '<div class="pt-searchrow"><input type="text" id="ptSearch" placeholder="Search case ID, animal, jurisdiction, responsible party, agency or court number…"></div>';
+    h += '<div id="ptRecList">' + groupedListHTML('admin') + '</div>';
+    h += '<div id="ptRecZone"></div>';
+    h += '<div id="ptUploadsZone"><p style="color:#5a6675">Loading client uploads…</p></div>';
+    /* New dashboard record */
+    h += '<div class="pt-edit"><h3 style="margin-top:0">Open a New Dashboard Record</h3>'
+      + '<label>Case number / record key</label><input type="text" id="ptNewRecNo" placeholder="AWC-2026-XXX-NNN">'
+      + '<label>Group</label><select id="ptNewRecGroup">' + DASH_GROUPS.map(function(g){ return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('') + '</select>'
+      + '<button type="button" class="pt-btn" id="ptNewRecBtn">Create Record</button>'
+      + '<div class="pt-saved" id="ptNewRecSaved">Record created. Open it above to fill in the details.</div></div>';
+    /* Legacy case management — unchanged from the current portal */
+    h += '<h3 style="margin-top:26px">Portal Cases (legacy table — client linking lives here)</h3>';
+    var counts = {};
+    legacyCases.forEach(function(c){ counts[c.status] = (counts[c.status]||0)+1; });
+    var summary = Object.keys(counts).map(function(s){ return esc(s) + ': ' + counts[s]; }).join(' &middot; ');
+    if(summary){ h += '<p style="color:#44506a">' + summary + '</p>'; }
+    h += '<table class="pt-table"><tr><th>Case</th><th>Pet</th><th>Linked account</th><th>Assigned to</th><th>Status</th><th></th></tr>';
+    legacyCases.forEach(function(c){
+      var linked = c.client_id ? (emailOf(c.client_id) || 'linked') : '<em>not linked</em>';
+      h += '<tr><td>' + esc(c.case_number) + '</td><td>' + esc(c.pet_name) + '</td><td>' + linked + '</td><td>' + (c.assigned_email ? esc(c.assigned_email) : '—') + '</td><td><span class="pt-badge">' + esc(c.status) + '</span></td><td><button type="button" class="pt-btn" style="margin-top:0" data-pt-edit="' + esc(c.case_number) + '">Review / Add Details</button></td></tr>';
+    });
+    h += '</table>';
+    h += '<div class="pt-edit"><h3 style="margin-top:0">Open a New Case</h3>'
+      + '<label>Case number</label><input type="text" id="ptNewCaseNo" placeholder="AWC-2026-0000">'
+      + '<label>Pet name</label><input type="text" id="ptNewPet" placeholder="Pet name">'
+      + '<button type="button" class="pt-btn" id="ptNewCaseBtn">Create Case</button>'
+      + '<div class="pt-saved" id="ptNewSaved">Case created. Open it below to add details and link the client’s account.</div></div>';
+    h += '<h3 style="margin-top:26px">Accounts</h3><table class="pt-table"><tr><th>Email</th><th>Role</th><th></th></tr>';
+    allProfiles.forEach(function(p){
+      var role = p.is_admin ? 'Admin' : (p.is_volunteer ? 'Volunteer / Fellow' : 'Client');
+      h += '<tr><td>' + esc(p.email || p.id) + '</td><td>' + role + '</td><td>';
+      if(!p.is_admin){ h += '<button type="button" class="pt-btn" style="margin-top:0" data-pt-vol="' + esc(p.id) + '" data-pt-volstate="' + (p.is_volunteer ? '1' : '0') + '">' + (p.is_volunteer ? 'Remove Volunteer' : 'Make Volunteer') + '</button>'; }
+      h += '</td></tr>';
+    });
+    h += '</table>';
+    h += '<div id="ptEditZone"></div>';
+    zone.innerHTML = h;
+    zone.style.display = 'block';
+    document.getElementById('ptDash').style.display = 'none';
+    wireSignOuts(zone);
+    var search = document.getElementById('ptSearch');
+    search.addEventListener('input', function(){
+      document.getElementById('ptRecList').innerHTML = groupedListHTML('admin');
+      wireRecButtons(zone);
+    });
+    wireRecButtons(zone);
+    zone.querySelectorAll('[data-pt-edit]').forEach(function(b){
+      b.addEventListener('click', function(){ renderEditor(b.getAttribute('data-pt-edit'), legacyCases); });
+    });
+    zone.querySelectorAll('[data-pt-vol]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var makeVol = b.getAttribute('data-pt-volstate') !== '1';
+        sb.from('profiles').update({ is_volunteer: makeVol }).eq('id', b.getAttribute('data-pt-vol')).then(function(res){
+          if(res.error){ alert('Could not change the role: ' + res.error.message); return; }
+          renderAdmin();
+        });
+      });
+    });
+    document.getElementById('ptNewCaseBtn').addEventListener('click', function(){
+      var no = document.getElementById('ptNewCaseNo').value.trim().toUpperCase();
+      var pet = document.getElementById('ptNewPet').value.trim();
+      if(!no || !pet){ return; }
+      sb.from('cases').insert({ case_number: no, pet_name: pet }).then(function(res){
+        if(res.error){ alert('Could not create the case: ' + res.error.message); return; }
+        renderAdmin();
+      });
+    });
+    document.getElementById('ptNewRecBtn').addEventListener('click', function(){
+      var no = document.getElementById('ptNewRecNo').value.trim().toUpperCase();
+      var grp = document.getElementById('ptNewRecGroup').value;
+      if(!no){ return; }
+      if(recMap[no]){ alert('A dashboard record with that number already exists.'); return; }
+      var rp = blankPublic(no);
+      rp.group = grp;
+      rp.status = (grp === 'Leads and Watch List') ? 'Lead' : (grp === 'Closed — Archive' ? 'Closed' : (grp === 'Suspended' ? 'Suspended' : 'Open'));
+      sb.from('case_records').insert({ case_number: no, record_public: rp, record_internal: { notes: '', alerts: [] }, updated_by: me.email }).then(function(res){
+        if(res.error){ alert('Could not create the record: ' + res.error.message); return; }
+        renderAdmin();
+      });
+    });
+    loadUploadsAdmin();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function wireRecButtons(zone){
+    zone.querySelectorAll('[data-pt-rec]').forEach(function(b){
+      b.addEventListener('click', function(){ openAdminRecord(b.getAttribute('data-pt-rec')); });
+    });
+  }
+  function openAdminRecord(caseNo){
+    var rec = recMap[caseNo];
+    if(!rec){ return; }
+    var zone = document.getElementById('ptRecZone');
+    zone.innerHTML = recordViewHTML(rec, 'admin')
+      + '<div style="margin-top:12px"><button type="button" class="pt-btn" id="ptRecEditBtn">Edit This Record</button></div>';
+    wireTabs(zone);
+    loadNotesThread(caseNo);
+    document.getElementById('ptRecEditBtn').addEventListener('click', function(){ renderRecordEditor(caseNo); });
+    zone.scrollIntoView({behavior:'smooth'});
+  }
+  function loadUploadsAdmin(){
+    sb.from('case_uploads').select('*').order('created_at', { ascending: false }).limit(50).then(function(res){
+      var zone = document.getElementById('ptUploadsZone');
+      if(!zone){ return; }
+      var rows = res.data || [];
+      if(res.error || !rows.length){
+        zone.innerHTML = res.error ? '' : '<div class="pt-edit"><h3 style="margin-top:0">Client Uploads</h3><p style="color:#5a6675">No client uploads logged yet.</p></div>';
+        return;
+      }
+      var h = '<div class="pt-edit"><h3 style="margin-top:0">Client Uploads</h3><table class="pt-table"><tr><th>When</th><th>Case</th><th>From</th><th>File</th><th>Note</th><th>Reviewed</th><th></th></tr>';
+      rows.forEach(function(u){
+        h += '<tr><td>' + esc(new Date(u.created_at).toLocaleString()) + '</td><td>' + esc(u.case_number) + '</td><td>' + esc(u.uploader_email || '') + '</td><td>' + esc(u.file_name || '') + '</td><td>' + esc(u.note || '') + '</td><td>' + (u.reviewed ? 'Yes' : '<strong>No</strong>') + '</td>'
+          + '<td>' + (u.reviewed ? '' : '<button type="button" class="pt-btn" style="margin-top:0" data-pt-uprev="' + esc(u.id) + '">Mark Reviewed</button>') + '</td></tr>';
+      });
+      h += '</table></div>';
+      zone.innerHTML = h;
+      zone.querySelectorAll('[data-pt-uprev]').forEach(function(b){
+        b.addEventListener('click', function(){
+          sb.from('case_uploads').update({ reviewed: true }).eq('id', b.getAttribute('data-pt-uprev')).then(function(r2){
+            if(r2.error){ alert('Could not update: ' + r2.error.message); return; }
+            loadUploadsAdmin();
+          });
+        });
+      });
+    });
+  }
+
+  /* ---------- Admin: record editor ---------- */
+  function jsonArea(id, label, val, rows){
+    return '<label>' + esc(label) + '</label><textarea id="' + id + '" class="pt-json" rows="' + (rows || 6) + '" spellcheck="false">' + esc(JSON.stringify(val, null, 1)) + '</textarea>';
+  }
+  function renderRecordEditor(caseNo){
+    var rec = recMap[caseNo];
+    if(!rec){ return; }
+    var rp = rec.pub, ri = rec.internal || { notes: '', alerts: [] };
+    var a = rp.animal, inc = rp.incident, med = rp.medical;
+    var h = '<div class="pt-edit"><h3 style="margin-top:0">Edit Record — ' + esc(caseNo) + '</h3>';
+    h += '<p class="pt-fineprint">Public fields are what volunteers see (record_public) and clients see for their own case. Internal fields (notes, alerts) are admin-only under Bylaws \u00A78.8 — never put private contact details, exact house addresses, juvenile names, or off-the-record material in a public field.</p>';
+    h += '<label>Group</label><select id="ptReGroup">' + DASH_GROUPS.map(function(g){ return '<option value="' + esc(g) + '"' + (g === rp.group ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>';
+    h += '<label>Status</label><select id="ptReStatus">' + DASH_STATUSES.map(function(s){ return '<option value="' + esc(s) + '"' + (s === rp.status ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>';
+    h += '<label>Jurisdiction</label><input type="text" id="ptReJurisdiction" value="' + esc(rp.jurisdiction) + '">';
+    h += '<label>Opened (YYYY-MM-DD, blank if not recorded)</label><input type="text" id="ptReOpened" value="' + esc(rp.opened) + '">';
+    h += '<label>Next deadline — date (YYYY-MM-DD)</label><input type="text" id="ptReDlDate" value="' + esc(rp.next_deadline.date || '') + '">';
+    h += '<label>Next deadline — label</label><input type="text" id="ptReDlLabel" value="' + esc(rp.next_deadline.label || '') + '">';
+    h += '<label>Handler</label><input type="text" id="ptReHandler" value="' + esc(rp.handler) + '">';
+    h += '<h4>Animal</h4>';
+    h += '<label>Name</label><input type="text" id="ptReAnName" value="' + esc(a.name) + '">';
+    h += '<label>Species</label><input type="text" id="ptReAnSpecies" value="' + esc(a.species) + '">';
+    h += '<label>Breed</label><input type="text" id="ptReAnBreed" value="' + esc(a.breed) + '">';
+    h += '<label>Sex</label><input type="text" id="ptReAnSex" value="' + esc(a.sex) + '">';
+    h += '<label>Age</label><input type="text" id="ptReAnAge" value="' + esc(a.age) + '">';
+    h += '<label>Color / markings</label><input type="text" id="ptReAnColor" value="' + esc(a.color) + '">';
+    h += '<label>Size</label><input type="text" id="ptReAnSize" value="' + esc(a.size) + '">';
+    h += '<label>Microchip</label><input type="text" id="ptReAnChip" value="' + esc(a.microchip) + '">';
+    h += '<label>Photo URL (first photo slot)</label><input type="text" id="ptReAnPhoto" value="' + esc(a.photo_url) + '">';
+    h += '<label>Owner / custodian</label><input type="text" id="ptReOwner" value="' + esc(rp.owner_custodian) + '">';
+    h += '<label>Responsible party (as named in the official record)</label><input type="text" id="ptReResp" value="' + esc(rp.responsible_party) + '">';
+    h += '<label>Summary — what happened, from the record only</label><textarea id="ptReSummary" rows="5">' + esc(rp.summary) + '</textarea>';
+    h += '<h4>Case / Incident</h4>';
+    h += '<label>Agency</label><input type="text" id="ptReIncAgency" value="' + esc(inc.agency) + '">';
+    h += '<label>Agency case number</label><input type="text" id="ptReIncAgencyNo" value="' + esc(inc.agency_case_number) + '">';
+    h += '<label>Court</label><input type="text" id="ptReIncCourt" value="' + esc(inc.court) + '">';
+    h += '<label>Court case number</label><input type="text" id="ptReIncCourtNo" value="' + esc(inc.court_case_number) + '">';
+    h += '<label>Statute(s)</label><input type="text" id="ptReIncStatutes" value="' + esc(inc.statutes) + '">';
+    h += '<label>Charges</label><textarea id="ptReIncCharges" rows="2">' + esc(inc.charges) + '</textarea>';
+    h += '<label>Court dates (one per line)</label><textarea id="ptReIncCourtDates" rows="3">' + esc((inc.court_dates || []).join('\n')) + '</textarea>';
+    h += jsonArea('ptReCriteria', 'Case Opening Criteria (JSON list — plain items, or {"label":"…","met":true})', inc.criteria || [], 4);
+    h += jsonArea('ptReAgency', 'Agency Track (JSON list — {date, party, mailbox, due, status, note})', rp.agency_track || [], 8);
+    h += jsonArea('ptReHistory', 'History (JSON list — {date, text, client_safe}; newest first; client_safe:true only for entries a client may read)', rp.history || [], 8);
+    h += jsonArea('ptReDocs', 'Documents (JSON list — {name, visibility: "public"|"internal", url})', rp.documents || [], 5);
+    h += '<h4>Medical</h4>';
+    h += '<label>Medical summary</label><textarea id="ptReMedSummary" rows="3">' + esc(med.summary) + '</textarea>';
+    h += '<label style="font-weight:400"><input type="checkbox" id="ptReMedRelease"' + (med.release_on_file ? ' checked' : '') + '> Owner\u2019s signed release (AWC-MR-1) on file</label>';
+    h += '<label>Medical notes (shown to admin only in the dashboard view)</label><textarea id="ptReMedNotes" rows="2">' + esc(med.notes) + '</textarea>';
+    h += '<h4>Client-facing lines</h4>';
+    h += '<label>Client status line (plain language — what the client reads as “Where your case stands”)</label><textarea id="ptReClientStatus" rows="2">' + esc(rp.client_status) + '</textarea>';
+    h += '<label>Client next step — text</label><input type="text" id="ptReNextText" value="' + esc(rp.next_step.text || '') + '">';
+    h += '<label>Client next step — date (YYYY-MM-DD)</label><input type="text" id="ptReNextDate" value="' + esc(rp.next_step.date || '') + '">';
+    h += '<label>Shared flags (one per line — volunteers see these; keep them non-confidential)</label><textarea id="ptReFlags" rows="3">' + esc((rp.flags || []).join('\n')) + '</textarea>';
+    h += '<h4>Internal — admin only (Bylaws \u00A78.8)</h4>';
+    h += '<label>Internal notes</label><textarea id="ptReIntNotes" rows="4">' + esc(ri.notes) + '</textarea>';
+    h += '<label>Internal alerts (one per line)</label><textarea id="ptReIntAlerts" rows="4">' + esc((ri.alerts || []).join('\n')) + '</textarea>';
+    h += '<button type="button" class="pt-btn" id="ptReSave">Save Record</button>';
+    h += '<div class="pt-saved" id="ptReSaved">Record saved.</div>';
+    h += '</div>';
+    document.getElementById('ptEditZone').innerHTML = h;
+    document.getElementById('ptReSave').addEventListener('click', function(){ saveRecordEditor(caseNo); });
+    document.getElementById('ptEditZone').scrollIntoView({behavior:'smooth'});
+  }
+  function parseJsonField(id, label){
+    var raw = document.getElementById(id).value.trim();
+    if(!raw){ return []; }
+    try { var v = JSON.parse(raw); if(!Array.isArray(v)){ throw new Error('must be a list'); } return v; }
+    catch(e){ alert(label + ' is not valid JSON (' + e.message + '). Fix it and save again — nothing was saved.'); return null; }
+  }
+  function linesOf(id){
+    return document.getElementById(id).value.split('\n').map(function(x){ return x.trim(); }).filter(function(x){ return x !== ''; });
+  }
+  function saveRecordEditor(caseNo){
+    var criteria = parseJsonField('ptReCriteria', 'Case Opening Criteria'); if(criteria === null){ return; }
+    var agency = parseJsonField('ptReAgency', 'Agency Track'); if(agency === null){ return; }
+    var history = parseJsonField('ptReHistory', 'History'); if(history === null){ return; }
+    var docs = parseJsonField('ptReDocs', 'Documents'); if(docs === null){ return; }
+    var old = recMap[caseNo];
+    var rp = clone(old.pub); /* start from the stored record so unknown keys survive */
+    rp.group = document.getElementById('ptReGroup').value;
+    rp.status = document.getElementById('ptReStatus').value;
+    rp.jurisdiction = document.getElementById('ptReJurisdiction').value.trim();
+    rp.opened = document.getElementById('ptReOpened').value.trim();
+    rp.next_deadline = { date: document.getElementById('ptReDlDate').value.trim(), label: document.getElementById('ptReDlLabel').value.trim() };
+    rp.handler = document.getElementById('ptReHandler').value.trim();
+    rp.animal = {
+      name: document.getElementById('ptReAnName').value.trim(),
+      species: document.getElementById('ptReAnSpecies').value.trim(),
+      breed: document.getElementById('ptReAnBreed').value.trim(),
+      sex: document.getElementById('ptReAnSex').value.trim(),
+      age: document.getElementById('ptReAnAge').value.trim(),
+      color: document.getElementById('ptReAnColor').value.trim(),
+      size: document.getElementById('ptReAnSize').value.trim(),
+      microchip: document.getElementById('ptReAnChip').value.trim(),
+      photo_url: document.getElementById('ptReAnPhoto').value.trim()
+    };
+    rp.owner_custodian = document.getElementById('ptReOwner').value.trim();
+    rp.responsible_party = document.getElementById('ptReResp').value.trim();
+    rp.summary = document.getElementById('ptReSummary').value;
+    rp.incident = {
+      agency: document.getElementById('ptReIncAgency').value.trim(),
+      agency_case_number: document.getElementById('ptReIncAgencyNo').value.trim(),
+      court: document.getElementById('ptReIncCourt').value.trim(),
+      court_case_number: document.getElementById('ptReIncCourtNo').value.trim(),
+      statutes: document.getElementById('ptReIncStatutes').value.trim(),
+      charges: document.getElementById('ptReIncCharges').value,
+      court_dates: linesOf('ptReIncCourtDates'),
+      criteria: criteria
+    };
+    rp.agency_track = agency;
+    rp.history = history;
+    rp.documents = docs;
+    rp.medical = {
+      summary: document.getElementById('ptReMedSummary').value,
+      release_on_file: document.getElementById('ptReMedRelease').checked,
+      notes: document.getElementById('ptReMedNotes').value
+    };
+    rp.client_status = document.getElementById('ptReClientStatus').value;
+    rp.next_step = { text: document.getElementById('ptReNextText').value.trim(), date: document.getElementById('ptReNextDate').value.trim() };
+    rp.flags = linesOf('ptReFlags');
+    var ri = { notes: document.getElementById('ptReIntNotes').value, alerts: linesOf('ptReIntAlerts') };
+    sb.from('case_records').upsert({ case_number: caseNo, record_public: rp, record_internal: ri, updated_at: new Date().toISOString(), updated_by: me.email }).then(function(res){
+      if(res.error){ alert('Save failed: ' + res.error.message); return; }
+      recMap[caseNo] = { pub: normPublic(rp, caseNo), internal: normInternal(ri) };
+      document.getElementById('ptRecList').innerHTML = groupedListHTML('admin');
+      wireRecButtons(document.getElementById('ptAdmin'));
+      openAdminRecord(caseNo);
+      var s = document.getElementById('ptReSaved');
+      if(s){ s.style.display = 'block'; }
+    });
+  }
+
+  /* ---------- Admin: legacy fallback (current portal behavior, unchanged) ---------- */
+  function renderAdminLegacy(){
+    var cases = legacyCases;
+    var counts = {};
+    cases.forEach(function(c){ counts[c.status] = (counts[c.status]||0)+1; });
+    var summary = Object.keys(counts).map(function(s){ return esc(s) + ': ' + counts[s]; }).join(' &middot; ');
+    var h = '';
+    h += '<div class="pt-dash-head"><h2 style="margin:0">Admin — Review Cases</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
+    h += '<p style="color:#44506a">' + cases.length + ' case' + (cases.length === 1 ? '' : 's') + (summary ? ' &middot; ' + summary : '') + '</p>';
+    h += '<table class="pt-table"><tr><th>Case</th><th>Pet</th><th>Linked account</th><th>Assigned to</th><th>Status</th><th></th></tr>';
+    cases.forEach(function(c){
+      var linked = c.client_id ? (emailOf(c.client_id) || 'linked') : '<em>not linked</em>';
+      h += '<tr><td>' + esc(c.case_number) + '</td><td>' + esc(c.pet_name) + '</td><td>' + linked + '</td><td>' + (c.assigned_email ? esc(c.assigned_email) : '—') + '</td><td><span class="pt-badge">' + esc(c.status) + '</span></td><td><button type="button" class="pt-btn" style="margin-top:0" data-pt-edit="' + esc(c.case_number) + '">Review / Add Details</button></td></tr>';
+    });
+    h += '</table>';
+    h += '<div class="pt-edit"><h3 style="margin-top:0">Open a New Case</h3>'
+      + '<label>Case number</label><input type="text" id="ptNewCaseNo" placeholder="AWC-2026-0000">'
+      + '<label>Pet name</label><input type="text" id="ptNewPet" placeholder="Pet name">'
+      + '<button type="button" class="pt-btn" id="ptNewCaseBtn">Create Case</button>'
+      + '<div class="pt-saved" id="ptNewSaved">Case created. Open it below to add details and link the client’s account.</div></div>';
+    h += '<h3 style="margin-top:26px">Accounts</h3><table class="pt-table"><tr><th>Email</th><th>Role</th><th></th></tr>';
+    allProfiles.forEach(function(p){
+      var role = p.is_admin ? 'Admin' : (p.is_volunteer ? 'Volunteer / Fellow' : 'Client');
+      h += '<tr><td>' + esc(p.email || p.id) + '</td><td>' + role + '</td><td>';
+      if(!p.is_admin){ h += '<button type="button" class="pt-btn" style="margin-top:0" data-pt-vol="' + esc(p.id) + '" data-pt-volstate="' + (p.is_volunteer ? '1' : '0') + '">' + (p.is_volunteer ? 'Remove Volunteer' : 'Make Volunteer') + '</button>'; }
+      h += '</td></tr>';
+    });
+    h += '</table>';
+    h += '<div id="ptEditZone"></div>';
+    var zone = document.getElementById('ptAdmin');
+    zone.innerHTML = h;
+    zone.style.display = 'block';
+    document.getElementById('ptDash').style.display = 'none';
+    wireSignOuts(zone);
+    zone.querySelectorAll('[data-pt-edit]').forEach(function(b){
+      b.addEventListener('click', function(){ renderEditor(b.getAttribute('data-pt-edit'), cases); });
+    });
+    zone.querySelectorAll('[data-pt-vol]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var makeVol = b.getAttribute('data-pt-volstate') !== '1';
+        sb.from('profiles').update({ is_volunteer: makeVol }).eq('id', b.getAttribute('data-pt-vol')).then(function(res){
+          if(res.error){ alert('Could not change the role: ' + res.error.message); return; }
+          renderAdmin();
+        });
+      });
+    });
+    document.getElementById('ptNewCaseBtn').addEventListener('click', function(){
+      var no = document.getElementById('ptNewCaseNo').value.trim().toUpperCase();
+      var pet = document.getElementById('ptNewPet').value.trim();
+      if(!no || !pet){ return; }
+      sb.from('cases').insert({ case_number: no, pet_name: pet }).then(function(res){
+        if(res.error){ alert('Could not create the case: ' + res.error.message); return; }
+        renderAdmin();
+      });
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
   }
   function renderEditor(caseNo, cases){
     var d = cases.filter(function(c){ return c.case_number === caseNo; })[0];
@@ -3030,32 +3764,85 @@ details.about-full p{line-height:1.65}
     });
   }
 
-  /* ---------- Volunteer / Fellow ---------- */
+  /* ================= Volunteer / Fellow ================= */
   function renderVolunteer(){
     sb.from('cases').select('*').order('case_number').then(function(res){
-      var rows = res.data || [];
-      var h = '';
-      h += '<div class="pt-dash-head"><h2 style="margin:0">Volunteer — Casework</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
-      h += '<div class="pt-note">You can read every case and add work notes — research, docket checks, records work. Notes are staff-only: clients never see them. Case records themselves are changed by the President only.</div>';
-      h += '<table class="pt-table"><tr><th>Case</th><th>Pet</th><th>Status</th><th></th></tr>';
-      rows.forEach(function(c){
-        var mine = (c.assigned_email && myProfile && c.assigned_email.toLowerCase() === (myProfile.email || '').toLowerCase());
-        h += '<tr><td>' + esc(c.case_number) + (mine ? ' <span class="pt-badge">Your assignment</span>' : '') + '</td><td>' + esc(c.pet_name) + '</td><td><span class="pt-badge">' + esc(c.status) + '</span></td><td><button type="button" class="pt-btn" style="margin-top:0" data-pt-open="' + esc(c.case_number) + '">Open</button></td></tr>';
+      legacyCases = res.data || [];
+      loadRecordsPublic().then(function(has){
+        if(has){ renderVolunteerV2(); }
+        else { renderVolunteerLegacy(); }
       });
-      h += '</table><div id="ptVolZone"></div>';
-      var zone = document.getElementById('ptAdmin');
-      zone.innerHTML = h;
-      zone.style.display = 'block';
-      document.getElementById('ptDash').style.display = 'none';
-      wireSignOuts(zone);
-      zone.querySelectorAll('[data-pt-open]').forEach(function(b){
-        b.addEventListener('click', function(){
-          var row = rows.filter(function(r){ return r.case_number === b.getAttribute('data-pt-open'); })[0];
-          renderVolunteerCase(row);
+    });
+  }
+  function renderVolunteerV2(){
+    var zone = document.getElementById('ptAdmin');
+    var h = '';
+    h += '<div class="pt-dash-head"><h2 style="margin:0">Volunteer — Case Dashboard</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
+    h += '<div class="pt-note">You can read every case record and add work notes — research, docket checks, records work. Work notes are staff-only: clients never see them. Internal file material is held by the President. Case records themselves are changed by the President only.</div>';
+    h += '<div class="pt-searchrow"><input type="text" id="ptSearch" placeholder="Search case ID, animal, jurisdiction, responsible party, agency or court number…"></div>';
+    h += '<div id="ptRecList">' + groupedListHTML('volunteer') + '</div>';
+    h += '<div id="ptVolZone"></div>';
+    zone.innerHTML = h;
+    zone.style.display = 'block';
+    document.getElementById('ptDash').style.display = 'none';
+    wireSignOuts(zone);
+    document.getElementById('ptSearch').addEventListener('input', function(){
+      document.getElementById('ptRecList').innerHTML = groupedListHTML('volunteer');
+      wireVolButtons(zone);
+    });
+    wireVolButtons(zone);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function wireVolButtons(zone){
+    zone.querySelectorAll('[data-pt-rec]').forEach(function(b){
+      b.addEventListener('click', function(){ openVolRecord(b.getAttribute('data-pt-rec')); });
+    });
+  }
+  function openVolRecord(caseNo){
+    var rec = recMap[caseNo];
+    if(!rec){ return; }
+    var zone = document.getElementById('ptVolZone');
+    zone.innerHTML = recordViewHTML(rec, 'volunteer');
+    wireTabs(zone);
+    loadNotesThread(caseNo);
+    var btn = document.getElementById('ptVolNoteBtn');
+    if(btn){
+      btn.addEventListener('click', function(){
+        var txt = document.getElementById('ptVolNoteText').value.trim();
+        if(!txt){ return; }
+        sb.from('case_notes').insert({ case_number: caseNo, author_id: me.id, author_email: me.email, note: txt }).then(function(res){
+          if(res.error){ alert('Could not add the note: ' + res.error.message); return; }
+          document.getElementById('ptVolNoteText').value = '';
+          document.getElementById('ptVolSaved').style.display = 'block';
+          loadNotesThread(caseNo);
         });
       });
-      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    zone.scrollIntoView({behavior:'smooth'});
+  }
+  function renderVolunteerLegacy(){
+    var rows = legacyCases;
+    var h = '';
+    h += '<div class="pt-dash-head"><h2 style="margin:0">Volunteer — Casework</h2><button type="button" class="pt-btn secondary" data-pt-out="1">Sign Out</button></div>';
+    h += '<div class="pt-note">You can read every case and add work notes — research, docket checks, records work. Notes are staff-only: clients never see them. Case records themselves are changed by the President only.</div>';
+    h += '<table class="pt-table"><tr><th>Case</th><th>Pet</th><th>Status</th><th></th></tr>';
+    rows.forEach(function(c){
+      var mine = (c.assigned_email && myProfile && c.assigned_email.toLowerCase() === (myProfile.email || '').toLowerCase());
+      h += '<tr><td>' + esc(c.case_number) + (mine ? ' <span class="pt-badge">Your assignment</span>' : '') + '</td><td>' + esc(c.pet_name) + '</td><td><span class="pt-badge">' + esc(c.status) + '</span></td><td><button type="button" class="pt-btn" style="margin-top:0" data-pt-open="' + esc(c.case_number) + '">Open</button></td></tr>';
     });
+    h += '</table><div id="ptVolZone"></div>';
+    var zone = document.getElementById('ptAdmin');
+    zone.innerHTML = h;
+    zone.style.display = 'block';
+    document.getElementById('ptDash').style.display = 'none';
+    wireSignOuts(zone);
+    zone.querySelectorAll('[data-pt-open]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var row = rows.filter(function(r){ return r.case_number === b.getAttribute('data-pt-open'); })[0];
+        renderVolunteerCase(row);
+      });
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
   }
   function renderVolunteerCase(d){
     if(!d){ return; }
@@ -3090,7 +3877,7 @@ details.about-full p{line-height:1.65}
     });
   }
 
-  /* ---------- Auth ---------- */
+  /* ================= Auth (unchanged from the current portal) ================= */
   function ptSignOut(){
     sb.auth.signOut().then(function(){
       me = null; myProfile = null;
