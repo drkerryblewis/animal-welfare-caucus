@@ -484,6 +484,40 @@ details.about-full p{line-height:1.65}
   .pt-rec-photo{width:110px;height:110px}
   .pt-tab{padding:8px 11px;font-size:.92rem}
 }
+/* === Portal v3 — Shelter Pro record-screen restyle (Dec 20, 2026) ===
+   Staff record view only (.sp): case bar, left photo/fact rail, boxed tab
+   strip, form-style fields. Client cards and the case list are unchanged. */
+.sp{padding:0;background:#e9edf1;border-color:#b9c4cf;color:#1c2733;overflow:hidden}
+.sp-topbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#14304a;color:#fff;padding:10px 14px}
+.sp-top-case{font-weight:800;letter-spacing:.04em}
+.sp-top-name{font-weight:700;font-size:1.08rem}
+.sp-top-status{background:#E86A10;color:#fff;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:800;letter-spacing:.03em}
+.sp-top-jur{color:#c9d6e4;font-weight:600}
+.sp-body{display:flex;align-items:stretch}
+.sp-rail{flex:0 0 266px;width:266px;background:#dde4ea;border-right:1px solid #b9c4cf;padding:12px;box-sizing:border-box}
+.sp-photo{width:100%;height:205px;object-fit:cover;display:block;background:#fff;border:1px solid #9fb0bf}
+.sp-nophoto{display:flex;align-items:center;justify-content:center;text-align:center;color:#5a6675;font-weight:700}
+.sp-box{background:#fff;border:1px solid #b9c4cf;margin-top:12px}
+.sp-box h5{margin:0;padding:6px 10px;background:#14304a;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.sp-f{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;border-top:1px solid #e3e8ee;font-size:.86rem}
+.sp-box .sp-f:first-of-type{border-top:0}
+.sp-f-k{color:#5a6675}
+.sp-f-v{font-weight:700;text-align:right;color:#1c2733}
+.sp-main{flex:1 1 auto;min-width:0;padding:12px}
+.sp-main .pt-tabs{margin:0;border-bottom:2px solid #14304a;gap:4px}
+.sp-main .pt-tab{background:#cfd8e0;border-color:#9fb0bf;color:#33475c;border-radius:7px 7px 0 0;padding:8px 13px;font-size:.9rem}
+.sp-main .pt-tab:hover{background:#bcc9d6}
+.sp-main .pt-tab.active{background:#fff;color:#14304a;border-color:#14304a}
+.sp-main .pt-tabpane{background:#fff;border:1px solid #b9c4cf;border-top:0;padding:15px}
+.sp-main .pt-kv-grid{gap:8px}
+.sp-main .pt-kv{display:block;border:1px solid #c3ccd4;background:#f7f9fb;padding:6px 10px}
+.sp-main .pt-kv-k{flex:none;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5a6675}
+.sp-main .pt-kv-v{font-weight:600;font-size:.95rem;margin-top:2px}
+@media (max-width:760px){
+  .sp-body{flex-direction:column}
+  .sp-rail{flex:none;width:auto;border-right:0;border-bottom:1px solid #b9c4cf}
+  .sp-photo{height:230px}
+}
 </style>
 </head>
 <body>
@@ -1415,7 +1449,7 @@ details.about-full p{line-height:1.65}
 <section class="tab-panel" data-panel="portal" id="panel-portal"><div class="wrap">
 <div class="page-section"><h1>Client Case Portal</h1>
 <p>If the Caucus is working a case for your animal, this is where you follow it. Sign in to see your pet&rsquo;s profile, your case status, the timeline, your checklist, your documents, and messages from the Caucus.</p>
-<div class="pt-note"><div class="pt-note-head"><svg class="pt-note-ico" viewBox="0 0 24 24" fill="none" stroke="#1A2B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11 13.5 15 9.5"/></svg><span>How access works.</span></div><p>Create an account with the email address on file for your case. For privacy, a new account sees nothing until the Caucus verifies it and links it to your case number &mdash; that check is done by a person, not a machine. If your case is not linked yet, the portal will tell you, and you can reach us through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdlen7yoOYzXMFhZnCAC7UPh_Xp8i2DxeKnwYjAWWP5pjgVdw/viewform" target="_blank" rel="noopener">Contact form</a> with your case number in the subject line.</p><div class="pt-note-vol"><svg class="pt-note-ico sm" viewBox="0 0 24 24" fill="none" stroke="#1A2B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p><strong>Volunteers and Legal Documentation Fellows:</strong><br>sign in with the account the Caucus approved for you.</p></div></div>
+<div class="pt-note" id="ptAccessNote"><div class="pt-note-head"><svg class="pt-note-ico" viewBox="0 0 24 24" fill="none" stroke="#1A2B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11 13.5 15 9.5"/></svg><span>How access works.</span></div><p>Create an account with the email address on file for your case. For privacy, a new account sees nothing until the Caucus verifies it and links it to your case number &mdash; that check is done by a person, not a machine. If your case is not linked yet, the portal will tell you, and you can reach us through the <a href="https://docs.google.com/forms/d/e/1FAIpQLSdlen7yoOYzXMFhZnCAC7UPh_Xp8i2DxeKnwYjAWWP5pjgVdw/viewform" target="_blank" rel="noopener">Contact form</a> with your case number in the subject line.</p><div class="pt-note-vol"><svg class="pt-note-ico sm" viewBox="0 0 24 24" fill="none" stroke="#1A2B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p><strong>Volunteers and Legal Documentation Fellows:</strong><br>sign in with the account the Caucus approved for you.</p></div></div>
 <div class="pt-login" id="ptLoginBox">
 <div class="pt-badge"><svg viewBox="0 0 24 24" width="26" height="26" fill="#E86A10"><ellipse cx="12" cy="15.5" rx="5" ry="4"/><circle cx="5.2" cy="10" r="1.9"/><circle cx="9" cy="7.2" r="1.9"/><circle cx="15" cy="7.2" r="1.9"/><circle cx="18.8" cy="10" r="1.9"/></svg></div>
 <h2 style="margin-top:0" id="ptAuthTitle">Sign in</h2>
@@ -2940,6 +2974,9 @@ details.about-full p{line-height:1.65}
 
   function showErr(msg){ var e = document.getElementById('ptError'); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
   function showInfo(msg){ var e = document.getElementById('ptInfo'); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
+  /* The "How access works" note is sign-in-screen information (President's
+     direction, Dec 20, 2026): shown signed-out, hidden once anyone signs in. */
+  function setAccessNote(show){ var n = document.getElementById('ptAccessNote'); if(n){ n.style.display = show ? '' : 'none'; } }
 
   function blankPublic(caseNo){
     return {
@@ -3177,12 +3214,44 @@ details.about-full p{line-height:1.65}
       nz.innerHTML = notes.map(function(n){ return '<div class="pt-msg"><div class="pt-msg-meta">' + esc(n.author_email || 'Staff') + ' — ' + esc(new Date(n.created_at).toLocaleString()) + '</div>' + esc(n.note) + '</div>'; }).join('');
     });
   }
+  function spField(label, val){
+    return '<div class="sp-f"><span class="sp-f-k">' + esc(label) + '</span><span class="sp-f-v">' + (val ? esc(val) : '—') + '</span></div>';
+  }
+  /* Shelter Pro-style record screen (President's direction, Dec 20, 2026):
+     case bar on top, photo + fact rail always visible at left, tab strip and
+     form-style fields in the main area. Staff views (admin + volunteer) only;
+     the client view keeps its card layout. */
   function recordViewHTML(rec, role){
     var rp = rec.pub;
-    var h = '<div class="pt-rec">';
-    h += recHeaderHTML(rp, false);
+    var a = rp.animal || {};
+    var nd = rp.next_deadline || {};
+    var photo = a.photo_url
+      ? '<img class="sp-photo" src="' + esc(a.photo_url) + '" alt="">'
+      : '<div class="sp-photo sp-nophoto">No photo<br>on file</div>';
+    var h = '<div class="pt-rec sp">';
+    h += '<div class="sp-topbar"><span class="sp-top-case">CASE ' + esc(rp.case_number) + '</span>'
+       + '<span class="sp-top-name">' + esc(a.name || '(animal not named in the record)') + '</span>'
+       + '<span class="sp-top-status">' + esc(rp.status || 'Open') + '</span>'
+       + (rp.jurisdiction ? '<span class="sp-top-jur">' + esc(rp.jurisdiction) + '</span>' : '')
+       + '</div>';
+    h += '<div class="sp-body"><aside class="sp-rail">';
+    h += photo;
+    h += '<div class="sp-box"><h5>Animal</h5>'
+       + spField('Species', a.species) + spField('Breed', a.breed) + spField('Sex', a.sex)
+       + spField('Age', a.age) + spField('Color / markings', a.color) + spField('Size', a.size)
+       + spField('Microchip', a.microchip) + '</div>';
+    h += '<div class="sp-box"><h5>Case</h5>'
+       + spField('Status', rp.status) + spField('Jurisdiction', rp.jurisdiction)
+       + spField('Opened', rp.opened ? fmtDate(rp.opened) : '')
+       + spField('Handler', rp.handler)
+       + spField('Next deadline', (nd.label || '') + (nd.date ? ((nd.label ? ' — ' : '') + fmtDate(nd.date)) : ''))
+       + '</div>';
+    h += '<div class="sp-box"><h5>People</h5>'
+       + spField('Owner / custodian', rp.owner_custodian)
+       + spField('Responsible party', rp.responsible_party) + '</div>';
+    h += '</aside><div class="sp-main">';
     h += tabsHTML(rp, role, rec.internal);
-    h += '</div>';
+    h += '</div></div></div>';
     return h;
   }
   function searchTextFor(rp, legacy){
@@ -3221,6 +3290,7 @@ details.about-full p{line-height:1.65}
 
   function enterSignedIn(){
     document.getElementById('ptLoginBox').style.display = 'none';
+    setAccessNote(false);
     showErr(''); showInfo('');
     sb.from('profiles').select('is_admin,is_volunteer,email').eq('id', me.id).single().then(function(res){
       myProfile = res.data || { is_admin: false, is_volunteer: false };
@@ -3886,6 +3956,7 @@ details.about-full p{line-height:1.65}
       document.getElementById('ptAdmin').style.display = 'none';
       document.getElementById('ptAdmin').innerHTML = '';
       document.getElementById('ptLoginBox').style.display = 'block';
+      setAccessNote(true);
       document.getElementById('ptPass').value = '';
       window.scrollTo({top:0, behavior:'smooth'});
     });
