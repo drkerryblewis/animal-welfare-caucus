@@ -621,7 +621,10 @@ details.about-full p{line-height:1.65}
 .hp-hero-photo img{width:100%;height:auto;display:block;border-radius:230px 230px 20px 20px;border:4px solid var(--hp-gold);box-shadow:0 22px 44px rgba(13,29,62,.25);object-fit:cover}
 .hp-porch-badge{position:absolute;left:50%;transform:translateX(-50%);bottom:-16px;background:var(--hp-navy);color:#fff;border:2px solid var(--hp-gold);border-radius:999px;padding:9px 20px;font-weight:700;font-size:14.5px;white-space:nowrap;box-shadow:0 10px 22px rgba(13,29,62,.3)}
 @media(max-width:860px){.hp-hero-in{grid-template-columns:1fr}.hp-hero h1{font-size:38px}}
-#panel-home .stories{gap:12px}
+#panel-home .stories{gap:12px;flex-wrap:wrap;overflow:visible;justify-content:center}
+#panel-home .story{width:auto;flex:0 0 auto;text-align:left}
+#panel-home .story .ring{width:52px;height:52px;margin:0;flex:none;font-size:1.35rem}
+#panel-home .story span.label{display:inline;font-size:.92rem}
 #panel-home .story{background:#fff;border:1px solid #eadfc2;border-radius:999px;padding:8px 18px 8px 10px;box-shadow:0 6px 16px rgba(13,29,62,.10);display:inline-flex;align-items:center;gap:9px}
 #panel-home .story .label{font-weight:700;color:var(--hp-navy);font-size:14.5px}
 .hp-sec-title{font-family:"Playfair Display",Georgia,serif;color:var(--hp-navy);font-size:30px;margin:26px 0 4px;text-align:left}
