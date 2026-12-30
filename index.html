@@ -1289,7 +1289,196 @@ details.about-full p{line-height:1.65}
 </aside></div>
 </div></div>
 </section>
-<section class="tab-panel" data-panel="adoption" id="panel-adoption"><div class="wrap"> <h1>Adoption</h1> <div style="background:#1A2B5C;border-radius:14px;padding:18px 22px;margin:22px 0 6px;color:#ffffff"><span style="display:inline-block;background:#e8762d;color:#ffffff;font-weight:700;font-size:12px;letter-spacing:1.5px;padding:4px 10px;border-radius:999px;margin-bottom:8px">COMING SOON</span><div style="font-size:20px;font-weight:700;margin:2px 0 6px">Adoption — listings and referrals</div><p style="margin:0 0 6px;color:#dde5ec">The Adoption Tab is closed for now. When it opens, shelters, rescues, and approved fosters will list animals here, free — AWC lists and refers, and the holding organization completes the adoption. Watch this page for the announcement.</p></div> </div></section>
+<section class="tab-panel" data-panel="adoption" id="panel-adoption">
+<style>
+.adp{--grn:#1d5c40;--grn2:#17573a;--band:#e4edde;--cream:#f7f3e8;--ink:#22312a;--mut:#5c6f63;--amber-bg:#fdf3d3;--amber-bd:#e8cf8f;--amber-tx:#7a5410;font-family:inherit;color:var(--ink)}
+.adp *{box-sizing:border-box}
+.adp-wrap{max-width:1180px;margin:0 auto;padding:26px 18px 10px}
+.adp-hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.adp-hero-t{flex:1 1 420px;min-width:300px}
+.adp h1.adp-title{font-family:'Playfair Display',Georgia,serif;font-size:64px;line-height:1.02;color:var(--grn);margin:6px 0 14px;font-weight:800}
+.adp-hero-t p{font-size:19px;line-height:1.55;color:#33463a;margin:0;max-width:520px}
+.adp-hero-img{flex:0 1 430px;min-width:280px}
+.adp-hero-img img{width:100%;height:300px;object-fit:cover;border-radius:46% 54% 55% 45%/52% 46% 54% 48%;display:block}
+.adp-banner{display:flex;gap:14px;align-items:center;background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:12px;padding:14px 18px;margin:26px 0 8px;flex-wrap:wrap}
+.adp-banner .ic{flex:none;width:30px;height:30px;border-radius:50%;background:#f2b01e;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.adp-banner .tx{flex:1 1 300px;color:var(--amber-tx);font-size:15.5px;line-height:1.45}
+.adp-banner .tx b{color:#5f4208}
+.adp-pill{flex:none;background:#fff;border:1px solid var(--amber-bd);color:var(--amber-tx);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px}
+.adp-filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:20px 0 6px}
+.adp-chip{border:1.5px solid #c9d4c6;background:#fff;color:#33513f;border-radius:999px;padding:7px 16px;font-size:14.5px;font-weight:600;cursor:pointer}
+.adp-chip.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.adp-chip.urg{border-color:#d9534f;color:#c0392b}
+.adp-chip.urg.on{background:#c0392b;border-color:#c0392b;color:#fff}
+.adp-search{flex:1 1 200px;max-width:300px;margin-left:auto}
+.adp-search input,.adp-state{width:100%;padding:9px 14px;border:1.5px solid #c9d4c6;border-radius:999px;font-size:14.5px;background:#fff;color:var(--ink)}
+.adp-state{flex:0 1 190px;width:auto}
+.adp-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin:12px 0 16px}
+.adp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1020px){.adp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.adp-grid{grid-template-columns:1fr}.adp h1.adp-title{font-size:46px}}
+.adp-card{background:#fff;border:1px solid #e3e0d2;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(29,92,64,.07);display:flex;flex-direction:column}
+.adp-ph{position:relative}
+.adp-ph img{width:100%;height:200px;object-fit:cover;display:block}
+.adp-tag{position:absolute;top:10px;left:10px;background:var(--grn);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.6px;padding:4px 10px;border-radius:7px}
+.adp-tag.senior{background:#e8762d}.adp-tag.spec{background:#7d5ba6}.adp-tag.urg{background:#c0392b}.adp-tag.small{background:#5b8a72}
+.adp-ex{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);color:#33513f;font-size:11px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:7px}
+.adp-cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
+.adp-name{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:var(--grn);font-weight:700}
+.adp-name span{color:#7fa08a;font-size:19px}
+.adp-breed{font-size:14.5px;color:#33463a}
+.adp-line{font-size:13.5px;color:var(--mut)}
+.adp-org{border-top:1px solid #eee9da;margin-top:9px;padding-top:9px;font-size:12.5px;color:var(--mut)}
+.adp-org b{display:block;font-size:14px;color:#33463a}
+.adp-btn{margin-top:12px;background:var(--grn);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:11px 10px;border-radius:9px;display:block}
+.adp-btn:hover{background:var(--grn2)}
+.adp-how{background:var(--band);border-radius:16px;padding:26px 26px 20px;margin:30px 0 0}
+.adp-how h2{font-family:'Playfair Display',Georgia,serif;text-align:center;color:var(--grn);font-size:34px;margin:0 0 4px}
+.adp-how .sub{text-align:center;color:#41584a;margin:0 0 20px;font-size:15.5px}
+.adp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:820px){.adp-steps{grid-template-columns:1fr}}
+.adp-step{display:flex;gap:13px;align-items:flex-start}
+.adp-num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--grn);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.adp-step b{color:var(--grn);font-size:16.5px}
+.adp-step p{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:#33463a}
+.adp-rules{border:2px solid var(--grn);border-radius:14px;padding:16px 20px;margin:22px 0 0;background:#fff}
+.adp-rules b{color:var(--grn);letter-spacing:.4px}
+.adp-rules p{margin:4px 0 0;font-size:15px;line-height:1.55}
+.adp-submit{display:flex;gap:0;background:var(--band);border-radius:16px;overflow:hidden;margin:22px 0 0;flex-wrap:wrap}
+.adp-submit-img{flex:0 1 380px;min-height:230px}
+.adp-submit-img img{width:100%;height:100%;object-fit:cover;display:block}
+.adp-submit-t{flex:1 1 380px;padding:24px 28px}
+.adp-eyebrow{font-size:12.5px;font-weight:800;letter-spacing:1.4px;color:#41584a}
+.adp-submit-t h2{font-family:'Playfair Display',Georgia,serif;color:var(--grn);font-size:32px;margin:4px 0 8px}
+.adp-submit-t p{font-size:15.5px;line-height:1.55;margin:0 0 10px;color:#33463a}
+.adp-checks{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 14px;font-size:14.5px;font-weight:600;color:#33463a}
+.adp-checks span::before{content:"✓ ";color:var(--grn);font-weight:800}
+.adp-note{font-size:13.5px;color:var(--mut);margin-top:10px}
+.adp-disc{font-size:12.5px;color:var(--mut);line-height:1.55;margin:18px 0 6px;border-top:1px solid #e3e0d2;padding-top:12px}
+</style>
+<div class="adp"><div class="adp-wrap">
+  <div class="adp-hero">
+    <div class="adp-hero-t">
+      <h1 class="adp-title">Adoption</h1>
+      <p>Animals legally available for adoption through shelters, rescues, and approved fosters. AWC lists and refers. The holding organization completes the adoption.</p>
+    </div>
+    <div class="adp-hero-img"><img src="img/55fa4859620494feb7b2ababed916164.jpg" alt="A yellow Labrador sitting in grass"></div>
+  </div>
+
+  <div class="adp-banner">
+    <div class="ic">!</div>
+    <div class="tx"><b>The Adoption Tab is closed for now.</b><br>Shelter, rescue, and approved foster sign-ups open December 31, 2026. When listings begin, they are posted once a week on the Adoption Chart.</div>
+    <div class="adp-pill">☀ Currently Closed</div>
+  </div>
+
+  <div class="adp-filters" id="adpFilters">
+    <button type="button" class="adp-chip on" data-f="all">All</button>
+    <button type="button" class="adp-chip" data-f="dog">🐾 Dogs</button>
+    <button type="button" class="adp-chip" data-f="cat">Cats</button>
+    <button type="button" class="adp-chip" data-f="small">Small Animals</button>
+    <button type="button" class="adp-chip" data-f="senior">Senior</button>
+    <button type="button" class="adp-chip" data-f="special">Special Needs</button>
+    <button type="button" class="adp-chip urg" data-f="urgent">Urgent</button>
+    <div class="adp-search"><input type="search" id="adpSearch" placeholder="Search by name, breed, or city…" aria-label="Search example listings"></div>
+    <select class="adp-state" aria-label="Location"><option>Location: All States</option></select>
+  </div>
+  <div class="adp-meta"><span>Showing examples of listings that will appear when the tab opens</span><span>8 example animals &nbsp;·&nbsp; Listings post once a week &nbsp;·&nbsp; Approved listings appear within 48 hours</span></div>
+
+  <div class="adp-grid" id="adpGrid">
+    <div class="adp-card" data-tags="dog" data-name="biscuit labrador mix austin">
+      <div class="adp-ph"><img src="img/77305c6825baa6996c8904ab61a71cd0.jpg" alt="Example listing photo — a yellow Labrador"><span class="adp-tag">DOG</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Biscuit <span>♂</span></div><div class="adp-breed">Labrador Mix</div><div class="adp-line">2 years</div><div class="adp-line">Male &nbsp;•&nbsp; Austin, TX</div>
+      <div class="adp-org">Holding Organization<b>Example Shelter</b></div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+    <div class="adp-card" data-tags="cat" data-name="milo domestic shorthair denver">
+      <div class="adp-ph"><img src="img/75afb145ec091da6628f0b9c09722746.jpg" alt="Example listing photo — a tabby cat"><span class="adp-tag">CAT</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Milo <span>♂</span></div><div class="adp-breed">Domestic Shorthair</div><div class="adp-line">1 year</div><div class="adp-line">Male &nbsp;•&nbsp; Denver, CO</div>
+      <div class="adp-org">Holding Organization<b>Example Rescue</b></div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+    <div class="adp-card" data-tags="dog senior" data-name="willow beagle mix portland senior">
+      <div class="adp-ph"><img src="img/7ea304b8b8b0f8cd239b058f40ed3f23.jpg" alt="Example listing photo — a senior beagle"><span class="adp-tag senior">♥ SENIOR</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Willow <span>♀</span></div><div class="adp-breed">Beagle Mix</div><div class="adp-line">9 years</div><div class="adp-line">Female &nbsp;•&nbsp; Portland, OR</div>
+      <div class="adp-org">Holding Organization<b>Example Shelter</b></div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+    <div class="adp-card" data-tags="cat special" data-name="luna domestic shorthair nashville special needs">
+      <div class="adp-ph"><img src="img/061857d552a18b0404e5cc9e44c98d5e.jpg" alt="Example listing photo — a black and white cat"><span class="adp-tag spec">♥ SPECIAL NEEDS</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Luna <span>♀</span></div><div class="adp-breed">Domestic Shorthair</div><div class="adp-line">3 years</div><div class="adp-line">Female &nbsp;•&nbsp; Nashville, TN</div>
+      <div class="adp-org">Holding Organization<b>Example Rescue</b></div><div class="adp-line">Indoor only</div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+    <div class="adp-card" data-tags="small" data-name="clover holland lop rabbit asheville">
+      <div class="adp-ph"><img src="img/9fb4e1e96ea47d138541e686d9a1cc7a.jpg" alt="Example listing photo — a Holland Lop rabbit"><span class="adp-tag small">SMALL ANIMAL</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Clover <span>♂</span></div><div class="adp-breed">Holland Lop</div><div class="adp-line">8 months</div><div class="adp-line">Male &nbsp;•&nbsp; Asheville, NC</div>
+      <div class="adp-org">Holding Organization<b>Example Shelter</b></div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+    <div class="adp-card" data-tags="dog urgent" data-name="rocky black labrador mix phoenix urgent">
+      <div class="adp-ph"><img src="img/568f9adc2df2b38f169351eef42570ad.jpg" alt="Example listing photo — a black Labrador"><span class="adp-tag urg">⬤ URGENT</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Rocky <span>♂</span></div><div class="adp-breed">Black Labrador Mix</div><div class="adp-line">4 years</div><div class="adp-line">Male &nbsp;•&nbsp; Phoenix, AZ</div>
+      <div class="adp-org">Holding Organization<b>Example Shelter</b></div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+    <div class="adp-card" data-tags="cat" data-name="sunny domestic longhair orange columbus">
+      <div class="adp-ph"><img src="img/b1e79c051ea721ce795fc5899b99f9c6.jpg" alt="Example listing photo — an orange tabby cat"><span class="adp-tag">CAT</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Sunny <span>♀</span></div><div class="adp-breed">Domestic Longhair</div><div class="adp-line">6 months</div><div class="adp-line">Female &nbsp;•&nbsp; Columbus, OH</div>
+      <div class="adp-org">Holding Organization<b>Example Foster Home</b></div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+    <div class="adp-card" data-tags="small" data-name="peanut guinea pig san diego">
+      <div class="adp-ph"><img src="img/29113a9a26c946c3415cfde804033ecc.jpg" alt="Example listing photo — a guinea pig"><span class="adp-tag small">SMALL ANIMAL</span><span class="adp-ex">EXAMPLE</span></div>
+      <div class="adp-cb"><div class="adp-name">Peanut <span>♀</span></div><div class="adp-breed">American Guinea Pig</div><div class="adp-line">1 year</div><div class="adp-line">Female &nbsp;•&nbsp; San Diego, CA</div>
+      <div class="adp-org">Holding Organization<b>Example Foster Home</b></div><a class="adp-btn" href="#adp-how">Contact to Adopt →</a></div>
+    </div>
+  </div>
+
+  <div class="adp-how" id="adp-how">
+    <h2>How Adoption Works</h2>
+    <p class="sub">AWC lists and refers. The adoption itself is completed by the holding organization.</p>
+    <div class="adp-steps">
+      <div class="adp-step"><div class="adp-num">1</div><div><b>Browse &amp; Contact</b><p>Find an animal you like and use the “Contact to Adopt” button to reach the holding organization directly.</p></div></div>
+      <div class="adp-step"><div class="adp-num">2</div><div><b>Holding Organization Responds</b><p>The shelter, rescue, or approved foster will share details, answer questions, and guide you through their adoption process. They handle the application, the screening, and any fees — AWC does not.</p></div></div>
+      <div class="adp-step"><div class="adp-num">3</div><div><b>Complete Adoption</b><p>Complete the application, screening, and any fees with the holding organization. They make the final adoption decision.</p></div></div>
+    </div>
+  </div>
+
+  <div class="adp-rules"><b>AWC IS LISTINGS ONLY.</b><p>We do not handle adoption fees, applications, screening, or custody, and we never hold animals. Every adoption is completed by the holding organization named on the listing. Listings are posted once a week on the Adoption Chart, and approved listings appear within 48 hours of the weekly posting.</p></div>
+
+  <div class="adp-submit">
+    <div class="adp-submit-img"><img src="img/3783652ad889.jpg" alt="AWC — The Animal Welfare Caucus logo" style="object-fit:contain;background:#fdfcf7;padding:26px"></div>
+    <div class="adp-submit-t">
+      <div class="adp-eyebrow">FOR SHELTERS, RESCUES &amp; APPROVED FOSTERS</div>
+      <h2>Submit a listing</h2>
+      <p>Are you a shelter, rescue, or approved foster with animals legally available for adoption? List them here for free and reach a wider community through AWC.</p>
+      <div class="adp-checks"><span>Free to list</span><span>You stay in control</span><span>AWC refers only</span></div>
+      <a class="adp-btn" style="display:inline-block;padding:12px 26px" href="https://docs.google.com/forms/d/e/1FAIpQLScZTR3_EpdRGemMDjatrn6U9QyOzTT3X_kmiwBZB0OvTcRXYw/viewform" target="_blank" rel="noopener">Sign Up &amp; Submit a Listing →</a>
+      <div class="adp-note">For verified shelters, rescues &amp; approved fosters only. Sign-ups open December 31, 2026. The sign-up form requires documents proving who you are — organization verification and the signer's government-issued ID.</div>
+    </div>
+  </div>
+
+  <p class="adp-disc"><b>Disclaimer:</b> The Animal Welfare Caucus (AWC) provides listings as a referral service only. AWC does not own, hold, or transfer custody of animals listed on this page, does not set adoption fees or requirements, and does not complete adoptions. All adoptions are handled directly by the holding organization named on each listing. Information is provided by shelters, rescues, and approved fosters and may change without notice.</p>
+</div></div>
+<script>
+(function(){
+  var chips = document.querySelectorAll('#adpFilters .adp-chip');
+  var cards = document.querySelectorAll('#adpGrid .adp-card');
+  var search = document.getElementById('adpSearch');
+  var active = 'all';
+  function apply(){
+    var q = (search && search.value || '').toLowerCase().trim();
+    cards.forEach(function(c){
+      var okF = active === 'all' || (c.getAttribute('data-tags') || '').split(' ').indexOf(active) > -1;
+      var okQ = !q || (c.getAttribute('data-name') || '').indexOf(q) > -1;
+      c.style.display = (okF && okQ) ? '' : 'none';
+    });
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      ch.classList.add('on');
+      active = ch.getAttribute('data-f');
+      apply();
+    });
+  });
+  if (search) search.addEventListener('input', apply);
+})();
+</script>
+</section>
 <section class="tab-panel" data-panel="radio" id="panel-radio"><div class="wrap">
 <img src="img/0f5c70cab624.jpg" alt="AWC Radio — On the Record with the Animal Welfare Caucus" style="width:100%;height:auto;display:block;border-radius:14px;margin:6px 0 4px">
 <div class="page-section"><h1>AWC RADIO</h1>
