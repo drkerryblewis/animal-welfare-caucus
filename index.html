@@ -610,6 +610,40 @@ details.about-full p{line-height:1.65}
 </div></header>
 <main>
 <section class="tab-panel active" data-panel="home" id="panel-home">
+<div id="nyBanner" style="display:none;background:linear-gradient(135deg,#0d1d3e 0%,#1a2b5c 60%,#0d1d3e 100%);border-bottom:3px solid #c79a3b;text-align:center;padding:20px 14px 22px;">
+<div id="nyCountWrap">
+<div style="color:#c79a3b;font-weight:700;letter-spacing:3px;font-size:13px;">&#10022; COUNTDOWN TO THE NEW YEAR &#10022;</div>
+<div id="nyCount" style="color:#fdf9ef;font-size:clamp(28px,6vw,46px);font-weight:800;letter-spacing:2px;margin-top:8px;font-variant-numeric:tabular-nums;">-- DAYS : -- HRS : -- MIN : -- SEC</div>
+<div style="color:#a0afc3;font-size:13px;margin-top:6px;">The Animal Welfare Caucus rings in 2027 at midnight Pacific</div>
+</div>
+<div id="nyHappy" style="display:none;">
+<div style="color:#c79a3b;font-size:clamp(30px,7vw,52px);font-weight:800;letter-spacing:2px;">&#127881; HAPPY NEW YEARS 2027 &#127881;</div>
+<div style="color:#fdf9ef;font-size:15px;margin-top:8px;">From all of us at the Animal Welfare Caucus &mdash; a safe and happy new year to you and your animals.</div>
+</div>
+</div>
+<script>
+(function(){
+  var NY = Date.UTC(2027,0,1,8,0,0);
+  var END = Date.UTC(2027,0,2,8,0,0);
+  var bar = document.getElementById('nyBanner');
+  if(!bar) return;
+  var cw = document.getElementById('nyCountWrap'), hp = document.getElementById('nyHappy'), ct = document.getElementById('nyCount');
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var now = Date.now();
+    if(now >= END){ bar.style.display='none'; return; }
+    bar.style.display='block';
+    if(now >= NY){ cw.style.display='none'; hp.style.display='block'; setTimeout(tick, 30000); return; }
+    var s = Math.floor((NY-now)/1000);
+    var d = Math.floor(s/86400); s%=86400;
+    var h = Math.floor(s/3600); s%=3600;
+    var m = Math.floor(s/60); var sec = s%60;
+    ct.textContent = pad(d)+' DAYS : '+pad(h)+' HRS : '+pad(m)+' MIN : '+pad(sec)+' SEC';
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
 <div class="hero hp-hero"><div class="wrap hp-hero-in">
 <div class="hp-hero-text">
 <p class="hp-eyebrow">Welcome home, neighbor</p>
