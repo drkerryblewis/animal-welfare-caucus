@@ -610,6 +610,18 @@ details.about-full p{line-height:1.65}
 </div></header>
 <main>
 <section class="tab-panel active" data-panel="home" id="panel-home">
+<div id="wxBar" style="background:#b30000;border-bottom:3px solid #ffe600;overflow:hidden;white-space:nowrap;padding:8px 0;">
+<div id="wxScroll" style="display:inline-block;padding-left:100%;animation:wxScroll 40s linear infinite;color:#ffe600;font-weight:800;font-size:15px;letter-spacing:1px;">&#9888; WEATHER NOTICE &mdash; CALIFORNIA &#9888; FLOOD WATCH IN EFFECT FOR LOS ANGELES UNTIL SATURDAY 4:00 AM &mdash; STRONG STORMS AND HEAVY RAIN TONIGHT AND NEW YEAR'S DAY, 2 INCHES OR MORE EXPECTED &mdash; WIND ADVISORY UNTIL FRIDAY 2:00 PM &mdash; BRING PETS INDOORS &mdash; SECURE GATES AND FENCES &mdash; NEVER LEAVE PETS OUTSIDE IN THE STORM &mdash; KEEP PETS AWAY FROM FLOOD CHANNELS AND STORM DRAINS &mdash; IF YOU SEE AN ANIMAL IN DANGER, REPORT IT AT AWC-ORG.ORG &#9888;</div>
+</div>
+<style>@keyframes wxScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}@media (prefers-reduced-motion: reduce){#wxScroll{animation:none;padding-left:0;white-space:normal}}</style>
+<script>
+(function(){
+  var bar = document.getElementById('wxBar');
+  if(!bar) return;
+  var END = Date.UTC(2027,0,3,12,0,0);
+  if(Date.now() >= END){ bar.style.display = 'none'; }
+})();
+</script>
 <div id="nyBanner" style="display:none;background:linear-gradient(135deg,#0d1d3e 0%,#1a2b5c 60%,#0d1d3e 100%);border-bottom:3px solid #c79a3b;text-align:center;padding:20px 14px 22px;">
 <div id="nyCountWrap">
 <div style="color:#c79a3b;font-weight:700;letter-spacing:3px;font-size:13px;">&#10022; COUNTDOWN TO THE NEW YEAR &#10022;</div>
